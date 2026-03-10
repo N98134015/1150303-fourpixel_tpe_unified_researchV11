@@ -1,0 +1,330 @@
+# path: D:/10.期刊PAPER投稿/1140306-sum-preserving\1150116-Scientific Reports期刊論文要求修正事項\1150301-論文程式碼指令版本及流程.pdf
+# pages: 12
+
+
+===== PAGE 1 =====
+1150129-fourpixel_tpe_unified_researchV5 
+1) $env:PYTHONPATH = (Resolve-Path .\src).Path 
+2) 跑全面參數搜尋（產出所有 CSV） 
+（注意：此腳本需要 --master-key-hex） 
+python experiments/run_comprehensive_experiment.py --input-dir images --
+out-dir out/grid_run --master-key-hex 
+84ba1bdd4dbfd1c3476aee4a6a4ebf1a941c2c0b1958f2025c7989eec36eaf31 --
+robust-cipher-as-u8 
+ 
+1150129-重現 3px 及 4px 加解密比較分析圖 
+python experiments/plot_all_figures.py disruption --input images/rocket.png --
+out-dir out/fig_paper --master-key-hex 
+84ba1bdd4dbfd1c3476aee4a6a4ebf1a941c2c0b1958f2025c7989eec36eaf31 
+ 
+### 4.2 快速示範：加密 → 解密 → 檢查一致性 
+# 假設你有 images/astronaut.png 
+加密 
+python -m fourpixel_tpe.cli encrypt -i images/astronaut.png -o 
+out/cipher_astronaut.npz --preview out/cipher_astronaut_preview.png --spe-
+mode 4px --block-size 64 --key-kind logistic --perm-kind logistic --key-mode 
+continuous --perm-seed-mode continuous --master-key-hex 
+84ba1bdd4dbfd1c3476aee4a6a4ebf1a941c2c0b1958f2025c7989eec36eaf31 
+解密 
+python -m fourpixel_tpe.cli decrypt -i out/cipher_astronaut.npz -o 
+out/dec_astronaut.png --spe-mode 4px --block-size 64 --key-kind logistic --
+perm-kind logistic --key-mode continuous --perm-seed-mode continuous --
+master-key-hex 
+84ba1bdd4dbfd1c3476aee4a6a4ebf1a941c2c0b1958f2025c7989eec36eaf31 
+
+===== PAGE 2 =====
+ 
+python -m fourpixel_tpe.cli encrypt -i images/astronaut.png -o 
+out/cipher_astronaut_4px_mcml.npz --preview 
+out/cipher_astronaut_preview_4px_mcml.png --spe-mode 4px --block-size 64 --
+key-kind mcml --perm-kind mcml --perm-seed-mode continuous --master-key-
+hex 
+84ba1bdd4dbfd1c3476aee4a6a4ebf1a941c2c0b1958f2025c7989eec36eaf31 
+ 
+# 比對 原始圖 vs 解密圖  
+python -m fourpixel_tpe.cli compare images/cat_only.png out/dec_cat_only.png 
+你要的「--verbose 指令」範例（PowerShell 版） 
+python plot_thumb_ssim_from_images.py --orig images\cat_only.png --comp 
+out\3px_logistic_dec_cat_only.png=3px_logistic --comp 
+out\3px_mcml_dec_cat_only.png=3px_mcml --comp 
+out\4px_logistic_dec_cat_only.png=4px_logistic --comp 
+out\4px_mcml_dec_cat_only.png=4px_mcml --block-sizes 8 16 32 64 --out 
+out\thumb_ssim_from_existing_images.png --verbose --no-legend 
+ 
+如果你希望 label 上直接顯示數值（即便都是 1.000000，也能讓審查者一眼
+看到） ： 
+python plot_thumb_ssim_from_images.py --orig images\cat_only.png --comp 
+out\3px_logistic_dec_cat_only.png=3px_logistic --comp 
+out\3px_mcml_dec_cat_only.png=3px_mcml --comp 
+out\4px_logistic_dec_cat_only.png=4px_logistic --comp 
+out\4px_mcml_dec_cat_only.png=4px_mcml --block-sizes 8 16 32 64 --out 
+out\thumb_ssim_from_existing_images.png --verbose --no-legend --label-fmt 
+"{label} (SSIM={y:.6f})" 
+ 
+ 
+
+===== PAGE 3 =====
+如果你的 label 還是太擠（很多條線時） ，把 label 垂直間距加大： 
+python plot_thumb_ssim_from_images.py --orig images\cat_only.png --comp 
+out\3px_logistic_dec_cat_only.png=3px_logistic --comp 
+out\3px_mcml_dec_cat_only.png=3px_mcml --comp 
+out\4px_logistic_dec_cat_only.png=4px_logistic --comp 
+out\4px_mcml_dec_cat_only.png=4px_mcml --block-sizes 8 16 32 64 --out 
+out\thumb_ssim_from_existing_images.png --verbose --no-legend --label-fmt 
+"{label} (SSIM={y:.6f})" --label-y-step 14 
+ 
+1150130 凌晨_整合型分析圖 3 張輸出指令 
+python experiments/reproduce_proof_figures.py --security 
+out/grid_run/security_mean.csv --runtime out/grid_run/runtime_mean.csv --
+keysens out/grid_run/keysens_mean.csv --robustness 
+out/grid_run/robustness_mean.csv --outdir fig_proof 
+ 
+1150210 - benchmark_runtime.py 時間比較修改 
+python .\experiments\benchmark_runtime_fix.py --input-dir .\images --out-csv 
+out\runtime_ext.csv --device cuda --spe-modes 3px 4px --block-sizes 8 16 32 64 
+--rounds 1 2 4 --repeats 10 --verify --perm-seed-modes continuous --master-key-
+hex 
+84ba1bdd4dbfd1c3476aee4a6a4ebf1a941c2c0b1958f2025c7989eec36eaf31 
+  
+
+===== PAGE 4 =====
+ 
+### 4.4 生圖（論文/回應信常用） 
+# robustness curves 
+python experiments/_legacy/plot_robustness_curves.py --in-dir 
+"D:\highway_cuda\1150116_SUM\1150129-
+fourpixel_tpe_unified_researchV5\out\grid_run" --out-dir out/grid_run/fig_robust 
+(1150128) 
+1150131 修正 12 種加 32 張圖 
+python experiments/_legacy/plot_robustness_curves.py --in-dir 
+"D:\highway_cuda\1150116_SUM\1150129-
+fourpixel_tpe_unified_researchV5\out\grid_run" --out-dir 
+out/grid_run/fig_robust/curves --disturbs crop gaussian jpeg saltpepper --
+metrics psnr ssim --block-sizes 8 16 32 64 –verbose 
+ 
+1150131 修正 2  12 種加 32 張圖- 
+python experiments/_legacy/plot_robustness_curves_fixed.py --in-dir 
+"D:\highway_cuda\1150116_SUM\1150129-
+fourpixel_tpe_unified_researchV5\out\grid_run" --out-dir 
+out/grid_run/fig_robust/curves_V1 --legend bottom –verbose 
+1150201 修正 3 新增 12 條分析線的 label(.py 名稱已經復原) 
+python experiments/_legacy/plot_robustness_curves.py --in-dir 
+"D:\highway_cuda\1150116_SUM\1150129-
+fourpixel_tpe_unified_researchV5\out\grid_run" --out-dir 
+out/grid_run/fig_robust_final/curve --annotate-lines --legend bottom --label-style 
+short --metrics psnr ssim --disturbs crop gaussian jpeg saltpepper --block-sizes 
+8 16 32 64 --dpi 200 --verbose 
+  
+
+===== PAGE 5 =====
+產製七項分析圖 Paper 
+cpa_cpa_npcr_diff.png、cpa_cpa_npcr_global.png、cpa_cpa_uaci_diff.png 
+cpa_cpa_uaci_global.png、disrupt_ssim.png、keysens_keysens_npcr.png 
+keysens_keysens_uaci.png 
+ 
+python experiments/_legacy/plot_paper_style_figures.py --in-dir 
+"D:\highway_cuda\1150116_SUM\1150129-
+fourpixel_tpe_unified_researchV5\out\grid_run" --out-dir out/grid_run/fig_robust 
+1150131 修正 線圖顯示 label 
+python experiments/_legacy/plot_paper_style_figures.py --in-dir 
+"D:\highway_cuda\1150116_SUM\1150129-
+fourpixel_tpe_unified_researchV5\out\grid_run" --out-dir 
+out/grid_run/fig_robust_annotate --annotate-lines --legend bottom --label-style 
+short --verbose 
+1150201 修正 分析圖底下留白縮小並改善 
+python experiments/_legacy/plot_paper_style_figures.py --in-dir 
+"D:\highway_cuda\1150116_SUM\1150129-
+fourpixel_tpe_unified_researchV5\out\grid_run" --out-dir 
+out/grid_run/fig_paper_1150209 --annotate-lines --legend bottom --label-style 
+short –verbose 
+ 
+python experiments/_legacy/plot_paper_style_figures.py --in-dir 
+"D:\highway_cuda\1150116_SUM\1150208-
+fourpixel_tpe_unified_researchV9\out\grid_run" --out-dir 
+out/grid_run/fig_paper_1150210_cap --annotate-lines --legend bottom --label-
+style short --verbos 
+  
+
+===== PAGE 6 =====
+先下指令 
+$env:PYTHONPATH = (Resolve-Path .\src).Path 
+ 
+# security summary plots 
+由於你在讀取 CSV 進行繪圖 (Grid Mode)，你不需要在指令中指定 --spe-
+mode、--block-size 或 --master-key-hex 等參數，因為這些資訊已經包含在 
+CSV 檔案的數據列中了。腳本會自動讀取 CSV 並繪製所有實驗結果的摘要
+圖。修正後的指令 (1150128) 
+python experiments/_legacy/plot_security_figures.py --grid-dir 
+"D:\highway_cuda\1150116_SUM\1150129-
+fourpixel_tpe_unified_researchV5\out\grid_run" --out-dir 
+out/grid_run/fig_security 
+ 
+1150208 - 產生「單點」security 圖（用來驗收 log p / reduced / byte-level / 
+plain-vs-cipher） 
+python experiments/_legacy/plot_security_figures.py --input 
+images/cat_only.png --out-dir out/single_cat_only_test --spe-mode 4px --block-
+size 64 --key-kind logistic --perm-kind mcml --key-mode continuous --perm-
+seed-mode continuous --channel-mode per_channel --master-key-hex 
+84ba1bdd4dbfd1c3476aee4a6a4ebf1a941c2c0b1958f2025c7989eec36eaf31 
+ 
+你應該會在 outdir 看到： 
+• cipher_hist_gray.png（你貼的那種含 chi2/reduced/-log10(p)） 
+• quick_security.txt（若改版有把 byte-level / plain-vs-cipher 寫進去） 
+• 以及可能的 cipher preview 圖 
+ 
+  
+
+===== PAGE 7 =====
+1150218 產生「grid_run」security summary 
+（用來驗收 mean plot 是否也更新） 
+python experiments/_legacy/plot_security_figures.py --grid-dir " 
+D:\highway_cuda\1150116_SUM\1150208-
+fourpixel_tpe_unified_researchV9\out\grid_run " --out-dir 
+out/grid_run/fig_security_1150208 
+ 
+Runtime Benchmark（加密/解密毫秒級對照，含 AES/ChaCha baseline） 
+目的：回應 Reviewer 2/3/4/5 關於效率比較、同硬體環境、毫秒級基準的要
+求。 
+python experiments\benchmark_runtime.py --input-dir 
+"D:\highway_cuda\1150116_SUM\1150208-
+fourpixel_tpe_unified_researchV9\images" --out-csv "out\runtime.csv" --repeats 
+5 --block-sizes 4 8 16 32 --spe-modes 3px 4px --key-kinds logistic mcml --perm-
+kinds logistic mcml --perm-seed-mode continuous --master-key-hex 
+84ba1bdd4dbfd1c3476aee4a6a4ebf1a941c2c0b1958f2025c7989eec36eaf31 
+ 
+ 
+補充說明：如果你是想跑單張圖片測試 (Single Image Mode) 
+如果你原本的目的是「拿一張圖片，用特定的金鑰和模式加密並畫出直方圖」 ，
+那你應該指向圖片檔案，並使用 --input 參數： 
+Bash 
+python experiments/_legacy/plot_security_figures.py --input 
+"images/astronaut.png" --out-dir "out/single_test" --spe-mode 3px --block-size 
+64 --key-kind cml --perm-kind cml --key-mode continuous --perm-seed-mode 
+continuous --channel-mode per_channel --master-key-hex 
+84ba1bdd4dbfd1c3476aee4a6a4ebf1a941c2c0b1958f2025c7989eec36eaf31 
+指令：生成「論文風格綜合圖」 （paper style） 
+
+===== PAGE 8 =====
+python experiments/plot_all_figures.py paper --input 
+".\images\astronaut.png" --out-dir ".\out\fig_paper" --master-key-
+hex 84ba1bdd4dbfd1c3476aee4a6a4ebf1a941c2c0b1958f2025c7989eec36eaf31 
+--spe-modes 3px 4px --block-sizes 8 16 32 64 --channel-mode shared 
+單張圖片，將" --key-kind cml "3 種(logistic、cml、mcml) 以及 " --perm-kind 
+cml "4 種(logistic、cml、mcml、ijcml)做所有的排列組合，可得到 24 種組合
+(如 1150129_quick_security_all.txt) 
+python experiments/_legacy/run_quick_security_grid.py --input 
+"images/astronaut.png" --out-dir "out/single_quick_security_grid" --spe-modes 
+3px 4px --block-size 64 --key-kinds logistic cml mcml --perm-kinds logistic cml 
+mcml ijcml --key-mode continuous --perm-seed-mode continuous --channel-
+mode per_channel --master-key-hex 
+84ba1bdd4dbfd1c3476aee4a6a4ebf1a941c2c0b1958f2025c7989eec36eaf31 
+<參考> 
+[--key-kind {logistic,mcml}] [--perm-kind {logistic,mcml,ijcml}] [--key-mode 
+{continuous,hashed}] [--perm-seed-mode {continuous,hashed}] [--block-size 
+BLOCK_SIZE] [--block-sizes BLOCK_SIZES [BLOCK_SIZES ...]] [--spe-modes 
+{3px,4px} [{3px,4px} ...]] [--channel-mode {shared,per_channel}] 
+[--keysens-bitflip-byte KEYSENS_BITFLIP_BYTE] [--keysens-bit KEYSENS_BIT] 
+計算加密影像的卡方統計量 
+A) 單張圖：加密後直方圖 + chi-square 直接落地（最貼 4.2） 
+python experiments/_legacy/plot_security_figures.py --input 
+images/astronaut.png --out-dir out/single_test --spe-mode 4px --block-size 64 --
+key-kind logistic --perm-kind mcml --key-mode continuous --perm-seed-mode 
+continuous --channel-mode per_channel --master-key-hex 
+84ba1bdd4dbfd1c3476aee4a6a4ebf1a941c2c0b1958f2025c7989eec36eaf31  
+ 
+B) 24 組排列：直接產 CSV/TXT，回應信或表格最好用 
+
+===== PAGE 9 =====
+python experiments/_legacy/run_quick_security_grid.py --input 
+images/astronaut.png --out-dir out/single_quick_security_grid --spe-modes 3px 
+4px --block-size 64 --key-kinds logistic cml mcml --perm-kinds logistic cml mcml 
+ijcml --key-mode continuous --perm-seed-mode continuous --channel-mode 
+per_channel --master-key-hex 
+84ba1bdd4dbfd1c3476aee4a6a4ebf1a941c2c0b1958f2025c7989eec36eaf31 
+ 
+reproduce_proof_figures_plus.py 
+1150202 GPTpro 升級整合型分析圖 3 張輸出指令 
+情境 A：你有 raw CSV（建議） 
+python experiments/reproduce_proof_figures_plus.py --data-dir 
+D:\highway_cuda\1150116_SUM\1150129-
+fourpixel_tpe_unified_researchV5\out\grid_run --outdir 
+D:\highway_cuda\1150116_SUM\1150129-
+fourpixel_tpe_unified_researchV5\out\fig_proof_plus_v2_mean --tag GPT_PLUS -
+-formats png --dpi 300 
+ 
+ 
+  
+
+===== PAGE 10 =====
+1150206-修正底部留白問題 
+這個「底部超大留白」其實不是 constrained_layout 沒生效，而是
+被 savefig(bbox_inches="tight") 連同「跑到座標軸外面很遠的文字」一起算進
+輸出邊界了，所以整張圖被拉得超高、下面全變白。你要拿到修正後
+的 multimedia_security_analysis_GPT_PLUS.png 
+請務必用「已套用修補的這份腳本」重跑（建議用絕對路徑避免跑到別份 
+repo）： 
+python D:\highway_cuda\1150116_SUM\1150203-
+fourpixel_tpe_unified_researchV7\experiments\reproduce_proof_figures_plus.py 
+--data-dir D:\highway_cuda\1150116_SUM\1150203-
+fourpixel_tpe_unified_researchV7\out\grid_run --outdir 
+D:\highway_cuda\1150116_SUM\1150204-fourpixel_tpe_unified_researchV7\out 
+--tag GPT_PLUS --formats png --dpi 300 
+ 
+點位「畫分析線 + label」標在三張圖上 
+plot_advantage_points.py 
+python plot_advantage_points.py --data-dir out/grid_run --outdir 
+out/figures_adv --tag GPT_PLUS_RawData --verbose 
+ 
+情境 B：你只有 mean tables（沿用 GPT 舊流程資料） 
+指令一：--data-dir 的資料夾只能有 mean tables，不然會優先執行 raw CSV 
+python experiments/reproduce_proof_figures_plus.py --data-dir 
+D:\highway_cuda\1150116_SUM\1150129-
+fourpixel_tpe_unified_researchV5\out\grid_run --outdir 
+D:\highway_cuda\1150116_SUM\1150129-
+fourpixel_tpe_unified_researchV5\out\fig_proof_plus_v2_mean --tag GPT_PLUS -
+-formats png --dpi 300 
+ 
+
+===== PAGE 11 =====
+情境 C：只做資料驗證 + 產生表格/報告（CI-friendly） 
+python reproduce_proof_figures_plus.py \ 
+python experiments/reproduce_proof_figures_plus.py --data-dir 
+D:\highway_cuda\1150116_SUM\1150129-
+fourpixel_tpe_unified_researchV5\out\grid_run --outdir 
+D:\highway_cuda\1150116_SUM\1150129-
+fourpixel_tpe_unified_researchV5\out\fig_proof_plus_validate --validate-only 
+ 
+ 
+ 
+ 
+ 
+1150203 – 可以比較-compare-raw-mean  
+ 
+Summary 
+• Added raw/mean comparison mode and raw (mean±std band) plotting to 
+the three CSV-based figure scripts: plot_paper_style_figures.py (line 
+810), plot_security_figures.py (line 135), plot_robustness_curves.py (line 
+217). 
+Usage 
+如果你希望 raw 圖直接 把每條線用右側文字標註（像你示範圖那樣） ，告訴我
+要不要改成 raw 模式預設開 --annotate-lines。 
+• Robustness curves: python experiments/plot_all_figures.py robustness -
+-in-dir out/grid_run --out-dir out/grid_run/fig_robust --compare-raw-mean 
+(輸出資料夾裡面要有 raw 和 mean 的資料夾) 
+• Paper-style summary: python experiments/plot_all_figures.py paper --in-
+dir out/grid_run --out-dir out/grid_run/fig_paper --compare-raw-mean 
+
+===== PAGE 12 =====
+• Security summaries: python experiments/plot_all_figures.py security --
+grid-dir out/grid_run --out-dir out/grid_run/fig_security --compare-raw-
+mean 
+• Only raw (mean±std) in one folder: add --prefer-raw (no comparison 
+subfolders). 
+• Note: run_quick_security_grid.py and plot_block_disruption_single.py are 
+single-image workflows (not CSV-based), so raw/mean comparison 
+doesn’t apply. 
+Want me to add an optional “raw scatter overlay” (per-image points) for 
+robustness/paper plots to make variance even more visible? 
+ 
+ 
+  

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fourpixel-tpe-unified-research-v2"
+version = "0.2.0"
+description = "Four-Pixel Thumbnail-Preserving Encryption (3px/4px) unified research codebase"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Research-only (internal)"}
+authors = [{name = "Research Integration Artifact"}]
+dependencies = [
+  "numpy",
+  "pillow",
+  "pandas",
+  "scipy",
+  "scikit-image",
+  "pycryptodome",
+  "matplotlib",
+]
+
+[project.scripts]
+fourpixel_tpe = "fourpixel_tpe.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,78 @@
+{
+  "platform": {
+    "python": "3.11.9",
+    "system": "Windows",
+    "release": "10",
+    "machine": "AMD64"
+  },
+  "config": {
+    "image_id": "perm_nonce",
+    "seed_mode": "per_block",
+    "repeats": 1000,
+    "n_pix": 4096,
+    "block_index": 0,
+    "block_key": 137
+  },
+  "results": [
+    {
+      "kind": "logistic",
+      "repeats": 1000,
+      "n_pix": 4096,
+      "seed_mode": "per_block",
+      "all_runs_identical": true,
+      "inverse_correct_all_runs": true,
+      "unique_perm_digests": 1,
+      "unique_inv_digests": 1,
+      "perm_sha256": "4e39b6a55d0225f30a98e27e377981b3ce980abbaa4044edab3ca4a4378e0409",
+      "inv_perm_sha256": "528d627a54dcaa12664307e0b6cbe32d9b14e67d29ebf48231858012834bb38a"
+    },
+    {
+      "kind": "cml",
+      "repeats": 1000,
+      "n_pix": 4096,
+      "seed_mode": "per_block",
+      "all_runs_identical": true,
+      "inverse_correct_all_runs": true,
+      "unique_perm_digests": 1,
+      "unique_inv_digests": 1,
+      "perm_sha256": "4c5962ba2447ac44cb47fab733f808ac244a8d234a64fe188af710533e17b882",
+      "inv_perm_sha256": "21fc0f4d159f090b1a94c21a978aabef43e233e2dcb97688707cce0208c9590c"
+    },
+    {
+      "kind": "mcml",
+      "repeats": 1000,
+      "n_pix": 4096,
+      "seed_mode": "per_block",
+      "all_runs_identical": true,
+      "inverse_correct_all_runs": true,
+      "unique_perm_digests": 1,
+      "unique_inv_digests": 1,
+      "perm_sha256": "1eb979ebd619d5f40943b2b5f6d98533247ee0ad123ffd590b70c69a2d8120bb",
+      "inv_perm_sha256": "a1b6e9e0cc05a5000b70c108962fb87ae4b2b9bd258048e3033f56575ff5ac5e"
+    },
+    {
+      "kind": "ijcml",
+      "repeats": 1000,
+      "n_pix": 4096,
+      "seed_mode": "per_block",
+      "all_runs_identical": true,
+      "inverse_correct_all_runs": true,
+      "unique_perm_digests": 1,
+      "unique_inv_digests": 1,
+      "perm_sha256": "1eb979ebd619d5f40943b2b5f6d98533247ee0ad123ffd590b70c69a2d8120bb",
+      "inv_perm_sha256": "a1b6e9e0cc05a5000b70c108962fb87ae4b2b9bd258048e3033f56575ff5ac5e"
+    },
+    {
+      "kind": "chacha20",
+      "repeats": 1000,
+      "n_pix": 4096,
+      "seed_mode": "per_block",
+      "all_runs_identical": true,
+      "inverse_correct_all_runs": true,
+      "unique_perm_digests": 1,
+      "unique_inv_digests": 1,
+      "perm_sha256": "256e03a08b89930cd43ee378f1d965fc156dd4f019440c98c2b3aaf9ba346759",
+      "inv_perm_sha256": "80d33199e5ffbaa7f448cbfca4ace520f0e13e19af3971e62e0a781d8c8a1e61"
+    }
+  ]
+}

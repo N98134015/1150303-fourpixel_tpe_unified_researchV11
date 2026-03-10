@@ -1,0 +1,82 @@
+{
+  "args": {
+    "input_dir": "images",
+    "out_dir": "out/grid_run",
+    "spe_modes": [
+      "3px",
+      "4px"
+    ],
+    "block_sizes": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "key_kinds": [
+      "logistic",
+      "mcml"
+    ],
+    "perm_kinds": [
+      "logistic",
+      "mcml",
+      "ijcml"
+    ],
+    "key_modes": [
+      "continuous"
+    ],
+    "perm_seed_modes": [
+      "continuous"
+    ],
+    "channel_modes": [
+      "per_channel"
+    ],
+    "master_key_hex": "84ba1bdd4dbfd1c3476aee4a6a4ebf1a941c2c0b1958f2025c7989eec36eaf31",
+    "burn_in": 64,
+    "lattice_size": 16,
+    "runtime_repeats": 3,
+    "seed": 0,
+    "skip_runtime": false,
+    "skip_security": false,
+    "skip_thumbnail": false,
+    "skip_cpa": false,
+    "skip_keysens": false,
+    "skip_robustness": false,
+    "noise_sigmas": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "sp_probs": [
+      0.01,
+      0.03,
+      0.05
+    ],
+    "crop_fracs": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "jpeg_qualities": [
+      90,
+      70,
+      50
+    ],
+    "robust_cipher_as_u8": true,
+    "progress_interval_sec": 60,
+    "csv_flush_sec": 600
+  },
+  "n_images": 4,
+  "n_cfg": 48,
+  "total_jobs": 192,
+  "written_rows": {
+    "runtime": 192,
+    "security": 192,
+    "thumbnail": 192,
+    "cpa": 192,
+    "keysens": 192,
+    "robustness": 2688
+  },
+  "timestamp": "2026-03-04 03:53:39"
+}

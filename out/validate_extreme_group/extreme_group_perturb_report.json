@@ -1,0 +1,23 @@
+{
+  "samples": 5000,
+  "all_zero_group": {
+    "without_perturb": {
+      "unique_ciphertexts": 1,
+      "roundtrip_exact_rate": 1.0
+    },
+    "with_perturb": {
+      "unique_ciphertexts": 1,
+      "roundtrip_exact_rate": 1.0
+    }
+  },
+  "all_255_group": {
+    "without_perturb": {
+      "unique_ciphertexts": 9,
+      "roundtrip_exact_rate": 1.0
+    },
+    "with_perturb": {
+      "unique_ciphertexts": 16,
+      "roundtrip_exact_rate": 1.0
+    }
+  }
+}

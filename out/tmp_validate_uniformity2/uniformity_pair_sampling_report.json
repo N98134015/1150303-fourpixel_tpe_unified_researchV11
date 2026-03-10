@@ -1,0 +1,180 @@
+{
+  "draws_per_setting": 200,
+  "total_draws": 1200,
+  "settings": [
+    {
+      "name": "case1_low",
+      "case_id": 1,
+      "S": 120,
+      "S1": 45,
+      "S2": 75,
+      "m1": 46,
+      "m2": 76,
+      "omega_size": 3496,
+      "canonical_group": [
+        45,
+        0,
+        75,
+        0
+      ],
+      "u1_u2_corrcoef": -0.12310214612649865,
+      "distribution": {
+        "num_states": 3496,
+        "samples": 200,
+        "expected_per_state": 0.057208237986270026,
+        "chi2": 3645.6,
+        "chi2_per_dof": 1.0430901287553649,
+        "kl_nat": 2.926056857196606,
+        "kl_bits": 4.22140771723669,
+        "max_abs_prob_dev": 0.014713958810068649,
+        "max_rel_count_dev": 51.44,
+        "nonzero_state_ratio": 0.05463386727688787
+      }
+    },
+    {
+      "name": "case2_midA",
+      "case_id": 2,
+      "S": 300,
+      "S1": 160,
+      "S2": 140,
+      "m1": 161,
+      "m2": 141,
+      "omega_size": 22701,
+      "canonical_group": [
+        160,
+        0,
+        140,
+        0
+      ],
+      "u1_u2_corrcoef": 0.012158425196526582,
+      "distribution": {
+        "num_states": 22701,
+        "samples": 200,
+        "expected_per_state": 0.008810184573366813,
+        "chi2": 22728.009999999995,
+        "chi2_per_dof": 1.0012339207048455,
+        "kl_nat": 4.738778360620193,
+        "kl_bits": 6.836612040738685,
+        "max_abs_prob_dev": 0.009955949077133167,
+        "max_rel_count_dev": 226.01,
+        "nonzero_state_ratio": 0.008766133650499977
+      }
+    },
+    {
+      "name": "case2_midB",
+      "case_id": 2,
+      "S": 420,
+      "S1": 300,
+      "S2": 120,
+      "m1": 213,
+      "m2": 121,
+      "omega_size": 25773,
+      "canonical_group": [
+        255,
+        45,
+        120,
+        0
+      ],
+      "u1_u2_corrcoef": -0.054673157238647144,
+      "distribution": {
+        "num_states": 25773,
+        "samples": 200,
+        "expected_per_state": 0.007760058976448221,
+        "chi2": 25830.72999999999,
+        "chi2_per_dof": 1.0022788297376994,
+        "kl_nat": 4.865696816563728,
+        "kl_bits": 7.0197166677257075,
+        "max_abs_prob_dev": 0.00996119970511776,
+        "max_rel_count_dev": 256.73,
+        "nonzero_state_ratio": 0.00772125868156598
+      }
+    },
+    {
+      "name": "case3_highA",
+      "case_id": 3,
+      "S": 620,
+      "S1": 260,
+      "S2": 360,
+      "m1": 253,
+      "m2": 153,
+      "omega_size": 38709,
+      "canonical_group": [
+        255,
+        255,
+        5,
+        105
+      ],
+      "u1_u2_corrcoef": -0.05216759058828681,
+      "distribution": {
+        "num_states": 38709,
+        "samples": 200,
+        "expected_per_state": 0.005166757084915653,
+        "chi2": 38896.09,
+        "chi2_per_dof": 1.0048592022320966,
+        "kl_nat": 5.272441515377517,
+        "kl_bits": 7.606525227612236,
+        "max_abs_prob_dev": 0.009974166214575421,
+        "max_rel_count_dev": 386.09,
+        "nonzero_state_ratio": 0.005140923299491075
+      }
+    },
+    {
+      "name": "case3_highB",
+      "case_id": 3,
+      "S": 740,
+      "S1": 360,
+      "S2": 380,
+      "m1": 153,
+      "m2": 133,
+      "omega_size": 20349,
+      "canonical_group": [
+        255,
+        255,
+        105,
+        125
+      ],
+      "u1_u2_corrcoef": 0.013539633786448898,
+      "distribution": {
+        "num_states": 20349,
+        "samples": 200,
+        "expected_per_state": 0.009828492800629024,
+        "chi2": 20352.489999999994,
+        "chi2_per_dof": 1.0002206605071748,
+        "kl_nat": 4.629401154871752,
+        "kl_bits": 6.678814088419117,
+        "max_abs_prob_dev": 0.009950857535996855,
+        "max_rel_count_dev": 202.48999999999998,
+        "nonzero_state_ratio": 0.009779350336625879
+      }
+    },
+    {
+      "name": "case4_extreme",
+      "case_id": 4,
+      "S": 900,
+      "S1": 450,
+      "S2": 450,
+      "m1": 63,
+      "m2": 63,
+      "omega_size": 3969,
+      "canonical_group": [
+        255,
+        255,
+        195,
+        195
+      ],
+      "u1_u2_corrcoef": -0.06049198325158038,
+      "distribution": {
+        "num_states": 3969,
+        "samples": 200,
+        "expected_per_state": 0.05039052658100277,
+        "chi2": 4007.1399999999994,
+        "chi2_per_dof": 1.0098639112903225,
+        "kl_nat": 3.0295409170686254,
+        "kl_bits": 4.370703657225109,
+        "max_abs_prob_dev": 0.009748047367094986,
+        "max_rel_count_dev": 38.69,
+        "nonzero_state_ratio": 0.04887881078357269
+      }
+    }
+  ]
+}

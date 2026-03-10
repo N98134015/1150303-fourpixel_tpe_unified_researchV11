@@ -1,0 +1,5 @@
+scenario,value,perturb,key,samples_per_key,theoretical_unique_ciphertexts,observed_unique_ciphertexts,coverage_ratio_observed_over_theoretical,observed_subset_theoretical,roundtrip_exact_rate,roundtrip_fail_count,mode_01_count,mode_23_count,mode_01_ratio,mode_23_ratio
+value_0_without_perturb,0,False,137,200,1,1,1.0,True,1.0,0,0,0,0.0,0.0
+value_0_with_perturb,0,True,137,200,1,1,1.0,True,1.0,0,98,102,0.49,0.51
+value_255_without_perturb,255,False,137,200,9,9,1.0,True,1.0,0,0,0,0.0,0.0
+value_255_with_perturb,255,True,137,200,16,16,1.0,True,1.0,0,98,102,0.49,0.51

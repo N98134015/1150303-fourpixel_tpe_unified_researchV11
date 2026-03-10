@@ -1,0 +1,9 @@
+{
+  "roundtrip_exact_rate": 1.0,
+  "nonzero_block_ratio": 0.00037995289894235526,
+  "all_nonzero_blocks_are_fallback": true,
+  "n_values_with_nonzero": [
+    1,
+    5
+  ]
+}

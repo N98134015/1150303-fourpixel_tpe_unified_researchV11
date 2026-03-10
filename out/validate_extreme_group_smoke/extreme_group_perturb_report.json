@@ -1,0 +1,326 @@
+{
+  "theoretical_state_space": {
+    "value_0_without_perturb": {
+      "value": 0,
+      "perturb": false,
+      "mode_breakdown": [
+        {
+          "pair_mode": null,
+          "group_pattern": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "state_count": 1
+        }
+      ],
+      "theoretical_unique_ciphertexts": 1
+    },
+    "value_0_with_perturb": {
+      "value": 0,
+      "perturb": true,
+      "mode_breakdown": [
+        {
+          "pair_mode": [
+            0,
+            1
+          ],
+          "group_pattern": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "state_count": 1
+        },
+        {
+          "pair_mode": [
+            2,
+            3
+          ],
+          "group_pattern": [
+            0,
+            0,
+            1,
+            -1
+          ],
+          "state_count": 1
+        }
+      ],
+      "theoretical_unique_ciphertexts": 1
+    },
+    "value_255_without_perturb": {
+      "value": 255,
+      "perturb": false,
+      "mode_breakdown": [
+        {
+          "pair_mode": null,
+          "group_pattern": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "state_count": 9
+        }
+      ],
+      "theoretical_unique_ciphertexts": 9
+    },
+    "value_255_with_perturb": {
+      "value": 255,
+      "perturb": true,
+      "mode_breakdown": [
+        {
+          "pair_mode": [
+            0,
+            1
+          ],
+          "group_pattern": [
+            254,
+            256,
+            255,
+            255
+          ],
+          "state_count": 8
+        },
+        {
+          "pair_mode": [
+            2,
+            3
+          ],
+          "group_pattern": [
+            255,
+            255,
+            254,
+            256
+          ],
+          "state_count": 8
+        }
+      ],
+      "theoretical_unique_ciphertexts": 16
+    }
+  },
+  "empirical_coverage_by_key": {
+    "value_0_without_perturb": {
+      "137": {
+        "observed_unique_ciphertexts": 1,
+        "theoretical_unique_ciphertexts": 1,
+        "observed_subset_theoretical": true,
+        "coverage_ratio_observed_over_theoretical": 1.0,
+        "roundtrip_exact_rate": 1.0
+      }
+    },
+    "value_0_with_perturb": {
+      "137": {
+        "observed_unique_ciphertexts": 1,
+        "theoretical_unique_ciphertexts": 1,
+        "observed_subset_theoretical": true,
+        "coverage_ratio_observed_over_theoretical": 1.0,
+        "roundtrip_exact_rate": 1.0
+      }
+    },
+    "value_255_without_perturb": {
+      "137": {
+        "observed_unique_ciphertexts": 9,
+        "theoretical_unique_ciphertexts": 9,
+        "observed_subset_theoretical": true,
+        "coverage_ratio_observed_over_theoretical": 1.0,
+        "roundtrip_exact_rate": 1.0
+      }
+    },
+    "value_255_with_perturb": {
+      "137": {
+        "observed_unique_ciphertexts": 16,
+        "theoretical_unique_ciphertexts": 16,
+        "observed_subset_theoretical": true,
+        "coverage_ratio_observed_over_theoretical": 1.0,
+        "roundtrip_exact_rate": 1.0
+      }
+    }
+  },
+  "mode_coverage_by_key": {
+    "value_0_without_perturb": {
+      "137": {
+        "mode_01_count": 0,
+        "mode_23_count": 0,
+        "mode_01_ratio": 0.0,
+        "mode_23_ratio": 0.0
+      }
+    },
+    "value_0_with_perturb": {
+      "137": {
+        "mode_01_count": 98,
+        "mode_23_count": 102,
+        "mode_01_ratio": 0.49,
+        "mode_23_ratio": 0.51
+      }
+    },
+    "value_255_without_perturb": {
+      "137": {
+        "mode_01_count": 0,
+        "mode_23_count": 0,
+        "mode_01_ratio": 0.0,
+        "mode_23_ratio": 0.0
+      }
+    },
+    "value_255_with_perturb": {
+      "137": {
+        "mode_01_count": 98,
+        "mode_23_count": 102,
+        "mode_01_ratio": 0.49,
+        "mode_23_ratio": 0.51
+      }
+    }
+  },
+  "roundtrip_failures_by_key": {
+    "value_0_without_perturb": {
+      "137": {
+        "roundtrip_fail_count": 0
+      }
+    },
+    "value_0_with_perturb": {
+      "137": {
+        "roundtrip_fail_count": 0
+      }
+    },
+    "value_255_without_perturb": {
+      "137": {
+        "roundtrip_fail_count": 0
+      }
+    },
+    "value_255_with_perturb": {
+      "137": {
+        "roundtrip_fail_count": 0
+      }
+    }
+  },
+  "dataset_impact": {
+    "benchmark_dir": "images",
+    "block_size": 64,
+    "num_images": 4,
+    "total_4px_groups": 631296,
+    "all_zero_groups": 10156,
+    "all_255_groups": 3,
+    "all_zero_rate": 0.016087540551500405,
+    "all_255_rate": 4.75212895377129e-06,
+    "all_extreme_rate": 0.016092292680454177,
+    "images": [
+      {
+        "image": "images\\astronaut.png",
+        "shape": [
+          369,
+          369,
+          3
+        ],
+        "total_4px_groups": 102114,
+        "all_zero_groups": 10156,
+        "all_255_groups": 0,
+        "all_zero_rate": 0.09945746910315921,
+        "all_255_rate": 0.0,
+        "all_extreme_rate": 0.09945746910315921
+      },
+      {
+        "image": "images\\cat_only.png",
+        "shape": [
+          330,
+          496,
+          3
+        ],
+        "total_4px_groups": 122760,
+        "all_zero_groups": 0,
+        "all_255_groups": 0,
+        "all_zero_rate": 0.0,
+        "all_255_rate": 0.0,
+        "all_extreme_rate": 0.0
+      },
+      {
+        "image": "images\\grayscale_camera.png",
+        "shape": [
+          615,
+          615,
+          3
+        ],
+        "total_4px_groups": 283662,
+        "all_zero_groups": 0,
+        "all_255_groups": 3,
+        "all_zero_rate": 0.0,
+        "all_255_rate": 1.0575967172197898e-05,
+        "all_extreme_rate": 1.0575967172197898e-05
+      },
+      {
+        "image": "images\\rocket.png",
+        "shape": [
+          330,
+          496,
+          3
+        ],
+        "total_4px_groups": 122760,
+        "all_zero_groups": 0,
+        "all_255_groups": 0,
+        "all_zero_rate": 0.0,
+        "all_255_rate": 0.0,
+        "all_extreme_rate": 0.0
+      }
+    ]
+  },
+  "aggregate_summary": {
+    "key_mode": "single",
+    "keys_start": 137,
+    "keys_end": 137,
+    "num_keys": 1,
+    "samples_per_key": 200,
+    "group_index": 0,
+    "total_roundtrip_failures": 0,
+    "total_non_subset_cases": 0,
+    "scenario_summary": {
+      "value_0_without_perturb": {
+        "num_keys": 1,
+        "coverage_ratio_min": 1.0,
+        "coverage_ratio_mean": 1.0,
+        "coverage_ratio_max": 1.0,
+        "roundtrip_exact_rate_min": 1.0,
+        "roundtrip_exact_rate_mean": 1.0,
+        "roundtrip_exact_rate_max": 1.0,
+        "all_keys_subset_theoretical": true
+      },
+      "value_0_with_perturb": {
+        "num_keys": 1,
+        "coverage_ratio_min": 1.0,
+        "coverage_ratio_mean": 1.0,
+        "coverage_ratio_max": 1.0,
+        "roundtrip_exact_rate_min": 1.0,
+        "roundtrip_exact_rate_mean": 1.0,
+        "roundtrip_exact_rate_max": 1.0,
+        "all_keys_subset_theoretical": true
+      },
+      "value_255_without_perturb": {
+        "num_keys": 1,
+        "coverage_ratio_min": 1.0,
+        "coverage_ratio_mean": 1.0,
+        "coverage_ratio_max": 1.0,
+        "roundtrip_exact_rate_min": 1.0,
+        "roundtrip_exact_rate_mean": 1.0,
+        "roundtrip_exact_rate_max": 1.0,
+        "all_keys_subset_theoretical": true
+      },
+      "value_255_with_perturb": {
+        "num_keys": 1,
+        "coverage_ratio_min": 1.0,
+        "coverage_ratio_mean": 1.0,
+        "coverage_ratio_max": 1.0,
+        "roundtrip_exact_rate_min": 1.0,
+        "roundtrip_exact_rate_mean": 1.0,
+        "roundtrip_exact_rate_max": 1.0,
+        "all_keys_subset_theoretical": true
+      }
+    },
+    "acceptance": {
+      "all_roundtrip_exact_rate_is_1": true,
+      "all_observed_subset_theoretical": true,
+      "all_zero_theoretical_is_1": true,
+      "all_255_with_perturb_theoretical_is_16": true
+    },
+    "runtime_seconds": 0.2250205000018468
+  }
+}

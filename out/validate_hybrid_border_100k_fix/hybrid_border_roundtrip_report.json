@@ -1,0 +1,22 @@
+{
+  "iters": 100000,
+  "roundtrip_exact_count": 100000,
+  "roundtrip_exact_rate": 1.0,
+  "images_with_nonzero_blocksum_diff": 0,
+  "images_with_nonzero_blocksum_diff_rate": 0.0,
+  "total_nonzero_blocks": 0,
+  "total_blocks": 915903,
+  "nonzero_block_ratio": 0.0,
+  "global_max_abs_blocksum_diff": 0.0,
+  "total_fallback_blocks": 348,
+  "total_nonfallback_blocks": 915555,
+  "nonzero_fallback_blocks": 0,
+  "nonzero_nonfallback_blocks": 0,
+  "all_nonzero_blocks_are_fallback": true,
+  "n_values_with_nonzero": [],
+  "details_mode": "all",
+  "block_details_csv": "out\\validate_hybrid_border_100k_fix\\hybrid_border_block_details.csv",
+  "n_summary_csv": "out\\validate_hybrid_border_100k_fix\\hybrid_border_n_summary.csv",
+  "fallback_summary_csv": "out\\validate_hybrid_border_100k_fix\\hybrid_border_fallback_summary.csv",
+  "nonzero_examples": []
+}

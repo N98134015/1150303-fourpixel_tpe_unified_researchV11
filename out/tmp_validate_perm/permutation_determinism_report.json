@@ -1,0 +1,66 @@
+{
+  "platform": {
+    "python": "3.11.9",
+    "system": "Windows",
+    "release": "10",
+    "machine": "AMD64"
+  },
+  "config": {
+    "image_id": "nonceA",
+    "seed_mode": "per_block",
+    "repeats": 30,
+    "n_pix": 1024,
+    "block_index": 0,
+    "block_key": 137
+  },
+  "results": [
+    {
+      "kind": "logistic",
+      "repeats": 30,
+      "n_pix": 1024,
+      "seed_mode": "per_block",
+      "all_runs_identical": true,
+      "inverse_correct_all_runs": true,
+      "unique_perm_digests": 1,
+      "unique_inv_digests": 1,
+      "perm_sha256": "c701b4b92002a87e2b161764849981a292b637d1403d441e8ab3c086b1917a6c",
+      "inv_perm_sha256": "6c18192bb6a8437d268c982671e0730bd304b6bf31fc90adcc9fa0e262015ab6"
+    },
+    {
+      "kind": "mcml",
+      "repeats": 30,
+      "n_pix": 1024,
+      "seed_mode": "per_block",
+      "all_runs_identical": true,
+      "inverse_correct_all_runs": true,
+      "unique_perm_digests": 1,
+      "unique_inv_digests": 1,
+      "perm_sha256": "7e3a25fdf4a2bc0b64f213a461d4d3a13a0ce0a5e9883c4ae7395d57e8447633",
+      "inv_perm_sha256": "f0f3a106961b68465746b81b5eb72df41303d1b55a699a9b2a667598d6a714d4"
+    },
+    {
+      "kind": "ijcml",
+      "repeats": 30,
+      "n_pix": 1024,
+      "seed_mode": "per_block",
+      "all_runs_identical": true,
+      "inverse_correct_all_runs": true,
+      "unique_perm_digests": 1,
+      "unique_inv_digests": 1,
+      "perm_sha256": "7e3a25fdf4a2bc0b64f213a461d4d3a13a0ce0a5e9883c4ae7395d57e8447633",
+      "inv_perm_sha256": "f0f3a106961b68465746b81b5eb72df41303d1b55a699a9b2a667598d6a714d4"
+    },
+    {
+      "kind": "chacha20",
+      "repeats": 30,
+      "n_pix": 1024,
+      "seed_mode": "per_block",
+      "all_runs_identical": true,
+      "inverse_correct_all_runs": true,
+      "unique_perm_digests": 1,
+      "unique_inv_digests": 1,
+      "perm_sha256": "a1839f83f1db506ecd18cae0b79f475a3fb56addfbfd95e6e168609fbc3566ae",
+      "inv_perm_sha256": "c8c73b08691b695758f5092d9df35140ffe2abbae215a67c52d3fb9e9e7ff11b"
+    }
+  ]
+}

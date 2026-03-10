@@ -1,0 +1,451 @@
+# path: D:/10.期刊PAPER投稿/1140306-sum-preserving\1150116-Scientific Reports期刊論文要求修正事項\1150301-第二次審查意見分析.pdf
+# pages: 15
+
+
+===== PAGE 1 =====
+根據你提供的《第二次審查意見》文字，以及兩份附件（第一次審稿意見回覆對照表、第一次修正
+後論文 PDF）進行歸納與診斷： 
+（註：第二次審查意見我僅能依你貼上的文字翻譯與分析；另外，部分審查者建議引用之文獻因出
+版商存取限制，我無法在此環境逐段核對其「指定小節」內容，因此我不會宣稱其小節內具體寫
+法，而只會針對審查要求本身提出可落地的回覆與修稿策略。） 
+ 
+一、第二次審查意見（專業學術繁體中文翻譯） 
+（A）編輯意見 Editor Comments（翻譯） 
+雖然部分審查者對你近期的修訂努力表示滿意，但你的手稿目前仍存在若干缺陷，使其不適合以現
+狀直接接受發表。審查者指出稿件呈現品質不可接受，包括：圖像解析度偏低、版面編排較隨意、
+以及參考文獻存在錯誤。此外，仍有多項技術性脆弱點尚未被妥善處理，包括：Logistic 映射之金
+鑰空間不足、可能存在計時（timing）側通道攻擊風險、邊界像素（border pixels）處理未以公式化
+方式完整定義、以及缺乏「輸出分佈均勻性」的數學證明。 
+你必須提交一份完整、逐點（point-by-point）的回覆，對每一項審查意見進行細緻且具體的回應。
+所有被要求的數學公式、文獻更新、與實驗數據都必須提供。任何含糊、籠統或流於表面的回覆都
+完全不可接受。若未能嚴謹地修補上述技術問題，並將圖表與排版提升至正式 SCI 期刊出版標準，
+下一輪審查將導致拒稿。 
+對審查者建議新增之參考文獻，請進行批判性評估：僅引用對你的科學論證「嚴格必要」者；不要
+為了迎合建議而加入與論述無直接關聯之引用。請放心，編輯決策只取決於稿件本身的品質，而非
+是否納入特定建議文獻。 
+建議你在信中提及期限內提交修訂稿（編輯信建議於 2026/03/13 前提交） 。 
+ 
+（B）審查者 2 Reviewer 2（翻譯） 
+作者已修訂本文，我同意接受發表。 
+ 
+（C）審查者 5 Reviewer 5（翻譯） 
+作者已依我的意見與建議仔細修訂，我對修訂結果感到滿意。但在正式出版前，請作者留意以下事
+項： 
+1. 結論（Conclusion）章節內容應更為精煉，目前篇幅過長。 
+2. 若可行，建議作者提供測試影像資料庫（test image database）的 URL。 
+ 
+
+===== PAGE 2 =====
+（D）審查者 1 Reviewer 1（翻譯） 
+經仔細修訂後，本文已可接受出版。 
+ 
+（E）審查者 3 Reviewer 3（翻譯） 
+1. Logistic 映射的金鑰空間不足以抵抗暴力（brute-force）攻擊；使用新構造的二維或三維混
+沌映射更適合產生具更佳隨機性的狀態時間序列，例如 doi:10.1016/j.amc.2020.125153。 
+2. 引言可以擴充混沌系統應用的近期文獻回顧，納入例如 doi:10.1007/s00500-021-05849-4、
+doi:10.1142/S021812742250081X 等研究。 (Springer) 
+3. 你們的 key 是固定長期金鑰，還是一次一鑰（one-time one-key）？ 
+  - 若是固定金鑰：如何抵抗金鑰洩漏（key leakage）攻擊？ 
+  - 若是一次一鑰：需要提出金鑰生成機制。建議可由雜訊（noise）取得外部金鑰（外部
+熵源） ，並引入相關參考文獻（審查者舉例提及 doi:10.1016/j.optlaseng.2019.05.027 的某小
+節，以及 doi:10.1049/iet-ipr.2016.0040 的某些小節） 。 (ScienceDirect) 
+4. 依 Shannon 的秘密通訊理論，金鑰生成應獨立於明文；即使金鑰是由明文的雜湊值導出，
+也不符合此獨立性要求。 (Virginia CS) 
+（註：審查者文字中的 “bruce attack” 可視為 “brute-force attack” 的拼字錯誤；回覆時不必糾正
+對方拼字，但你可以在回覆中用正確術語「brute-force」敘述。） 
+ 
+（F）審查者 6 Reviewer 6（翻譯） 
+親愛的作者，雖然我對你們的修訂努力態度非常正面，但稿件整體呈現品質——尤其是圖表清晰度
+——遠低於 SCI 期刊標準。此外，仍有一些低階錯誤。綜合考量，我的決定是「大修（major 
+revision） 」 ，具體問題如下： 
+1. 請仔細核對所有參考文獻。有些文獻存在非常明顯的低階錯誤，例如第 15 篇文獻的作者列
+表完全錯誤。SCI 論文出版是嚴謹的工作，請避免此類疏失。 
+2. 文中圖表品質高度不理想：解析度過低、版面隨意，未達 SCI 出版要求。請重新繪製所有圖
+表為高解析度並嚴格標準化格式。 
+3. 純色區塊（pure color block）問題棘手：當四個像素全黑或全白時，像素總和達到極端值，
+輸出組合只剩唯一一種，導致加密失效。請說明在實務應用中如何避免此隱私洩漏風險。 
+4. 你們提到對 RGB 三通道使用相同 keystream 會留下殘餘相關性。最簡單修補方式是對三個
+通道生成不同混沌序列，便能補上此安全缺口，且不會破壞「和值保留」特性。 
+
+===== PAGE 3 =====
+【原稿】 
+對於彩色影像，我們考察了每個顏色通道內部以及不同通道之間的相關性。結果表明，每個通道內
+部的行為與灰階影像中觀察到的情況類似；加密有效地將最初較高的通道內相鄰相關性降低到接近
+零。由於自然場景的 RGB 成分存在顯著差異，原始彩色影像表現出強烈的跨通道相關性。使用四像
+素方案進行加密後，跨通道相關性顯著減弱。使用三像素方案得到的結果與之高度相似。顯然，這
+兩種方法都能夠破壞大部分跨通道統計關係。當相同的混沌密鑰流同步應用於所有顏色平面時，仍
+然存在一定程度的殘餘通道間相關性。這種殘餘耦合的出現是因為在每個通道中使用相同的置換和
+替換操作，導致這些通道之間一些共同的強度模式得以保留。 
+5. 你們四像素替換演算法包含大量條件分支。在現代 CPU 架構中，迴圈內條件分支容易造成
+執行時間波動，可能引發 timing 側通道攻擊。建議你們簡要討論此議題。 
+6. 邊界像素處理細節不清楚。你們提到影像尺寸若非 4 的倍數，會使用混合分組策略，但未提
+供具體數學公式。請補全此部分，使讀者可完整重現演算法。 
+7. 替換演算法的可逆性證明不錯，但缺乏「在給定總和下，輸出組合均勻分佈」的數學證明。
+若分佈有偏，攻擊者可能據此猜測明文。請加入此分析。 
+8. 你們目前假設縮圖是用簡單的區塊平均（block averaging）計算；但商用平台多採更進階的
+抗鋸齒濾波縮放（anti-aliasing filter scaling） 。最好以實驗驗證你們方法在主流縮放演算法下
+仍有效。 
+9. 用混沌序列做 permutation 是好主意，但有限精度下序列不可避免會出現相同值。請說明程
+式如何處理排序時的同值（sorting ties） 。不當處理會降低 permutation 的真實熵。 
+10. 你們對硬體加速的說法有矛盾：一方面說 32-bit word 有利並行加速，但另一方面基於 sum 
+值的多重條件分支會破壞硬體 pipeline。請修正或澄清此討論。 
+11. 坦白說，圖 2 的子圖 (e)、(f) 視覺呈現非常不理想。請確保所有圖表均符合出版標準並格式
+一致；粗糙的呈現會削弱專業感，也會損害稿件嚴謹性的觀感。 
+ 
+二、你目前「最關鍵的勝負手」 ：先看局勢，再下修稿優先序 
+1) 局勢判讀（你其實已經接近可接受） 
+• Reviewer 1、2、5 都明確偏向接受（只剩小修/排版/結論與資料來源） 。 
+• 真正卡關的是：Editor 指出的技術漏洞 + Reviewer 6 的 major revision 清單 + Reviewer 3 
+的 key-space / key management 要求。 
+=> 第二輪不是「再寫更多漂亮話」 ，而是用可驗證的數學、可重現的實驗、可出版的圖表與
+引用，一次把「不可接受項」清零。 
+
+===== PAGE 4 =====
+2) 編輯信的措辭已經很明確：這輪若還「含糊回覆」就會拒稿 
+所以你的回覆策略必須是： 
+• 每點都有：具體改動 + 章節/頁行定位 + 新增公式/證明/實驗結果 
+• 圖表與引用屬於「門檻項」 ：做不到＝直接被認定不符合 SCI 出版標準。Nature/Scientific 
+Reports 對圖檔與編排有明確要求（例如圖像解析度與向量格式建議） 。 (自然研究圖表指導) 
+•  
+ 
+三、從附件反推：為何編輯仍認定「key space、側通道、邊界、均勻性」沒解決？ 
+我直接用你目前修訂稿中的可核對內容指出「會被第二輪抓到」的點（這些都能對應到 
+Editor/Reviewer 3/6 的問題） ： 
+1) 你稿件仍把 Logistic map 當作核心 key schedule，且參數設定方式會引發 key-space 與 
+key-management 質疑 
+• 你在實驗設定中使用固定 μval=3.99，且 x_init「任意選取」高精度浮點。這種敘述在密碼審
+查語境下會被視為：key 定義不嚴謹、key space 估算不可信、且難以討論 key 泄漏模
+型。 【451:3†1150210-FourPixel Sum Preserving Encryption.pdf†L1-L9】 
+• 你在文內也明確寫到 logistic map 作為 key schedule 核心。 【451:4†1150210-FourPixel 
+Sum Preserving Encryption.pdf†L12-L19】 
+• 更要命的是：你描述曾使用「明文的 MD5 雜湊值」來導出/綁定 keystream（或初始化） ，
+這會直接踩到 Reviewer 3 以 Shannon 為依據的批評點：**key 不應依賴 plapdf†L7-L39】 
+同時 Shannon 原典確立了 secrecy system 的理論框(Virginia CS) 
+2) 你稿件對「RGB 同 keystream 會殘留相關性」目前仍停留在描述，且還說會犧牲交通道 sum-
+preservation 
+Reviewer 6 已給你最簡單、最容易過關的修補：三通道用三條不同序列即可。 channel sum-
+preservation（且其實 TPE 不需要） 」——這段等於承認你尚未採取最直接修補。 
+【451:12†1150210-FourPixel Sum Preserving Encryption.pdf†L27-L35】 
+3) 你稿件「均勻分佈」目前偏重直方圖視覺證據，甚至承認缺少量化（這會被認定不合格） 
+你文中自己寫到：chi-square 沒有明確量化時，依賴視覺證據。這種寫法在第二輪會被直接打回
+（Editor 已明講要數學/實驗資料、拒絕 superficial）。 【451:10†1150210-FourPixel Sum 
+Preserving Encryption.pdf†L10-L20】 
+另外，你的替換公式大量使用 mod（例如 mod(…+1) 或 mod(2e−…+1)） ，這正是 Reviewer 6 要你
+補「均勻性證明」的著 6】 
+
+===== PAGE 5 =====
+4) 邊界/非整除處理目前仍不夠「公式化、可重現」 ，且若提到 leftover pixels “left unchanged” 
+會被視為明文洩漏 
+雖然你主張 b 選擇 power-of-two 可避免 leftover，但 Reviewer 6/E 不完整。 【443:5†1150210-
+FourPixel Sum Preserving Encryption.pdf†L3-L17】 
+5) 圖表/ewer 6 直接判死刑 
+例如你的環境描述出現 “Fig. XX”。 【451:2†1150210-審稿意見與作者回應對照表.pdf†L1-L12】 
+Nature/Scientific Reports 對圖檔提交品質有明確要求；低解析、字體不一致、子圖排版混亂都是典
+型扣分點。 (自然研究圖表指導) 
+ 
+四、第二輪回覆「寫法技巧」 ：把回覆寫成可審核的「證據鏈1 句）**：用審查者原話關鍵名詞
+（key space / timing side-channel / border pixels / uniform distribution）。 
+2. 你的動作（可檢查）： 公式/定理/證明（Eq. (…), Proposition/Theorem …） 
+o 新增了哪個實驗（Fig./Table …，含參數、資料集、版本） 
+3. 結果（可量化）：提供新表格/新圖、統計檢定、或推導結論。 
+4. 可重現性：提供 pseudo-code、tie-breaking 規則、padding 規則、randomness 來源與種
+子衍生方式。 
+5. 引用（必要且精準）：只引用與此點直接相關者，符合 Editor 要求「不為塞 citation 而
+塞」 。 
+ 
+五、逐點給你「二次審查回覆＋修稿」的落地方案（對應 Editor + Reviewer 3/6） 
+下面我用「你該怎麼回 + 你該怎麼改」逐點整理。你可以直接拿去當第二輪 point-by-point 
+response 的骨架。 
+ 
+（1）呈現品質：低解析圖、隨意排版、圖 2(e)(f) 很糟、表格不規範 
+對應：Editor / Reviewer 6-2 / 6-11 
+你該怎麼改稿（必要動作） 
+• 所有圖重新輸出：優先用向量格式（PDF/EPS/SVG）或高 DPI 點陣（依圖類型） 。Nature 的
+圖檔建議與解析度規範可依其 artwork guide 執行。 (自然研究圖表指導) 
+• 統一：字體（Arial/Helvetica 類） 、字級、線寬、座標軸格式、子圖標記 (a)(b)(c)… 的位置與
+
+===== PAGE 6 =====
+大小。 
+• Fig.2(e)(f)：通常問題出在子圖尺寸不一致、裁切亂、對比太低、標註不清。你要做到「一眼
+看懂」 ： 
+o 子圖同寬同高、同解析度、同 margin 
+o 圖說（caption）清楚解釋 e/f 顯示什麼、如何比較 
+• 表格：用 Scientific Reports/Nature 常見格式（簡潔三線、避免花框） ，表題與註解完整。 
+你該怎麼回覆（寫法） 
+• 明確寫： 「We redrew all figures at publication quality and replaced Fig.2(e)(f) with high-
+resolution, standardized subfigures…」 
+• 並逐一列出：哪些圖更新、輸出格式、解析度、字體一致性、caption 是否重寫。 
+ 
+（2）參考文獻錯誤（尤其 ref.15 作者列完全錯） 
+對應：Editor / Reviewer 6-1 
+你該怎麼改稿 
+• 不要人工慢慢改：用 reference manager（EndNote/Zotero/BibTeX + Crossref/出版社資料）重
+新拉 metadata，再人工核對「作者順序、期刊名、卷期頁、年份、DOI」。 
+• 做一個「Reference QA 清單」 ：至少抽查全部 DOI 可解析、作者數量正確、沒有缺漏頁碼/
+卷期。 
+• 把你對照表裡的 placeholder（例如 Fig. XX）全部清掉（這種會被視為「草稿未完成」 ） 。 
+【451:2†1150210-審稿意見與作者回應對照表.pdf†L1-L12】 
+你該怎麼回覆 
+• 不要只說 “We checked references. ” 
+• 要寫： 「We re-validated all references against publisher metadata (DOI landing pages) and 
+corrected Ref.15 …」並指出改正內容（作者列、年份等） 。 
+ 
+（3）Logistic map key space 不足：改用 2D/3D 混沌映射或提升 key 定義與 key schedule 
+對應：Editor（inadequate key space）/ Reviewer 3（key space + 建議 2D/3D map） 
+這題是第二輪最致命、也最容易被拒稿的技術點之一。你現在的稿件敘述（固定 μval、x_init 任
+
+===== PAGE 7 =====
+選）會直接觸發「key 空間與 key 管理不可審核」 。 【451:3†1150210-FourPixel Sum Preserving 
+Encryption.pdf†L1-L9】 
+你該怎麼改稿（建議最低可接受解法） 
+我建議你採「兩層 key 架構主密鑰 K_master（長期、與 plaintext 無關） 
+2) 每張影像 nonce/IV（公開、每次不同） 
+3) 用 KDF/HKDF/HMAC 類把 K_master + nonce 導出： 
+• permutation seed 
+• substitution keystream seed 
+• RGB 三通道各自 seed（對應 Reviewer 6-4） 
+4. logistic/chaotic map 若仍保留：只能當「生成序列的動力系統」 ，其參數必須由上述 seed 
+嚴格定義，而不是 “selected arbitrarily”。 
+關鍵：你要在文中明確寫出 key schedule 的數學定義（例如 K_master → (μ, x0, …) 的 
+mapping） ，並重寫 key space 的計算方式：key space 由 KD chaotic map 作為主 keystream** 
+• Reviewer 3 提了 2D/3D chaotic map 的方向與例子（doi:10.1016/j.amc.2020.125153）。 
+• 你引言/參考文獻中也已經在鋪陳高維混沌（2D/4D/memristor/hyperchaotic）作為強化 key 
+space 與敏感度的方向。 【451:8†1150210-FourPixel Sum Preserving Encryption.pdf†L30-
+L34】 
+=> 所以你可以把 logistic map 降為 baseline（對照組） ，主方案改採 2D/3D 映射（或至少
+在 key_kind 實驗上把高維映射作為推薦配置） ，這會更符合第二輪審查期待。 
+你該怎麼回覆（寫法） 
+• 直接承認並修正： 
+o 「We agree that a pure 1D logistic-map parameterization can lead to insufficient 
+effective key space under finite precision…」 
+o 「We redesigned the key schedule so that the cryptographic key space is determined by 
+K_master (e.g., 128/256-bit), independent of plaintext…」 
+• 引用 Shannon 原典來回應「key independence」： (Virginia CS) 
+• 若你新增 2D/3D (Springer) 
+ 
+（4）Key 是固定還是 one-time？如何抗 key leakage？ 
+對應：Reviewer 3 
+
+===== PAGE 8 =====
+你必須選一個清楚、可被審核的 threat model，並把 key management 寫進論文（至少在 Security 
+Considerations/Threat Model 小節） 。 
+我建議你採「固定 master key + per-image nonce」（最容易過關、也最符合實務） ： 
+• master key 固定：好管理 
+• nonce 每次不同：可避免同 key 重用（尤其 permutation/keystream 重用問題） 
+• 對 key leakage： 
+o 明確說明：若 attacker 取得 K_master，系統失陷（這是所有對稱式加密的基本前
+提） ； 
+o 但你可以提出降低風險的工程措施：key rotation、HSM/TPM、分權保管等（點到即
+可，不要寫成產品白皮書） 。 
+若你要回應 reviewer 建議的「外部熵源/雜訊 one-time key」 
+• 你可以把它寫成「可選擇的 key generation mode」 ：例如以環境雜訊生成一次性 nonce（仍
+需與 master key 綁定） 。 
+• 審查者舉例提到 IET paper（doi:10.1049/iet-ipr.2016.0040）作為自然環境雜訊取 key 的參
+考方向。 (IET Research) 
+• 但：你不應宣稱採用了該文獻特定小節的做法，除非你真的讀過並引用其方法細節（這點我
+在此環境無法替你驗證） 。 
+ 
+（5）RGB 同 keystream 殘留相關性：請用三組序列（最簡修補） 
+對應：Reviewer 6-4 + Editor（technical vulnerabilities） 
+你稿件已承認同 keystream 會留下 residual correlation，並說「可以用 separate key，但會失去 
+cross-channel sum preservation」。 【451:12†1150210-FourPixel Sum Preserving 
+Encryption.pdf†L27-L35】 
+Reviewer 6 已告訴你：不用保 cross-channel sum（縮圖通常是 per-channel 生成） ，所以你直接
+做最簡修補即可。 
+你該怎麼改稿 
+• 明確定義：R/G/B 三通道各自的 permutation seed 與 substitution keystream seed（可由 
+KDF 派生三組） 。 
+• 把實驗補上： 
+o 原版（shared keystream） vs 新版（per-channel keystream） 
+
+===== PAGE 9 =====
+o 指標：跨通道相關係數、視覺比較、entropy/SSIM 不變性。 
+你該怎麼回覆 
+• 「We implemented independent chaotic sequences for each RGB channel… This removes 
+residual inter-channel correlation while preserving sum preservation within each channel…」 
+• 這句必須配合：你在方法章節改動位置、以及新表格/新圖。 
+ 
+（6）Timing side-channel：分支過多導致時間波動（至少要嚴肅討論，最好給 mitigation） 
+對應：Editor / Reviewer 6-5 
+審查者的擔憂是合理的：Kocher 的 timing attack 經典工作指出，資料依賴的運算時間可能洩漏秘
+密。 (Paul Kocher) 
+**你該怎麼改稿（兩層次，至台機器上量測你加密例程時間？（若加密在 client 端離線跑，遠端 
+attacker 通常量不到。） 
+• 但你仍要承認：若 attacker 可本機量測（co-located 或 API 服務） ，分支可能成為側通
+道。 
+• 第二層（加分但很有效）：提出降低風險的實作策略 
+o 用 branchless 寫法（以遮罩/算術選擇）或查表法（lookup-table）降低 branch-
+mispredict 波動 
+o 或將核心替換寫成固定步數的運算序列 
+o 或在補充材料提供 constant-time C 版本示意（不用完整工程化，但至少讓 reviewer 
+看見你「知道怎麼做」 ） 
+你該怎麼回覆 
+• 引 Kocher timing attack 作為依據，然後清楚寫： 
+o 你把這段新增到 Security Considerations 
+o 你做了哪些 mitigation（即便是「提供 constant-time 實作建議與未來工作」也要寫
+得具體） 
+ 
+（7）Border pixels / 非整除處理：你必須提供可重現的數學定義（不能只說“hybrid strategy”） 
+對應：Editor / Reviewer 6-6 
+
+===== PAGE 10 =====
+你目前的寫法仍會被認定「無法完全重現」 。 【443:5†1150210-FourPixel Sum Preserving 
+Encryption.pdf†L3-L17】 
+你該怎麼改稿（可過關的標準解） 
+• 在方法章節新增一個小節，例如 “Border handling and padding rule”，包含： 
+1. 給定原圖大小 H×W、block size b 
+2. 定義 padding 後大小：H’=ceil(H/b)·b，W’=ceil(W/b)·b 
+3. 定義 padding 值（replicate / reflect / constant / pseudo-random）——你要選一種並
+固定 
+4. 解密後如何裁回原尺寸（丟棄 padding 區） 
+• 若你還需要處理「像素總數不是 4 的倍數」 ：不要說 “left unchanged”。那會被當成明文洩
+漏。你要嘛： 
+o 嚴格限制 b（例如 b∈{8,16,32,64}）使 b² 可被 4 整除；並寫成 formal constraint； 
+o 或定義一個可逆 padding 讓總數湊成 4 的倍數。 
+ 
+（8）輸出均勻分佈（uniform output distribution）缺乏數學證明：必須補「可檢核」的推導＋最
+好加統計檢定 
+對應：Editor / Reviewer 6-7 
+你目前對 uniform 的論述偏向直方圖觀察，且承認缺乏量化就依賴視覺證據。 【451:10†1150210-
+FourPixel Sum Preserving Encryption.pdf†L10-L20】 
+第二輪已明確要求「數學證明」 。 
+你該怎麼改稿（我建議的寫法：一個定理 + 一個工程修補） 
+核心關鍵：你公式大量用 mod。若你的隨機數 r 取自固定 0..255，再去 mod 結構是核心。 
+【451:6†1150210-FourPixel Sum Preserving Encryption.pdf†L1-L36】 
+工程修補（非常推薦，且不會破壞你原本架構） 
+• 把「r 的生成」改成：針對每個 case 的模數 M，生成均勻分佈於 {0,…,M−1} 的 r_M 
+• 做法：rejection sampling（從 keystream 取 8/16/32-bit 值，落在可整除範圍才接受） 
+• 然後你就能寫出可證明的命題： 
+o 因為 mapping 是在大小為 M 的集合上做循環平移（或等價的雙射） ，而 r_M 均
+勻，所以輸出均勻。 
+
+===== PAGE 11 =====
+數學證明骨架（你回覆時要給 reviewer 的那種） 
+• Proposition/Theorem：在給定 sum S（或給定該 case 下的有效集合）時，替換映射是雙
+射；若 r_M 在有效集合上均勻，則輸出分佈均勻。 
+• Proof：用雙射 + 均勻分佈在雙射下保持均勻（measure-preserving）即可。 
+實驗補強（強烈建議，讓 Editor 覺得你很扎實） 
+• 對每個 S（或抽樣一組 S） ，統計輸出組合頻率，做 chi-square goodness-of-fit 
+• 你文中已提 chi-square，但缺量化；這 on.pdf†L10-L20】 
+ 
+（9）縮圖演算法假設太簡化：要測 anti-aliasing scaling（主流 resize） 
+對應：Reviewer 6-8 
+你現在假設 block averaging；但 reviewer 要你做「主流縮放演算法」實驗。你不必臆測商用平台
+用哪個，只要做到： 「主流插scale： 
+• OpenCV resize 提供多種 interpolation（例如 INTER_AREA, INTER_LINEAR, INTER_CUBIC, 
+INTER_LANCZOS4）。 (OpenCV 文檔) 
+• Pillow 也有對應 resampling 濾波（Lanczos/Bicubic 等） 。 (pc-pillow.readthedocs.io) 
+• 報告：縮圖結果圖 + 指標（SSIM/PSNR/face detector success/failure 你原文已有方向） 
+ 
+（10）Permutation tie-breaking：混沌序列有限精度造成相同值，排序同值要有規則 
+對應：Reviewer 6-9 
+你要提供「明確且可重現」的 tie-breaking 規則（否則 permutation 熵會被質疑） 。 
+你該怎麼改稿 
+• 最乾淨的規則：排序鍵為 (value, original_index) 
+• 或使用 stable sort，並明確寫：同值時保留原始索引順序。Python 文件明確保證 sort 的穩
+定性（st(Python documentation) 
+• 你文中已說用 Python + NumPy 等庫；把這條寫進方法章節 + 釋出程式即可。 
+【451:3†1150210-FourPixel Sum Preserving Encryption.pdf†L15-L19】 
+ 
+（11）硬體加速論述矛盾：32-bit word 有利 SIMD，但分支破壞 pipeline 
+
+===== PAGE 12 =====
+對應：Reviewer 6-10 
+你現文在 3.4.2 的確把 SIMD 加速講得偏樂觀。 【451:11†1150210-FourPixel Sum Preserving 
+Encryption.pdf†L12-L18】 
+你該怎麼改稿 
+• 把 claim 改成「條件式」或「可行性討論」 ： 
+o permutation（重排/索引）較容易向量化 
+o substitution 目前為 piecewise + branches，naïve SIMD 未必有效 
+o 若採 branchless/lookup-table，則可恢復向量化潛力（與 Reviewer 6-5 呼應） 
+你該怎麼回覆 
+• 直接承認並修正敘述，說明你已在文中澄清限制與可能的工程化路徑。 
+ 
+（12）pure color block：四像素全黑/全白導致唯一輸出組合，如何避免洩漏？ 
+對應：Reviewer 6-3 
+你文中甚至宣稱對全黑/全白也 robust。 【451:16†1150210-FourPixel Sum Preserving 
+Encryption.pdf†L1-L10】 
+這在第二輪會被抓住：因為「sum-preserving + 像素值範圍限制」下，極端 sum 的確會導致唯一
+解，這是理論上不可避免（不是你演算法特例，而是問題本身的性質） 。 
+你該怎麼回覆（最能說服 reviewer 的方式） 
+• 你要把它提升成「可證明的限制（limitation） 」而不是迴避： 
+o 若四像素皆在 [0,255]，且 sum S=0，唯一解就是 (0,0,0,0) 
+o 若 S=1020，唯一解 (255,255,255,255) 
+o 因此任何「完全保 sum、且像素不越界、且可逆」的方案都無法在這些極端 block 
+引入不確定性 
+• 接著給「實務緩解」而非「宣稱解決」 ： 
+o 這類 block 對縮圖本身就完全揭露（thumbnaeakage discussion（與 Editor 要求的 
+privacy leak 討論一致） 
+這一點你回覆要寫得誠實、數學化：承認不可避免並界定其影響範圍，反而更容易過關。 
+ 
+
+===== PAGE 13 =====
+（13）Reviewedata 的範例圖（rocket/astronaut/chelsea 等） ，而且還明寫未用 Kodak/USC-
+SIPI 等大型集。 【451:0†1150210-FourPixel Sum Preserving Encryption.pdf†L1-L12】 
+你該怎麼改稿 
+• 結論縮成： 
+1. 一句話總結貢獻（4-pixel SPE 解決 leftover、可逆、TPE） 
+2. 一句話總結安全與效能觀察 
+3. 一句話 limitations（pure-color extreme / side-channel / scaling） 
+4. 一句話 future work（高維 chaotic、constant-time、更多資料集） 
+• D(Scikit-image) 
+ 
+六、針對 Reviewer 3 提的「新增引用」 ：怎麼做才符合 Editor 的要求（只引必要） 
+Editor 明講：不要為迎合而塞引用。你的做法應該是： 
+1. 把 Reviewer 3 的三類引用需求拆開： 
+o （i）高維混沌/更佳隨機性（key space/randomness） 
+o （ii）混沌系統應用文獻回顧（引言補強） 
+o （iii）key generation from noise / key management（與 Shannon 獨立性一致） 
+2. 每一類最多挑 1–2 篇最「承重」的 
+o 例如： 
+▪ key space/高維混沌：可引用 Reviewer 指的 AMC 論文（或你文內已引用的 
+2D chaotic system 經典/近期高維） 。 
+▪ 引言補強：Springer 這篇 3D exponent chaotic map（Reviewer 指的 
+doi:10.1007/s00500-021-05849-4）你可挑其與「3D chaotic map / encryption」
+直接相關段落引用。 (Springer) 
+▪ key generation from noise：若你真的在文中加入「外部熵源/環境雜訊」模式，
+就引用那一篇最貼近的；不做就不要亂引。 (IET Research)ested references 
+and cited only those directly supporting the revised key schedule / threat 
+model …; other suggestions were not included because they are not essential to 
+the present argument. ” 
+ 
+
+===== PAGE 14 =====
+七、你可以直接套用的「第二輪回覆信」段落模板（高命中率寫法） 
+你可以在 Response letter 開頭加一段（英文）類似： 
+We sincerely thank the Editor and Reviewers for the second-round evaluation. In this revision, we (i) 
+redesigned the key schedule to ensure plaintext-independent key derivation and sufficient 
+cryptographic key space; (ii) provided explicit mathematical formulations for border handling and tie-
+breaking in permutation; (iii) added a formal proof/analysis for uniform output distribution and 
+strengthened statistical validation; (iv) evaluated thumbnail robustness under mainstream anti-
+aliasing scaling algorithms; and (v) redrew all figures and revalidated all references to meet Scientific 
+Reports publication standards. 
+然後每一點都用： 
+• Comment:（貼原文） 
+• Response:（先一句話給結論：Done / Revised / Clarified） 
+• Revision in manuscript:（Section, page/line, Eq/Fig/Table） 
+• New evidence:（新增公式、定理、實驗圖表） 
+ 
+八、最後的「交稿前 QA 清單」 （這輪能不能過，往往就差這個） 
+1. 圖檔 QA：放大 200–400% 看文字是否糊、線條是否鋸齒；子圖是否同尺寸；輸出格式是否
+符合 Nature guide。 (自然研究圖表指導) 
+2. 引用 QA：每一條 DOI 可解析、作者列正確、Ref.15 已修。 
+3. 威脅模型 QA：key 固定/one-time、是否 plaintext independent（明確寫、不要含糊） 。
+Shannon 這點要正面回應。 (Virginia CS) 
+4. 側通道 QA：至少有 Kocher timing attack 的引用與嚴肅討論，並澄清你的部署假設。 (Paul 
+Kocher) 
+5. border/padding QA：有明確公式/算法步驟（不是描述性文字） 。 
+6. 均勻性 QA：有「數學命題 + 證明」且有量化實驗（chi-square 等） 。 
+7. resize robustness QA：至少 3–4 種主流縮放法的實驗（OpenCV interpolation 是最方便的
+集合） 。 (OpenCV 文檔) 
+8. tie-breaking QA：排序同值規則寫進 paper，且與 code 一致；可引用 Python stable sort 
+保證。 (Python documentation) 
+9. 結論 QA：砍到精煉，補 Data availability（skimage.data 官方頁面） 。 (Scikit-image) 
+
+===== PAGE 15 =====
+ 
+如果你願意把「你打算採用的 key 定義（固定 master key？是否加 nonce？是否改 2D/3D chaotic 
+map？） 」用一句話定案，我可以再把上面第（3）（4）（8）三個最硬的技術點，幫你整理成可直接
+貼進論文的「方法小節文字＋回覆信逐點英文稿（含公式位置建議） 」 ；同時把 Reviewer 6 的 11 
+點整理成一份「一頁式修改對照表」 ，讓你在期限前最有效率清掉拒稿風險。 
+ 

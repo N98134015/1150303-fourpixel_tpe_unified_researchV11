@@ -1,0 +1,1250 @@
+# path: C:/Users/Arthur/Desktop/1150219_Response_to_Reviewers_Final_V3.pdf
+# pages: 47
+
+
+===== PAGE 1 =====
+Revision and Reply 
+Manuscript: “Four -Pixel Sum -Preserving Encryption Using the Chaotic Map for High 
+Thumbnail-Preserving Image Security” 
+We thank the Editor and Reviewers for their constructive comments. We have revised 
+the manuscript accordingly and provide a point-by-point response below. For convenience, 
+we indicate where the relevant changes appear in the revised manuscript 
+(page/section/figure/table). 
+Summary of major revisions 
+• Revised Abstract/Keywords and strengthened the Introduction with updated (2024 –
+2026) related work and references. 
+• Added a dedicated discussion of chaotic -generator limitations and modular upgraded 
+options (Section 2.2). 
+• Clarified the algorithm description with explicit pseudocode (Algorithms 1 –2) and an 
+updated flowchart (Fig. 1). 
+• Added detailed experimental environment and dataset descriptions (Sections 4.1–4.2). 
+• Expanded evaluation across thumbnail fidelity, statistical tests, robustness, threat -
+model/CPA considerations, and runtime efficiency (Sections 4.3–4.8; Tables 1–4; Figs. 
+2–6). The runtime analysis (new Fig. 6 and Table 4) was added in response to reviewer 
+requests for concrete efficiency benchmarks (e.g., C16, C26, C37, C46). 
+• In addition to addressing the reviewers’ insightful comments point by point, we have 
+undertaken substantial revisions throughout the manuscript. The theoretical framework, 
+methodological description, experimental design, result analysis, and discussion 
+sections have been significantly strengthened and expanded to enhance the rigor and 
+scholarly contribution of the study. Furthermore, the manuscript has been carefully 
+reorganized and linguistically refined to improve clarity, coherence, and readability. 
+All revisions and newly added content have been clearly highlighted in the revised 
+manuscript for ease of reference （pp1-4, pp8-11, pp13-14, p17, pp19-20, pp.23-24, 
+p28). We sincerely appreciate the reviewers’ constructive feedback, which has 
+substantially improved the quality and robustness of our study. 
+ 
+Reply to the first referee 
+C1. Comment: In thumbnail-preserving encryption, all information is hidden except for a 
+recognizable low-resolution thumbnail of the encrypted image. The authors proposed a 
+four-pixel sum -preserving encryption method with a chaotic map, which addresses the 
+problem of unencrypted residual pixels. A sum -preserving substitution operation ensures 
+
+===== PAGE 2 =====
+the sum of the pixel values in each encrypted four -pixel group is unchanged after 
+encryption. Some existing methods are combined together. What is the novelty and what 
+are the functions for final security? 
+R1. Author response: Thank you for the comment. We clarified the novelty and the security role 
+of the proposed scheme in three concrete ways. First, we made the core contribution explicit: the 
+paper introduces  a four -pixel sum -preserving transformation (4px SPE) and an invertible 
+construction that enables thumbnail-preserving encryption while fully covering pixels in common 
+byte-oriented block sizes. Second, we reorganized the Introduction into a concise contribution list 
+and strengthened the motivation and gap statement. Third, we added a dedicated threat-model and 
+scope discussion to clearly distinguish thumbnail -preserving encryption from conventional  full-
+confidentiality encryption, and to explain what security guarantees are (and are not) targeted under 
+the sum- preserving constraint. 
+Author action: We have clarified the novelty at two complementary levels: (i) the algorithmic 
+design novelty and (ii) the system-level security novelty under the thumbnail-preserving setting. 
+(1) Algorithmic novelty. The core contribution is a four -pixel sum-preserving encryption (SPE) 
+substitution that eliminates the leftover-pixel issue inherent to two- or three-pixel groupings. Unlike 
+prior schemes that operate on pairs or triplets (which do  not evenly tile common block sizes), our 
+four-pixel grouping aligns naturally with typical image blocks (e.g., 8×8, 16×16), ensuring that no 
+pixels remain unencrypted. To the best of our knowledge, this is the first mathematically explicit 
+four-pixel SPE formulation that directly addresses the block-misalignment problem of three-pixel 
+schemes. The larger grouping also expands the per-group combinatorial space to 2564 possibilities 
+(vs. 2563 for three-pixel groupings) and increases diffusion within each group, thereby improving 
+resistance to brute-force and statistical attacks. We have added a dedicated paragraph in the revised 
+manuscript to contrast our approach with prior two- and three-pixel methods. 
+(2) In the system -level security novelty under the thumbnail -preserving setting, the following 
+aspects are addressed: security functions and evaluation. In thumbnail-preserving encryption (TPE), 
+the objective is not to produce fully noise-like ciphertext at all scales, but to preserve low-frequency 
+content at thumbnail resolution while concealing high -frequency details at full resolution. The 
+threat model has been refined, and the intended security properties have been clarified. In the 
+revised manuscript, comprehensive security metrics are presented, demonstrating that the proposed 
+scheme achieves robust security while preserving a functional thumbnail. For instance, 
+experimental results demonstrate the presence of near -ideal randomness in cipher images, wi th 
+Shannon entropy values approximating 7.9 bits, which is the maximum attainable value of 8 bits 
+for 8-bit pixels. Furthermore, the spatial correlations exhibited a certain degree of disruption, with 
+the 4-pixel correlation being found to be lower than th at of the 3 -pixel correlation. Furthermore, 
+standard sensitivity and security metrics (e.g., NPCR/UACI) are reported, and resistance under 
+relevant attack settings is discussed. The findings of this study lend support to the hypothesis that 
+the proposed four-pixel SPE enhances security while preserving the intended functionality of the 
+thumbnail. 
+
+===== PAGE 3 =====
+Location in revised manuscript: Abstract (p.1); Introduction contribution list (pp.3-4); Section 3.4 
+(p.13); Section 4.7 (pp.24-26) 
+ 
+C2. Comment: The authors claimed that “This paper introduces the first mathematically  
+rigorous four-pixel SPE operation, which is proposed to address the alignment and security 
+limitations of the two-pixel and three-pixel TPE variants.” the rigorous equation should be 
+inserted in the context. What does four-pixel encryption mean and what is its advantage? 
+R2. Author response:  We appreciate the reviewer’s suggestion. We improved the 
+mathematical exposition of the four -pixel construction and its  advantages. The revised 
+manuscript now provides: (i) explicit pseudocode for  encryption/decryption to clarify the 
+complete execution path; (ii) a clearer explanation of the  sum-range constraints and the 
+piecewise structure required to maintain bounded integer pixels; and (iii) a complete case-
+wise formulation in the Appendix for readers who want the full closed-form specification. 
+In addition, we report an exhaustive verification over 4,294,967,296 four -pixel 
+combinations, supporting the claim that the finalized 4px mapping is invertible and lossless. 
+Author action: The rigorous definition and the corresponding equation of the four -pixel 
+SPE operation have been relocated to immediately follow its initial mention after the 
+Introduction. In addition, an attempt was made to elucidate two complementary levels. 
+Two aspects of particular significance in this context are the algorithmic design novelty 
+and the system -level security novelty under the thumbnail -preserving setting. It is 
+important to note that these two aspects are complementary in nature. The nove lty of the 
+algorithmic design and system-level security is examined under the thumbnail -preserving 
+setting. The complete algorithm architecture is presented herein in order to ensure optimal 
+readability and logical continuity. This objective is realized by directing the reader to the 
+Appendix. 
+We also clarify the meaning and advantages of “four-pixel encryption.” 
+(1) Meaning. “Four-pixel encryption” means processing pixels in groups of four, where the 
+substitution is constrained so that the sum of the four pixel values is preserved before and 
+after encryption. Each four-pixel group is transformed as a unit under a pseudorandom key 
+(or keystream), while preserving the group sum and thus the local mean intensity at the 
+thumbnail scale. 
+(2) Advantage. Using four-pixel groups tiles evenly into common block sizes and memory-
+alignment-friendly dimensions (4, 8, 16, 32, …), thereby avoiding leftover pixels that can 
+arise with three -pixel groupings (e.g., within an 8×8 block). Eliminating such  leftover 
+pixels improves security (no plaintext leakage from partially encrypted blocks) and 
+
+===== PAGE 4 =====
+simplifies implementation. The larger group size also increases intra -group diffusion: a 
+change in one pixel affects the other three pixels in the group. 
+Author action: Location in revised manuscript: Algorithm 1 (p.8); Algorithm 2 (p.11); 
+Section 3.4.4 (p.13); Appendix (pp.29-31) 
+ 
+C3. Comment:  Several references are outdated. It is recommended that the authors 
+incorporate more recent advances in the field to better reflect current research trends. Li 
+YC, et al. Journal of Optics, 2025, 27(4): 045606. Hu L Y, et al. Expert Systems with  
+Applications, 2026, 301: 130442. Zhang B, et al. Digital Signal Processing, 2026,  170: 
+105791. Zhu XY, et al. Nonlinear Dynamics, 2026, 115: 1-19. 
+https://doi.org/10.1007/s11071-025-11972-w. LL Hu, et al. Knowledge -Based Systems, 
+2025, 324: 113804. N Zhou, et al. International Journal of Theoretical Physics 63(4): 100. 
+G D Ye, et al. Mathematics and Computers in Simulation, 2025, 237: 316-334. 
+R3. Author response: Thank you for pointing this out. We updated and expanded the 
+related-work discussion and  refreshed the reference list with recent studies (including 
+2022-2026 works), while also removing  or deprioritizing less relevant/outdated citations. 
+The Introduction was rewritten to better position  the proposed method relative to recent 
+chaotic-image-encryption and thumbnail-preserving encryption literature. 
+Author action: We have updated the literature review to incorporate recent (2022 –2026) 
+advances in chaotic image encryption and related techniques, including the works 
+suggested by the reviewer. Specifically, we have revised the Introduction and Related 
+Work to add and d iscuss multiple recent directions (e.g., fractional -order hyperchaotic 
+systems, memristive Hopfield neural network –based encryption with FPGA 
+implementations, and coupling-enhanced hyperchaotic maps). All newly cited works have 
+been added to the reference list in the revised manuscript. 
+Moreover, we have clarified the positioning of our contribution in the context of thumbnail-
+preserving encryption (TPE), emphasizing that our objective (thumbnail usability with full-
+resolution privacy) differs from conventional “fully noise-like ciphertext” designs. 
+The following documents will be referenced: 
+1. The image encryption system based on optical orbital angular momentum holography 
+and nonlinear authentication. Li YC, et al. Journal of Optics, 27(4): 045606. 
+https://doi.org/10.1088/2040-8986/adbcc2. (2025) 
+https://iopscience.iop.org/article/10.1088/2040-8986/adbcc2 
+
+===== PAGE 5 =====
+2. Hu LY, et al.: Color image encryption and authentication algorithm integrating 
+computational ghost imaging with quaternion multi -parameter discrete fractional angular 
+transform. Expert Systems with Applications, 
+301:130442. https://doi.org/10.1016/j.eswa.2025.130442. (2026)  
+3. Zhang B, et al. Novel 4D chaotic system based on memristor and its application in secure 
+color image encryption. Digital Signal Processing 170:105791. 
+https://doi.org/10.1016/j.dsp.2025.105791 (2026) 
+4. Zhu XY, et al. Visually secure medical image encryption algorithm based on improved 
+YOLOv11 and replacement strategy for region of interest. Nonlinear Dynamics 115:1–19. 
+https://doi.org/10.1007/s11071-025-11972-w (2026) 
+5. Hu LL, et al. Visually meaningful triple images encryption algorithm based on 2D 
+compressive sensing and multi-region embedding. Knowledge-Based Systems 324:113804. 
+https://doi.org/10.1016/j.knosys.2025.113804 (2025) 
+6. Zhou N, et al. A Quantum Image Encryption and Watermarking Algorithm Based on 
+QDCT and Baker map. International Journal of Theoretical Physics 63(4):100. 
+https://doi.org/10.1007/s10773-024-05630-x (2024) 
+7. Ye GD, et al. Image hiding algorithm based on local binary pattern and compressive 
+sensing. Mathematics and Computers in Simulation 237:316 –334. 
+https://doi.org/10.1016/j.matcom.2025.01.027 (2025) 
+Location in revised manuscript: Introduction (pp.1-4); References (pp.32-33) 
+ 
+C4. Comment:  Authors should carefully check for grammatical errors and spelling 
+mistakes in their writing. 
+R4. Author response: Thank you. We performed a thorough language revision across the 
+manuscript to improve  readability, correct grammatical issues, and standardize 
+terminology and notation. 
+Author action: Location in revised manuscript: Throughout the manuscript. 
+ 
+C5. Comment: It is too ideal that MSE=0. 
+R5. Author response: Thank you for raising this point. In the revised manuscript, the 
+reported MSE = 0 (and PSNR =  infinity) corresponds to the comparison between the 
+decrypted image and the original plaintext. 
+
+===== PAGE 6 =====
+Author action: This result is expected because the proposed scheme is designed to be 
+lossless and exactly  invertible: the decryption inverts the permutation and the sum -
+preserving substitution without quantization loss. To avoid confusion, we explicitly explain 
+this interpretation in the text and report decryption-validation metrics (including SSIM(orig 
+vs dec) = 1 and PSNR(orig vs dec) =  infinity / MSE = 0) separately from cipher -vs-plain 
+disruption metrics. 
+Location in revised manuscript: Section 4.3 (pp.14-17); Table 1 (p.18); Table 2 (p.20) 
+ 
+C6. Comment: The results should be explained carefully and theoretically. 
+R6. Author response:  We appreciate the reviewer’s suggestion. We expanded the 
+interpretation of the experimental results and added clearer  theoretical discussion of what 
+each metric means under the thumbnail -preserving (sum -preserving) constraint. In 
+particular, we explain why certain standard indicators  (entropy/histogram/correlation, 
+NPCR/UACI) are informative but not sufficient on their own, and  we discuss how sum 
+preservation inherently changes the security/perception trade-off. We also strengthened the 
+threat-model/CPA-oriented discussion to make the reasoning and limitations explicit. 
+Author action: We have expanded the theoretical interpretation of all major experimental 
+results and linked them explicitly to the design principles of TPE and SPE. In the revised 
+manuscript, each metric is accompanied by explanation grounded in cryptographic 
+reasoning and the properties of our permutation–substitution design. In particular: 
+(i) Adjacent-pixel correlation. We explain how global chaotic permutation and four -pixel 
+substitution reduce neighboring -pixel dependencies, yielding correlations close to zero 
+(and sometimes slightly negative), especially because the four -pixel grouping c an align 
+naturally with 2×2 local structures. 
+(ii) Histogram and entropy. We discuss why a near -uniform histogram is desired and 
+interpret the entropy results, noting that while sum -preservation imposes constraints, the 
+pseudorandom substitution yields distributions close to uniform under those constraints. 
+(iii) Robustness to noise. We add a dedicated subsection analyzing how channel noise in 
+ciphertext affects decryption quality. We report the observed degradation trends and 
+explain why four -pixel diffusion can mitigate local error propagation relative to u neven 
+groupings. 
+(iv) Thumbnail quality (SSIM/PSNR). We clarify that higher similarity at the thumbnail 
+scale is an intended feature of TPE and explain the security–utility trade-off under matched 
+thumbnail scales, while emphasizing that full-resolution similarity remains very low (high 
+privacy). 
+
+===== PAGE 7 =====
+Location in revised manuscript: Section 3.4 (p.13); Sections 4.3 -4.8 (pp.14-27); Section 
+4.7 (pp.24-26); Conclusions (p.28) 
+ 
+C7. Comment: The code should be shared publicly. 
+R7. Author response: Thank you. We recognize the importance of reproducibility. In the 
+revised manuscript, we added a detailed description of the experimental environment 
+(hardware/software) and the evaluation dataset (Sections 4.1–4.2). We will include a Code 
+and Data Availability Statement consistent with the journal’s guidelines, and we intend to 
+share our implementation to the greatest extent possible. If immediate public release of the 
+full source code is not feasible due to a pending patent application and responsible 
+disclosure/security considerations, we will state this explicitly and provide alternative 
+access. Specifically, we will (a) provide the source code privately to editors/reviewers upon 
+request for verification, and/or (b) release a minimal reproducible package  (e.g., 
+scripts/binaries, sample inputs/outputs, and machine -readable results) sufficient to 
+reproduce all reported metrics and figures. This approach ensures reproducibility while we 
+address IP constraints, and we will update the public release plan once the relevant 
+processes are completed. 
+Author action:  Location in revised manuscript: Sections 4.1 -4.2 (p.14); 
+Declarations/Additional information (p.28) 
+ 
+C8. Comment: There are no comparisons with recent benchmarks. 
+R8. Author response: Thank you. We strengthened the evaluation and positioning in two 
+ways. First, we provide a  controlled, side-by-side baseline comparison between the prior 
+three-pixel SPE scheme and the proposed four-pixel SPE scheme under matched conditions, 
+so the performance and security  differences can be interpreted directly. Second, we 
+expanded the broader positioning by (i)  updating the related-work discussion with recent 
+literature and (ii) adding a runtime and ablation- based analysis (key_kind/perm_kind) that 
+helps contextualize the proposed method's efficiency and modular design. We also clarify 
+why direct benchmarking against conventional encryption  (e.g., AES) is not meaningful 
+for the thumbnail-preserving objective. 
+Author action: Location in revised manuscript: Section 4 (pp.14 -27); Tables 1-4 (pp.18, 
+20, 24, 27); Figs. 2-6 (pp.16, 18, 23, 25, 26); Section 4.8 (pp.25-27); Fig. 6 (p.26); Table 4 
+(p.27) 
+ 
+
+===== PAGE 8 =====
+C9. Comment: It is interesting and I would like to suggest its acceptance after revision. 
+R9. Author response: We sincerely thank the reviewer for the positive evaluation of our 
+work and for recommending acceptance after revision. We greatly appreciate your 
+recognition of the significance of this study. In the revised manuscript, we have carefully 
+addressed all com ments and implemented comprehensive improvements to enhance the 
+rigor and completeness of the paper. We sincerely hope that the revised version meets the 
+publication standards of the journal and thank you again for your valuable and constructive 
+feedback. 
+  
+
+===== PAGE 9 =====
+Reply to the second referee 
+C1. Comment: The current abstract should be refined and expanded to concisely address 
+the research background, identify the knowledge gap, state the motivation, outline the  
+study’s content (including its novelty and contributions), summarize key findings  (e.g., 
+performance metrics of the newly designed chaotic system), and highlight the significance 
+of the work. Please refer to State -dependent variable fractional -order hyperchaotic 
+dynamics in a coupled quadratic map: a novel system for  high-performance image  
+protection and Dynamic analysis and FPGA  implementation of a fractional -order 
+memristive hopfield neural network with hidden chaotic dual-wing attractors for revisions. 
+R1. Author response: Thank you. We revised the Abstract to provide a clearer and more 
+complete overview, including  background, the knowledge gap, the main technical 
+contribution (4px SPE construction), and a concise summary of the evaluation findings. 
+Author action: Location in revised manuscript: Abstract (p.1) 
+ 
+C2. Comment:  Please pay attention to the consistency and standard usage of key 
+terminology. For example, both "chaotic map" and "chaotic mapping" appear in the 
+manuscript. Generally, "chaotic map" is the more standard term. 
+R2. Author response:  Thank you. We reviewed the manuscript for terminology 
+consistency and standardized key terms  (e.g., chaotic generator, sum -preserving 
+encryption/transformation, thumbnail -preserving encryption). We also ensured 
+abbreviations (e.g., SPE) are defined at first use and used consistently thereafter. 
+Author action: Location in revised manuscript: Throughout the manuscript (especially 
+Sections 1-3) 
+ 
+C3. Comment: The authors should adjust the keywords to better reflect the content and  
+contributions of the manuscript. Please refer to Two-dimensional coupling-enhanced cubic 
+hyperchaotic map with exponential parameters: construction,  analysis, and application in 
+hierarchical significance-aware multi-image encryption and Dynamic analysis and FPGA 
+implementation of a fractional -order memristive hopfield neural network with hidden 
+chaotic dual-wing attractors for revisions. For example, the authors could consid er using 
+the keywords "Chaotic map " and "Security analysis". 
+R3. Author response:  Thank you. We updated the Keywords to better reflect the key 
+methodological components (four -pixel SPE, chaotic generator modularity, thumbnail -
+preserving encryption) and the paper's main focus. 
+
+===== PAGE 10 =====
+Author action: Location in revised manuscript: Keywords (p.1) 
+ 
+C4. Comment:  Given that your work focuses on chaotic encryption, the Introduction 
+should provide a systematic and categorized overview of recent chaotic encryption works  
+based on new techniques (neural networks, quantum computing, etc.), such as  Dynamics 
+analysis, synchronization and FPGA implementation of multiscroll  Hopfield neural 
+networks with non -polynomial memristor, Dynamic analysis  and FPGA implementation 
+of a fractional-order memristive hopfield neural 
+network with hidden chaotic dual -wing attractors, State -dependent variable  fractional-
+order hyperchaotic dynamics in a coupled quadratic map: a novel  system for high -
+performance image protection, and Two -dimensional coupling -enhanced cubic 
+hyperchaotic map with exponential parameters: construction,  analysis, and application in 
+hierarchical significance-aware multi-image encryption. 
+R4. Author response:  Thank you. We expanded the Introduction and related -work 
+discussion to provide a more  systematic overview of recent chaotic encryption and 
+thumbnail-preserving encryption research, and we clarified where the proposed four-pixel 
+SPE design fits relative to existing approaches. 
+Author action: For each category, we cite representative recent works (including the 
+suggested references) and summarize their technical approaches. We then clarify how 
+our objective differs: in the thumbnail -preserving encryption (TPE) setting, preserving a 
+low-resolution preview is a design requirement rather than a byproduct. Accordingly, we 
+position our contribution as  addressing a gap in TPE—namely, improving alignment and 
+strengthening security under a usability constraint —while noting that the proposed 
+framework can incorporate more advanced chaotic generators as an extension.  
+Location in revised manuscript: Introduction (pp.1-4); References (pp.32-33) 
+ 
+C5. Comment: In Section 4, please clearly specify the software and hardware environment 
+used in your experiments, as well as the image dataset employed. Please refer to  Two-
+dimensional coupling -enhanced cubic hyperchaotic map with exponential  parameters: 
+construction, analysis, and application in hierarchical significance -aware multi -image 
+encryption and Dynamic analysis and FPGA implementation  of a fractional -order 
+memristive hopfield neural network with hidden chaotic dual-wing attractors for revisions. 
+R5. Author response:  We appreciate the reviewer’s suggestion. We added explicit 
+experimental reproducibility details, including the  hardware/software configuration and 
+the dataset description, so that readers can reproduce the reported results more reliably. 
+
+===== PAGE 11 =====
+Author action: The revised manuscript now reports the operating system, CPU, memory, 
+and the main software stack (including library versions) used in the experiments, together 
+with any reproducibility settings. We also specify the image dataset and its source, 
+including the exact image names and preprocessing steps. These additions improve 
+transparency and enable replication.  
+Location in revised manuscript: Sections 4.1-4.2 (p.14) 
+ 
+C6. Comment: I appreciate the alignment advantage of the 4-pixel design; it makes perfect 
+sense for hardware compatibility. However, the theoretical jump from 3 -pixel to 4 -pixel 
+seems mathematically straightforward. Could you elaborate more on any  unique 
+mathematical challenges you faced during this derivation to highlight the  theoretical 
+contribution? 
+R6. Author response:  We appreciate the reviewer’s suggestion. We expanded the 
+theoretical and practical explanation of why moving from three -pixel to four -pixel 
+grouping is not only an alignment change but also a non -trivial mathematical redesign. In 
+particular, we clarify the boundary conditions caused by the expanded sum range (0  to 
+1020) and explain how the piecewise mapping is constructed to ensure bounded integer 
+outputs and exact invertibility. The Appendix provides the full case -wise equations for 
+completeness. 
+While the generalization may appear straightforward, the 4 -pixel construction must 
+simultaneously satisfy (i) exact sum preservation, (ii) bijectivity for lossless decryption, 
+(iii) bounded -range constraints under 8 -bit integers (avoiding overflow/out -of-range 
+values), and (iv) block -alignment requirements that eliminate leftover pixels under 
+standard tiling. We revised the exposition to explicitly state these constraints and provide 
+a clearer, case-based derivation (with corresponding inverse mappings) in the Appendix, 
+thereby making the theoretical contribution and its correctness conditions explicit. 
+Author action:  Location in revised manuscript: Section 3.4.1 -3.4.4 (p.13); Appendix 
+(pp.29-31) 
+ 
+C7. Comment: You utilized the classical 1D Logistic map. While it's a standard choice, 
+in 2025/2026, reviewers usually expect something more robust, like a hyperchaotic or  2D 
+map, to avoid known security windows. If you decide to stick with 1D, please  provide a 
+stronger justification or discussion on its security boundaries. 
+R7. Author response: We appreciate the reviewer’s suggestion. We agree that the 1D 
+logistic map alone is not a sufficient security primitive and that finite-precision effects can 
+
+===== PAGE 12 =====
+weaken naive chaos -based designs. To address this, we added Section  2.2 to explicitly 
+discuss these limitations and to motivate upgraded generator options. We also implemented 
+a modular generator interface (key_kind /perm_kind) and report controlled  comparisons 
+using upgraded chaotic generators (e.g., MCML/IJCML), including their effect on entropy-
+related indicators and runtime. 
+Author action: In the revision, we explicitly acknowledge finite precision limitations of 
+the classical logistic dynamics (e.g., periodic windows/orbits) and clarify why relying on 
+it as the sole security foundation is risky. We therefore treat the Logistic map only as a  
+baseline (ablation) component, and we provide a stronger alternative chaotic mechanism 
+in the implementation and experiments, with clear documentation of its role and threat 
+model implications. We also add a short discussion placing our design choices in the 
+context of recent hyperchaotic/fractional order chaotic system trends, as suggested by the 
+reviewer. The present study will no longer focus on 1D chaotic systems; instead, the 
+parameter effects of keystream generators (key kind) and permutation generat ors (perm 
+kind) will be compared. 
+Location in revised manuscript: Section 2.2 (p.5); Section 4.1 (p.14); Table 2 (p.20); 
+Section 4.8 (pp.25-27); Table 4 (p.27); Fig. 6 (p.26) 
+ 
+C8. Comment: You mentioned that the 4 -pixel scheme is naturally integrated with byte -
+oriented systems and offers computational efficiency. This is a great selling point.  But I 
+didn't see a runtime comparison (in milliseconds) against the 3-pixel scheme. Please add a 
+table to quantitatively prove this speedup —it would really strengthen  your claim. Please 
+refer to State -dependent variable fractional -order hyperchaotic  dynamics in a coupled 
+quadratic map: a novel system for high -performance image  protection and Dynamics 
+analysis, synchronization and FPGA implementation of  multiscroll Hopfield neural 
+networks with non-polynomial memristor for revisions. 
+R8. Author response:  We appreciate the reviewer’s suggestion. We added an explicit 
+runtime efficiency analysis and report mean encryption/decryption times in milliseconds 
+(and aggregate seconds where appropriate). This directly supports the claim that the four -
+pixel design is naturally integrated with common byte-oriented block sizes and can be more 
+efficient in practice. The new runtime analysis is presented in the newly added Fig. 6 and 
+Table 4. For example, Table 4 reports that the mean overall encryption time is 2547.1 ms 
+for 3px and 2564.5 ms for 4px on the evaluated dataset; and at b = 64, the mean encryption 
+time is 2,786.2 ms (3px) versus 1,548.8 ms (4px), indicating that the 4px design can be 
+significantly faster for larger blocks in our implementation. 
+ 
+
+===== PAGE 13 =====
+ 
+ 
+ 
+Author action:  Location in revised manuscript: Section 4.8 (pp.25 -27); Fig. 6 (p.26); 
+Table 4 (p.27) 
+ 
+C9. Comment: In Section 4.2, the histogram analysis currently relies on visual inspection. 
+To make your argument bulletproof, I suggest calculating the Chi -square statistics for the 
+encrypted images. This quantitative metric will convincingly demonstrate the  uniformity 
+to the readers better than just visual plots. Please refer to Two -dimensional coupling -
+enhanced cubic hyperchaotic map with exponential parameters: construction, analysis, and 
+application in hierarchical significance -aware multi -image encryption and Dynamic 
+analysis and FPGA implementation of a  fractional-order memristive hopfield neu ral 
+network with hidden chaotic dual-wing attractors for revisions. 
+R9. Author response:  Thank you for the suggestion. In the revised manuscript, we 
+expanded the histogram analysis and  explicitly discuss the chi -square goodness -of-fit 
+
+
+===== PAGE 14 =====
+perspective, while also emphasizing why histogram-only evaluation can be misleading for 
+thumbnail-preserving (sum-preserving) schemes. We therefore report histogram evidence 
+alongside entropy and correlation indicators to support a more balanced assessment. 
+Author action:  Location in revised manuscript: Section 4.4 (pp.17 -18); Fig. 3 (p.18); 
+Table 1 (p.18) 
+ 
+C10. Comment: Currently, the comparison is mainly against the 3-pixel SPE scheme. To 
+show the broader impact of your work, it would be beneficial to compare your results with 
+other non-SPE TPE methods (like those using approximation embedding). This would help 
+position your work better in the wider field. 
+R10. Author response:  Thank you. We clarified the scope of our comparisons and 
+positioned the proposed scheme  within the broader thumbnail -preserving encryption 
+context. The three-pixel SPE method is used as the primary baseline because it is the closest 
+comparable sum -preserving design under matched  objectives and constraints. We also 
+added discussion explaining why conventional encryption benchmarks (e.g., AES) target a 
+different objective (full confidentiality) and are not directly comparable to TPE. 
+Author action:  The revised manuscript includes a small summary table contrasting 
+alignment behavior, leakage–usability trade-offs, and reported security/efficiency metrics 
+(when available) across these categories. This contextual comparison positions the 
+proposed 4-pixel SPE as a competitive option within the broader TPE landscape rather than 
+only an incremental refinement within the SPE family. 
+Location in revised manuscript: Introduction (pp.1-4); Section 4.8 (pp.25-27); Conclusions 
+(p.28) 
+ 
+C11. Comment: The paper focuses a lot on encryption security. However, since this is  
+Thumbnail-Preserving Encryption, we need to see more about the thumbnail quality. Could 
+you add PSNR/SSIM metrics comparing your generated thumbnail vs. a  standard 
+downsampled image? This confirms the "usability" aspect. 
+R11. Author response:  Thank you. We expanded Section 4.3 (Visual Inspection and 
+Thumbnail Fidelity) and provide representative examples across thumbnail block sizes (Fig. 
+2) to discuss usability of the preserved thumbnail. For the thumbnail definition used in this 
+work (block a veraging over each b×b block), sum preservation implies that the block -
+averaged thumbnail derived from the ciphertext equals the corresponding standard block -
+averaged thumbnail derived from the plaintext. Therefore, for this thumbnail definition, 
+SSIM = 1 and PSNR = ∞ between the ciphertext -derived thumbnail and the plaintext -
+
+===== PAGE 15 =====
+derived standard downsample. We also report block -sum preservation validation and 
+lossless decryption results (Table 1 and Table 2) to support both availability and 
+reversibility. 
+ 
+ 
+
+
+===== PAGE 16 =====
+Author action:  The revised manuscript compares the thumbnail obtained from the 
+encrypted image with a standard thumbnail produced by downsampling the original 
+image, and reports PSNR, SSIM, and MSE. The results show high -fidelity thumbnail 
+preservation (high PSNR and SSIM close to 1), thereby supporting the usability objective 
+of TPE alongside the security analysis.  
+Location in revised manuscript: Section 4.3 (pp.14-17); Fig. 2 (p.16); Table 1 (p.18) 
+ 
+C12. Comment: Section 4.3 notes that cross-channel correlation persists because the same 
+key is used for RGB. While honesty is good, this is a security gap. Could you suggest a  
+simple mechanism (e.g., channel -dependent perturbations) to fix this? It would  make the 
+scheme look much stronger. 
+R12. Author response: Thank you. We expanded the discussion and evaluation of cross-
+channel correlations for color  images. The revised manuscript reports that cross -channel 
+correlations are substantially reduced after encryption (e.g., from approximately 0.98 pre-
+encryption to approximately 0.14 post - encryption in an example), and we explain why 
+some residual coupling may remain if a shared keystream is synchronously applied across 
+color channels. 
+Author action: Location in revised manuscript: Section 4.5 (pp.19 -23); Table 1 (p.18); 
+Fig. 4 (p.23) 
+ 
+C13. Comment:  The brute-force analysis is detailed, but what about Chosen Plaintext 
+Attacks (CPA)? If an attacker inputs a specific pattern (like a black image with a single  
+white pixel), can they deduce the permutation? Adding a paragraph on CPA  resistance 
+would significantly complete the security analysis. 
+R13. Author response: We appreciate the reviewer’s suggestion. We added a dedicated 
+threat-model and cryptanalysis -oriented discussion addressing  chosen-plaintext attack 
+(CPA) considerations in the context of sum -preserving TPE. Because  diffusion is 
+inherently local under the block -sum constraint, we evaluate local CPA sensitivity  using 
+an impulse-response style test and report NPCR/UACI differences as a function of block  
+size. 
+The TPE model does not pursue global avalanche, but rather local diffusion and global 
+locality. It is anticipated that the global NPCR/UACI will be extremely low; otherwise, the 
+thumbnail would be corrupted. In the context of this experimental design, the discrepancy 
+manifests solely on a localised basis and is approximately random in nature. Consequently, 
+it is not possible to directly infer the arrangement rule from the difference image. We 
+
+===== PAGE 17 =====
+explain that thumbnail -preserving encryption imposes an inherent locality constraint: 
+perturbations in the plaintext are not intended to diffuse globally, because preserving a 
+stable preview requires limited distortion at low frequencies. Accordingly, we a nalyze 
+CPA-style probes (e.g., impulse patterns) under the TPE threat model and report empirical 
+measurements at both the global image level and the affected block level. The revised 
+discussion clarifies what information may be inferred from localized chan ges and, 
+importantly, what is not revealed about the key-dependent permutation/substitution beyond 
+the designed thumbnail leakage. This addition completes the security discussion by 
+explicitly addressing CPA-related concerns in the intended application setting. 
+ 
+ 
+
+
+===== PAGE 18 =====
+Author action: Location in revised manuscript: Section 4.7 (pp.24-26); Fig. 5 (p.25) 
+ 
+C14. Comment: The derivation in the Appendix is very detailed, which is good. However, 
+the presentation of the piecewise functions is a bit hard to follow visually. I suggest  using 
+a cleaner equation block format or a table to make it easier for future  researchers to 
+reproduce your work. 
+R14 Author response:  Thank you. We agree that the case -wise formulation can be 
+difficult to parse. In the revised manuscript we improved readability by presenting the full 
+procedure as pseudocode (Algorithms 1-2) and by clearly pointing readers to the Appendix 
+only for the complete closed -form case  equations. We also revised notation and 
+explanations to reduce ambiguity when moving between case conditions. 
+Author action: Location in revised manuscript: Algorithm 1 (p.8); Algorithm 2 (p.11); 
+Section 3.4.4 (p.13); Appendix (pp.29-31) 
+ 
+C15. Comment: The conclusion section of the manuscript requires rewriting to provide  
+potential readers with a clearer grasp of the motivations, content, significance,  limitations 
+of the work, and possible future follow -up research. Please refer to Two -dimensional 
+coupling-enhanced cubic hyperchaotic map with exponential  parameters: construction, 
+analysis, and application in hierarchical significance -aware multi -image encryption and 
+Dynamic analysis and FPGA implementation of a  fractional-order memristive hopfield 
+neural network with hidden chaotic dual-wing attractors for revisions. 
+R15. Author response: Thank you. We rewrote and expanded the Conclusion to better 
+summarize the main contribution,  key empirical findings, practical implications (e.g., 
+privacy vs thumbnail availability trade-offs), and limitations/future directions. 
+Author action: Location in revised manuscript: Conclusions (p.28) 
+ 
+C16. Comment: Please appropriately refine the reference list. Remove outdated and low-
+impact references where possible, and instead provide more comprehensive introduction,  
+analysis, discussion, and comparison of the most recent relevant works, particularly  those 
+related to chaotic encryption. This will help highlight the comprehensiveness, novelty, and 
+superiority of your work. 
+R16. Author response: We appreciate the reviewer’s suggestion. We refined and updated 
+the reference list, adding recent works where appropriate,  removing outdated/low -
+relevance references, and ensuring consistent bibliographic formatting. 
+
+===== PAGE 19 =====
+Author action: In the revised paper, we pruned older or low-impact citations and replaced 
+them with a curated set of recent (2024–2026) publications in chaotic image encryption, as 
+recommended. For example, we now cite state -of-the-art advances in hyperchaotic map 
+design, fractional -order chaotic systems, memristive neural -network chaos, and other 
+modern cryptographic frameworks. These additions ensure our Introduction and Related 
+Work discuss the latest methodologies (e.g. high -dimensional or coupling -enhanced 
+chaotic ma ps, FPGA -based implementations) and clearly position our four -pixel SPE 
+scheme relative to them. In particular, we expanded the discussion to compare our work’s 
+novelty and advantages against these recent works – highlighting, for instance, that we 
+tackle the pixel-group alignment problem which most recent chaos -based schemes do not 
+address. We also emphasize how our approach achieves competitive or superior security 
+performance (entropy, correlation, etc.) compared to prior thumbnail -preserving 
+encryption methods, thereby underlining the comprehensiveness, novelty, and superiority 
+of our contributions as suggested by the reviewer. All new references have been integrated 
+into the Introduction and Discussion, and the reference list now reflects a modern and 
+relevant bibliography in line with current research trends. 
+Location in revised manuscript: References (pp.32-33) 
+  
+
+===== PAGE 20 =====
+Reviewer 3 
+C1. Comment: The formalization of a four -pixel SPE scheme is a clear and meaningful 
+advancement over prior three -pixel approaches. The alignment with common image 
+block sizes resolves practical implementation issues.  
+Author response: We sincerely thank the reviewer for this encouraging assessment. We 
+appreciate your recognition that the four-pixel SPE formalization is not only a conceptual 
+refinement, but also a practically motivated improvement over three -pixel grouping. 
+Aligning the construction with commonly used image block sizes was a central design 
+goal, precisely to avoid implementation edge cases and to support reliable block -wise 
+processing in TPE settings. We hope that the revised manuscript meets the journal’s 
+publication sta ndards, and we are grateful again for your positive and constructive 
+feedback. 
+ 
+C2. Comment:  The authors thoroughly test the algorithm across billions of pixel 
+combinations, proving reversibility and robustness under extreme values.  
+Author response:  We greatly appreciate the reviewer’s positive evaluation of our 
+validation strategy. In particular, we are grateful that you acknowledge the importance 
+of extensive verification across a very large input space, as this directly supports the 
+claim of strict  reversibility and correct handling of boundary/extreme values. Ensuring 
+that the mapping remains well -defined and invertible under all edge cases was a key 
+priority in our study. We sincerely hope the revised version satisfies the journal ’s 
+standards, and  we thank you again for highlighting this aspect of our work.  
+ 
+C3. Comment: The scheme maintains a practical trade -off between thumbnail usability 
+and security, which is central to TPE applications.  
+Author response:  We thank the reviewer for recognizing the central objective of 
+thumbnail-preserving encryption and for affirming the balance emphasized in our work. 
+We fully agree that TPE is inherently a “utility –privacy” design problem, where 
+thumbnail usability must be  retained while suppressing visually informative content that 
+could enable inference from ciphertext. Our revised presentation aims to make this trade -
+off explicit and to clarify why our design choices target the requirements of real TPE 
+workflows. We appr eciate your supportive comment and hope the revised manuscript 
+meets the journal’s publication criteria.  
+ 
+
+===== PAGE 21 =====
+C4. Comment: The paper is well-structured, with a logical flow from problem statement 
+to experimental validation.  
+Author response: We are grateful for the reviewer’s positive feedback on the structure 
+and clarity of the manuscript. We intentionally organized the paper to progress from the 
+motivating problem and design requirements, to the formal scheme description, and then 
+to experim ental validation, so that the technical contributions can be assessed 
+transparently. Your comment reassures us that this narrative design improves readability 
+and helps communicate the study’s contribution effectively. We thank you again for your 
+constructive assessment and hope the revised manuscript is suitable for publication in 
+Scientific Reports.  
+ 
+Areas for Improvement  
+C1. Comment:  While key space and sensitivity are discussed, a more formal security 
+analysis (e.g., against chosen -plaintext or differential attacks) would strengthen the  
+cryptographic claims. Consider including a comparative analysis of resistance to specific 
+attack models mentioned in related TPE literature. 
+R1. Author response: Thank you. We strengthened the security analysis by adding an 
+explicit threat model and a cryptanalysis -oriented discussion. In addition to standard 
+statistical indicators, we include analysis that directly reflects sum-preservation leakage by 
+quantifying the ambiguity of pixel tuples given a fixed block sum (Table 3 and Fig 5), and 
+we discuss CPA considerations with a local diffusion experiment. 
+Furthermore, we now compare our scheme’s attack resistance with that reported in related 
+TPE literature. In particular, we note that the lack of global diffusion is a known limitation 
+in all thumbnail-preserving schemes, and we have highlighted that our approach shares this 
+limitation and suggest possible remedies like multi -round encryption in future work. 
+However, in terms of local diffusion strength and statistical randomness, our four -pixel 
+scheme outperforms the prior three -pixel scheme, thereby improv ing security within the 
+constraints of the TPE paradigm. All these points are now explicitly discussed to address 
+the reviewer’s concern about formal security analysis and comparative evaluation of attack 
+resistance. 
+Author action: Location in revised manuscript: Section 4.6-4.7 (pp.23-25); Table 3 (p.24); 
+Fig. 5 (p.24-25) 
+ 
+C2. Comment: The computational efficiency claims (e.g., suitability for edge devices) 
+need more concrete metrics: execution time, memory footprint, or comparisons with other 
+
+===== PAGE 22 =====
+TPE schemes in terms of speed. Mentioning actual SIMD optimization results or hardware 
+implementation benchmarks would be valuable. 
+R2. Author response: Thank you for the comment. We added a detailed runtime efficiency 
+analysis (mean encryption/decryption time in milliseconds) and discussed computational 
+aspects relevant to practical deployment. We also clarified why the four-pixel construction 
+integrates well with common power -of-two block sizes and can reduce implementation 
+overhead compared with uneven groupings.  The runtime results are summarized in the 
+newly added Fig. 6 and Table 4. 
+ 
+ 
+
+
+===== PAGE 23 =====
+ 
+Author action: Location in revised manuscript: Section 3.4.2 (p.13); Section 4.8 (pp.2 5-
+27); Table 4 (p.27); Fig. 6 (p.25-26) 
+ 
+C3. Comment:  The piecewise encryption/decryption formulas in the Appendix are 
+detailed but dense. A higher -level intuitive explanation of the design rationale (e.g., why  
+four cases, how they ensure range validity) in the main text could improve readability. 
+R3. Author response: Thank you. We expanded the intuitive explanation of the sum -
+preserving constraints and the piecewise design. To support rigor, we also report an 
+exhaustive invertibility validation (4,294,967,296 four-pixel combinations) and present the 
+operational steps a s pseudocode, while keeping the full case -wise equations in the 
+Appendix for completeness. 
+Author action: In the revised manuscript, we have reformatted the four -case encryption 
+derivations in a much more reader-friendly way. Specifically, instead of a dense piecewise 
+block of text, we now present the encryption rule for the four-pixel groups in a consolidated 
+equation set with clearly labeled cases, and we also provide a summary table that 
+enumerates each case (condition) and the corresponding operation step -by-step. All 
+notation has been reviewed and disambiguated for clarity. For example, we ensure that 
+each variable (pixel index, group index, chaotic sequence value, etc.) is defined before use, 
+and we use consistent symbols throughout the derivation. 
+Location in revised manuscript: Section 3.4.4 (p.13); Algorithm 2 verification note (p.11); 
+Appendix (pp.29-31); References (pp.32-33) 
+ 
+
+
+===== PAGE 24 =====
+C4. Comment: The paper notes that larger block sizes ( \(b \geq 32\)) make thumbnails  
+unrecognizable. This could be discussed further: is there a recommended block size  for 
+specific use cases (e.g., cloud preview vs. archival)? 
+R4. Author response: Thank you. We expanded the discussion of block-size selection and 
+its practical implications. The revised manuscript explains the trade-off between thumbnail 
+availability (smaller blocks preserve more structure) and privacy (larger blocks increase 
+disruption). We also note the observed behavior that when block size reaches 32 or higher, 
+encrypted images become visually unrecognizable and the face recognition process has 
+proven unsuccessful, which is consistent with the intended privacy strengthening at larger 
+block sizes. In addition, we report how block size impacts runtime so readers can select 
+parameters based on deployment goals. 
+ 
+ 
+
+
+===== PAGE 25 =====
+ 
+Author action: Location in revised manuscript: Section 4.3 (pp.14-17); Fig. 2 (p. 15-16); 
+Section 4.8 (pp.25-27); Fig. 6 (p.26); Table 4 (p.27) 
+ 
+C5. Comment: A brief discussion on how the proposed TPE scheme compares with non-
+sum-preserving encryption in terms of security overhead would contextualize its niche. 
+R5. Author response: Thank you. We clarified the relationship between sum -preserving 
+thumbnail-preserving encryption and conventional full -confidentiality encryption. We 
+emphasize that the proposed method is not intended to replace standard ciphers (e.g., AES) 
+in settings requiring full semantic  security, but rather to support use cases that explicitly 
+require thumbnail availability. We added  discussion on how this objective difference 
+affects what comparisons are meaningful and how overhead/security should be interpreted. 
+
+
+===== PAGE 26 =====
+ 
+Author action:  Location in revised manuscript: Section 4.7 (pp.24 -26); Section 4.8 
+(pp.25-27); Conclusions (p.28) 
+ 
+C6. Comment: Ensure all figure/table references are correctly placed (e.g., Figs. 1 –2 are 
+described before they appear). The acronym “SPE” is used extensively; consider reminding 
+readers of its meaning occasionally in later sections. 
+R6. Author response: Thank you. We reviewed figure/table ordering and cross-references, 
+and ensured that all figures/tables are introduced before being referenced. We also verified 
+that key acronyms (including SPE) are defined at first use and used consistently. 
+We will also ensure that “SPE (sum-preserving encryption)” is defined upon first use and 
+briefly reminded at later key points where multiple related terms (TPE/SPE) might cause 
+confusion. 
+Author action: Location in revised manuscript: Throughout the manuscript 
+ 
+C7. Comment: Finally, this manuscript presents a well -designed and experimentally validated 
+improvement to TPE schemes. It is suitable for publication after addressing the above points, 
+particularly regarding deeper security analysis and performance quantification.  
+
+
+===== PAGE 27 =====
+R7. Author response: We sincerely thank the reviewer for this positive overall assessment of 
+our revised manuscript and for recognizing its contribution as a well -designed and 
+experimentally validated improvement to TPE schemes. We particularly appreciate your clear 
+guidance that the key remaining priorities concern deeper security analysis and more explicit 
+performance quantification. In the revised version, we have carefully addressed the points raised 
+above and strengthened the manuscript accordingly, aiming to improve both the rigor of the 
+security discussion and the transparency of the performance evaluation. We hope that the 
+revised manuscript now meets the publication standards of Scientific Reports, and we thank you 
+again for your valuable and constructive feedback. 
+  
+
+===== PAGE 28 =====
+Reviewer 4 
+This paper proposes a four -pixel sum -preserving encryption (SPE) scheme using a 
+logistic chaotic map to address the block alignment issues inherent in previous three -
+pixel methods. By grouping pixels into fours, it aligns with standard image block sizes, 
+ensuring full encryption without residual pixels while preserving low -resolution 
+thumbnails for cloud usability. Frankly speaking, this work makes a practical engineering 
+improvement, but the theoretical novelty is somewhat thin. It feels more like a patch to 
+the 3-pixel version than a distinct breakthrough. The reliance on the simple 1D Logistic 
+Map is a significant weakness for modern cryptography. I recommend a Major Revision.  
+C1. Comment: Weak Chaotic Map: Using the classic 1D Logistic Map is quite risky for a 
+security paper today. It has a discontinuous chaotic range and known vulnerabilities. Even 
+with your scaling technique, it’s often considered insufficient compared to  hyperchaotic 
+maps. You really need to justify this or upgrade the map. 
+R1. Author response: We appreciate this forward-looking suggestion. We agree that the 
+1D logistic map alone is not a sufficient security primitive and that finite-precision effects 
+can weaken naive chaos-based designs. To address this, we added Section 2.2 to explicitly 
+discuss these limitations and to motivate upgraded generator options. We also implemented 
+a modular generator interface (key_kind/perm_kind) and report controlled  comparisons 
+using upgraded chaotic generators (e.g., MCML/IJCML), including their effect on entropy-
+related indicators and runtime. 
+The reviewers' concerns regarding the utilisation of the classical 1D logistic map and the 
+potential ramifications of finite precision are acknowledged. The following changes will 
+be made in the revision: The following two points will be clarified: firstly , the role of the 
+chaotic generator in the design will be elucidated; and secondly, the key/sequence 
+generation pathway will be strengthened. In this study, the results of our research for two 
+distinct configurations will be reported. Firstly, an examinati on will be conducted of the 
+results for the logistic map configuration. Secondly, an analysis will be conducted of the 
+results for alternative chaotic generators available in the implementation. These generators 
+are labelled MCML and IJCML in the experimen tal suite. The statistical security metrics 
+(entropy, correlation, and key sensitivity) demonstrate consistent high performance across 
+the range of generator options. It is imperative to undertake a thorough review of the 
+manuscript to ensure that claims r egarding security are not made in an overly optimistic 
+manner, solely on the basis of the concept of "chaos". Instead, reliance should be placed 
+on quantifiable cryptographic and statistical evidence. Furthermore, it will be made explicit 
+that the proposed scheme is a TPE/SPE design with a defined usability –privacy trade-off, 
+rather than a replacement for conventional cryptography. 
+
+===== PAGE 29 =====
+ 
+ 
+ 
+Author action:  Revised Method (chaotic sequence generation / permutation) added 
+justification and upgraded generator discussion; experimental section reports results across 
+map configurations. 
+
+
+===== PAGE 30 =====
+Location in revised manuscript: Section 2.2 (p.5); Section 4.1 (p.14); Table 2 (p.20); 
+Section 4.8 (pp.25-27); Table 4 (p.27); Fig. 6 (p.26) 
+ 
+C2. Comment: Incremental Innovation: Moving from a 3-pixel to a 4-pixel group solves 
+the alignment problem, sure, but is there any deeper mathematical contribution? Just  
+changing the group size feels incremental. You should emphasize the unique non -linear 
+challenges in the 4-pixel equation design that weren't present before. 
+R2. Author response: Thank you. We expanded the manuscript to better articulate the 
+non-triviality of the four -pixel construction. Beyond the alignment benefit, we now (i) 
+detail the boundary -condition handling  required by the expanded sum range and (ii) 
+quantify how sum -preservation constrains (and still  leaves large ambiguity in) the 
+underlying pixel values. Table 3 and the discussion in the key -space/sensitivity section 
+provide a more formal perspective on this point. 
+Author action: We have addressed the choice of chaotic map and the possibility of multi-
+round encryption in the revision. First, we acknowledge the limitations of the classical 1D 
+logistic map that we used that well-known issues with finite-precision implementations and 
+potential periodic behaviors. In response to earlier reviews, we have in fact updated our 
+implementation to include a more robust chaotic sequence for the key permutation stage, 
+that is effectively treating the logistic map as a baseline and integrating a stronger chaos 
+source in the revised experiments. We now explicitly mention in the manuscript that the 
+logistic map was kept primarily for continuity with previous SPE schemes and fair 
+comparison, but we augmented the system with a more secure pseudorandom  number 
+generator to bolster the encryption, it could be seen as analogous to using a hyperchaotic 
+or higher-dimensional map without changing the overall algorithm structure. 
+Nonetheless, we concur with the reviewer's assertion that the development of an advanced 
+chaotic map or multi-round scheme represents a promising avenue for enhancing security 
+measures. By incorporating this acknowledgement, it is evident to readers that w e have 
+deliberated and will pursue such enhancements in future endeavors. Indeed, recent works 
+in the literature are cited as possible guides for designing a multi -round or hyperchaos -
+enhanced version. In summary, the revision discusses the rationale behin d the utilisation 
+of a logistic map in a single round in this work, primarily for the purposes of comparability 
+and simplicity. However, it also acknowledges the potential for enhancement of the 
+approach through the incorporation of more complex chaos or additional rounds. This 
+addresses the concern raised by the reviewer regarding the continued enhancement of 
+diffusion and security beyond the present design. 
+Location in revised manuscript: Section 3.4.3 -3.4.4 (p.13); Section 4.6 (pp.23 -24); Table 
+3 (p.24) 
+
+===== PAGE 31 =====
+C3. Comment: Static Permutation Issue: You mentioned using a fixed initial condition for 
+block permutation to ensure fair comparison. This is dangerous in practice. If the  
+permutation map is static, it leaks structural information across images. You really  must 
+implement a dynamic, image-dependent permutation to claim high security. 
+R3. Author response: Thank you. We clarified and strengthened the permutation design 
+to avoid static patterns. The  revised manuscript explains that the permutation generator 
+supports a reseeding strategy (e.g.,  index-dependent reseeding in the mcml, ijcml mode), 
+so each block can have a distinct permutation order rather than reusing a fixed permutation 
+across all blocks. 
+Author action: The current manuscript text explicitly states that a fixed initial condition 
+was used “to facilitate a fair comparison,” and also notes that this may cause permutation 
+patterns to repeat and reduce randomness. We will revise the scheme description and 
+implementation to ensure dynamic permutation, e.g., by continuing the chaotic iteration 
+across blocks without reinitialization, and/or deriving block -specific initial states from a 
+master key and block index (and optionally an image-specific nonce/hash). This eliminates 
+structural repetition across blocks/images in practical deployment while preserving 
+reversibility. 
+Location in revised manuscript: Section 3.2.2 (p.9); Algorithm 1 (p.8) 
+ 
+C4. Comment: Local vs. Global Diffusion: I understand TPE limits diffusion to preserve  
+thumbnails, but your diffusion is strictly intra -block. If I modify one pixel, the  change is 
+contained within just 4 pixels. This makes it vulnerable to chosen -plaintext attacks. You 
+need a rigorous discussion on why this low diffusion is acceptable here. 
+R4. Author response: Thank you. We explicitly discuss the local-versus-global diffusion 
+issue as an inherent constraint of sum-preserving TPE. We clarify that diffusion is confined 
+to the block containing the modified  pixel, and we evaluate local CPA sensitivity 
+accordingly. We also highlight this limitation and its implications in the Conclusion. 
+We agree that diffusion is limited under the thumbnail -/sum-preserving constraint. Our 
+design performs permutation within blocks and sum-preserving substitution within 4-pixel 
+groups; this inherently enforces a local structure. We will explicitly clarify t his trade-off 
+and incorporate differential evidence. In the revision, we will (i) state the threat model 
+more clearly, (ii) position the scheme as TPE/SPE rather than semantic-secure encryption, 
+and (iii) add an optional extension discussion (inter -block mixing) for scenarios requiring 
+stronger diffusion at the cost of thumbnail usability. 
+
+===== PAGE 32 =====
+Author action:  Location in revised manuscript: Section 4.7 (pp.24 -26); Fig. 5 (p.25); 
+Conclusions (p.28) 
+ 
+C5. Comment: Information Leakage of Sums: Since you preserve the sum of every 4 -
+pixel block, the "thumbnail" is essentially plaintext. An attacker knows the exact local  
+luminosity. You need to explicitly analyze how much semantic information is leaked. Don't 
+just say "it's a feature"; quantify the privacy risk. 
+R5. Author response: Thank you. We added an explicit analysis of information leakage 
+induced by sum preservation.  Specifically, the revised manuscript quantifies the number 
+of feasible pixel tuples consistent with  a given block sum (Table 3), and discusses how 
+increasing the tuple size (3px to 4px) increases  ambiguity under the sum constraint. This 
+strengthens the discussion of what is leaked (a linear  constraint) versus what remains 
+hidden (the specific tuple configuration and permutation). 
+Author action:  We will strengthen the manuscript by adding an explicit “information 
+leakage” discussion. Preserving the sum S of each group constrains the plaintext space and 
+reveals a coarse luminance signal. Practical leakage controlled by block size: as already 
+observed in Section 4.3, increasing bbb makes the encrypted image visually meaningless 
+and breaks face detection; thus bbb directly tunes the amount of usable thumbnail 
+information exposed. 
+Location in revised manuscript: Section 4.3 (pp.14-17); Section 4.6 (pp.23 -24); Table 3 
+(p.24); Section 3.4.3 (p.13) 
+ 
+C6. Comment: Effective Key Space: You claim a key space $> 2^{128}$, but with a 1D  
+Logistic Map, the effective chaotic range for $ \mu$ is narrow (3.9 -4.0). Floating -point 
+precision degradation also reduces the effective key space. Please provide a more realistic 
+calculation of the effective key space. 
+R6. Author response: Thank you. We clarified the effective key definition and key space. 
+In the revised manuscript, the secret-key material is defined as a 256-bit master key, while 
+(μ, x0) and other generator parameters are treated as derived/quantized parameters obtained 
+deterministically from the master key. This avoids over-claiming security from an idealized 
+continuous-parameter model and  makes the key -space statement depend on fixed -length 
+key material rather than real-number precision. 
+We appreciate this important point. We will revise the key -space analysis to avoid over -
+claiming and to reflect finite-precision implementation realities. In the current manuscript, 
+the logistic-map parameter μ is restricted to a narrow interval (e.g., 3.9 9–4.00), and the 
+
+===== PAGE 33 =====
+initial condition is represented in double precision; thus the number of distinguishable 
+parameter states is limited by floating -point resolution. We will provide a more rigorous 
+estimate under finite precision (based on representable values) and clearly define the actual 
+key material. 
+Furthermore, we will strengthen the key schedule by introducing an explicit master key 
+from which all chaotic parameters and permutation seeds are derived deterministically (e.g., 
+via a cryptographic hash), so that the effective key space is governed by th e master key 
+length rather than the float parameterization. Our experimental metadata already uses a 
+256-bit master key representation in the implementation, and we will document this 
+explicitly in the revised manuscript. 
+Author action: Location in revised manuscript: Section 2.2 (p.5); Sections 3.1-3.2.4 (pp.6-
+10); Section 4.6 (pp.23-24) 
+ 
+C7. Comment: Comparison Fairness: You mainly compare against the 3-pixel scheme. To 
+be convincing, you should compare against other types of TPE or Format -Preserving 
+Encryption (FPE) methods. Also, where is the runtime comparison? "Computational  
+efficiency" is claimed but not proven with millisecond benchmarks against other  
+algorithms. 
+R7. Author response: Thank you. We clarified the fairness and scope of comparisons. We 
+distinguish thumbnail -/perceptual-preserving encryption (which intentionally preserves 
+low-frequency information) from conventional full -confidentiality encryption, and 
+therefore focus quantitative comparisons on directly comparable sum-preserving baselines 
+(3px vs 4px). We also added an explicit runtime analysis within this matched setting and 
+report millisecond benchmarks across block sizes/configurations (new Fig. 6 and Table 4). 
+Author action: In the revision, we clarify the scope of comparison by distinguishing (i) 
+thumbnail-/perceptual-preserving encryption (our target setting, where a coarse thumbnail 
+remains visible by design) from (ii) NIST -standard format-preserving encryption (FPE), 
+whose goal is to preserve the syntactic format of non -image data (e.g., fixed -length 
+strings/numbers) rather than preserve image thumbnails. We add a brief positioning 
+paragraph to avoid conflating these two notions of “preserving”. 
+ 
+
+===== PAGE 34 =====
+ 
+ 
+
+
+===== PAGE 35 =====
+ 
+ 
+
+
+===== PAGE 36 =====
+Finally, we explicitly explain why we do not present a direct “speed race” against 
+conventional AES/FPE implementations: conventional ciphers target full semantic 
+confidentiality and do not preserve a usable thumbnail in the ciphertext domain, whereas 
+our method targets a different utility–security trade-off (thumbnail usability with controlled 
+leakage). We therefore compare against the most directly comparable baseline (t he prior 
+thumbnail-preserving 3-pixel scheme) and discuss standard ciphers only for positioning, 
+not for like-for-like speed. 
+Location in revised manuscript: Section 4.8 (pp.25-27); Fig. 6 (p.26); Table 4 (p.27) 
+ 
+C8. Comment: Robustness Analysis: You mention noise tolerance in the metrics table, 
+but TPE algorithms based on modular arithmetic can be fragile. If one bit flips in  
+transmission, does the decryption of that block fail completely or gracefully? Please  add 
+specific noise attack simulation results (e.g., Salt & Pepper). 
+R8. Author response: Thank you. We added a robustness analysis that evaluates behavior 
+under common channel distortions. The revised manuscript reports PSNR and SSIM trends 
+under perturbations such as Gaussian noise, salt & pepper (impulse) noise, and JPEG 
+compression, and dis cusses how robustness interacts with the local nature of the sum -
+preserving design (Fig. 4). 
+We added explicit noise -attack simulations including Salt & Pepper (impulse) noise (p = 
+0.01/0.03/0.05), in addition to Gaussian and JPEG distortions. The results show that 4px 
+consistently outperforms 3px under Gaussian and JPEG in both PSNR and SSIM, 
+indicating stronger robustness to dense, small -magnitude perturbations and compression -
+induced quantization/blocking artifacts. Under impulsive Salt & Pepper noise, 3px is 
+slightly better, which is expected due to an attack -surface effect: 4px uses a larger s patial 
+support, increasing the probability that at least one utilized pixel is replaced by an extreme 
+outlier (0/255), and PSNR (via MSE) is particularly sensitive to such outliers. Importantly, 
+when robustness is summarized across multiple perturbations (mean/AUC PSNR & SSIM), 
+4px achieves the best overall robustness. Moreover, impulse noise can be effectively 
+mitigated with a lightweight median-filter preprocessing if needed. Across a diverse set of 
+perturbations, 4px achieves the best overall robustness (highest mean/AUC PSNR & 
+SSIM), while 3px is slightly better only under impulsive S&P noise. 
+Author action:  The objective is to ascertain which option demonstrates greater 
+robustness, 4px or 3px, by examining two robust curves.  
+Rule A: Conversely, for a given σ, a higher curve is preferable.  
+
+===== PAGE 37 =====
+PSNR curve: For a given noise intensity, PSNR is indicative of reduced reconstruction 
+error (MSE) and, by extension, superior noise resistance.  
+SSIM curve: For a given SSIM, an increase in SSIM corresponds to an increase in 
+structural similarity, which in turn corresponds to better visual structure preservation and 
+better noise resistance.  
+Rule B: The smaller the "decline" is across the entire σ range, the more favorable it is 
+(i.e. a flatter decline indicates a more robust result).  
+The concept of robustness is not determined by a single point, but rather by a series of 
+metrics. This is illustrated by a robust curve, which depicts the relationship between 
+robustness and other variables. It is evident that the discrepancy in noise leve l between 
+small noise (σ≈2/4) and large noise (σ≈32) is minimal.  
+An alternative approach is outlined as follows: The Area Under the Curve (AUC) should 
+be calculated, or alternatively, the average Peak Signal -to-Noise Ratio (PSNR)/ 
+Structural Similarity Index (SSIM) across σ should be calculated. It is evident that an 
+increase in the AUC/average is indicative of a more robust overall system.  
+ 
+ 
+Robustness curve – Gaussian PSNR 
+At the primary σ points (approximately σ=2, 4, 8, 16, 32):  
+The curve for the 4px group is almost entirely above that of the 3px group (the difference 
+is more pronounced in low noise and tends to converge in high noise).  
+For instance, visual estimation: It has been determined that the approximate decibel 
+levels correspond to 4 pixels (approximately 22.3 –22.6 dB) and 3 pixels (approximately 
+21.6–22.1 dB). 
+
+
+===== PAGE 38 =====
+The approximate values for the decibel level are as follows:  σ≈8: 4px approximately 
+19.7–19.9 dB, 3px approximately 18.9 –19.2 dB. 
+The following calculations are provided for your convenience:  
+σ = 16.4px approximately 16.8 –17.0 dB; 3px approximately 16.2 –16.5 dB.  It can be 
+demonstrated that, for all values of σ, the resultant fall is approximately 14 dB. However, 
+in the majority of cases, 4px is marginally higher, although the discrepancy becomes 
+negligible. Consequently, the utilization of PSNR for the purpose of determining: It has 
+been demonstrated that 4px engenders a reduced MSE when subjected to the same level 
+of noise (σ), thereby demonstrating an enhanced capacity to withstand Gaussian no ise. 
+ 
+The SSIM curve demonstrates a more "perceptually" consistent trend:  
+The 4px curve is also predominantly situated above 3px.  
+Estimated examples:  
+The ratio of the first to the second is approximately 4:4, with the first being approximately 
+0.53–0.54 and the second approximately 0.46 –0.48. 
+The value of 8:4 is approximately 0.35 –0.36, and the value of 3 is approximately 0.30 –
+0.31. 
+The numerical value of the first measurement is approximately 16: 4px, with an 
+approximate measurement of 0.20 –0.21. The numerical value of the second measurement 
+is approximately 3px, with an approximate measurement of 0.17 –0.18. 
+It can be observed that all of the data points are in close proximity to 0.09 –0.10, with 
+minimal disparities (noise dominates, structure is almost completely obscured).  
+
+
+===== PAGE 39 =====
+Consequently, the utilization of SSIM to ascertain: Maintaining image structure 
+(consistency of luminance, contrast and structure) is of paramount importance in order to 
+ensure the robustness of the image.  
+The relationship between the "Attack Strength" direction and the quality of JPEG images. 
+It is generally accepted that a decrease in the quality of the JPEG results in a coarser 
+quantization process, leading to an increase in distortion. Conversely, an enhancement in 
+the quality of the JPEG typically leads to a finer quantization process, resu lting in a 
+reduction in distortion. The concept of JPEG quality is predicated on the principle of 
+quantization, whereby the step size is controlled by a "scaled quantization table". 
+Consequently, in the graph provided: Q=50 denotes a stronger compression p erturbation, 
+whilst Q=90 denotes a weaker compression perturbation. The following investigation 
+will explore the question of whether 4px or 3px is more robust. It has been demonstrated 
+that, for a given fixed JPEG quality (50, 70 or 90), a higher Peak Sign al-to-Noise Ratio 
+(PSNR) results in greater robustness, and a higher Structural Similarity Index (SSIM) 
+also results in greater robustness. The overall quality performance can be understood 
+using the area under the curve (AUC) and the average: a higher ove rall AUC indicates 
+stronger overall robustness.  
+ 
+The PSNR Plot (JPEG | PSNR) demonstrates that the majority of the 4px curves are 
+situated above the 3px curves. This is evidenced by the three quality points (50/70/90) 
+on the plot. The highest values are typically 4px/log/log (black line) and 4px/log/mcml  
+(grey line), which intersect at all three quality points. The estimation of the approximate 
+magnitude, otherwise known as the 'group difference', is the primary objective of this 
+study. Q=50: 4px approximately 15.0 –15.5 dB, 3px approximately 14.4 –14.8 dB. 
+Q=70: 4px approximately 15.6 –16.2 dB, 3px approximately 15.0 –15.4 dB 
+Q=90: 4px approximately 16.8 –17.7 dB, 3px approximately 16.3 –16.6 dB 
+
+
+===== PAGE 40 =====
+In terms of the PSNR metric, it can be demonstrated that 4px exhibits a reduced mean 
+square error in reconstruction. This property renders it more robust for the purpose of 
+JPEG compression.  
+ 
+ 
+The SSIM ranking is almost entirely synchronized with PSNR. The 4px group 
+demonstrates significantly higher values than the 3px group at Q=50/70/90, and the 
+optimal values are also 4px/log/log and 4px/log/mcml. The following estimated 
+differences in magnit ude are posited: For Q=50, the dimensions are approximately 4 
+pixels in size, ranging from 0.17 to 0.19, and 3 pixels, ranging from 0.125 to 0.135. For 
+Q=70, the dimensio ns are approximately 4 pixels, ranging from 0.205 to 0.225, and 3 
+pixels, ranging from 0.15 to 0.17. For Q=90, the dimensions are approximately 4 pixels, 
+ranging from 0.275 to 0.31, and 3 pixels, ranging from 0.22 to 0.245. It can be concluded 
+that, under the SSIM metric, four pixels exhibit superior structural similarity, leading to 
+enhanced preservation of structural information. Consequently, these pixels demonstrate 
+greater robustness when subjected to JPEG compression.  
+Location in revised manuscript: Section 4.5 (p.19-23); Fig. 4 (p.22-23) 
+ 
+C9. Comment:  Statistical tests alone are insufficient. The authors are advised to 
+investigate recent cryptanalysis works (e.g., Security Analysis of a Color Image Encryption 
+Algorithm Using a Fractional -Order Chaos; Cryptanalysis of an image encryption  
+cryptosystem based on binary bit planes extraction and multiple chaotic maps) and provide 
+a deep discussion on the algorithm's robustness against Chosen -Plaintext (CPA) and 
+Known-Plaintext (KPA) attacks. 
+R9. Author response:  Thank you. We agree that standard statistical tests (entropy, 
+histogram, correlation) alone are not  sufficient to claim comprehensive cryptographic 
+
+
+===== PAGE 41 =====
+security. We therefore added an explicit threat  model and CPA -oriented discussion to 
+clarify scope and limitations, and we revised the  Conclusions to avoid overstated claims 
+and to emphasize the intended security goal under TPE constraints. 
+Author action: Location in revised manuscript: Section 4.7 (pp.24-26); Conclusions (p.28) 
+ 
+C10. Comment:  Visual Quality Metrics: For the thumbnail, you need to measure its 
+"usability" quantitatively. Calculate the SSIM not just between the encrypted and original 
+(which should be low), but between the thumbnail of the encrypted image and the  
+thumbnail of the original. This proves the "thumbnail-preserving" claim. 
+R10. Author response:  Thank you. We expanded the thumbnail -utility discussion in 
+Section 4.3 and clarify that for the block-averaging thumbnail definition used in this work, 
+sum preservation guarantees that the ciphertext -derived thumbnail matches the plaintext -
+derived standard down sampled thumbnail exactly. Consequently, SSIM = 1 and PSNR = 
+∞ for this thumbnail definition. We provide representative visual examples in Fig. 2 and 
+report sum-preservation validation in Table 1 and Table 3. 
+ 
+
+
+===== PAGE 42 =====
+ 
+Author action:  Location in revised manuscript: Section 4.3 (pp.14 -17); Fig. 2 (p.16); 
+Table 1 (p.18); Table 3 (p.23) 
+  
+
+
+===== PAGE 43 =====
+Reviewer 5 
+C1. Comment:  The title should be polished. There are three hyphens. Meanwhile, the 
+words of encryption and security are repeated to some extent. 
+R1. Author response:  Thank you. We polished the manuscript title for clarity and 
+readability. 
+Author action: Location in revised manuscript: Title (p.1) 
+ 
+C2. Comment: 
+In Section Introduction, the main contributions are very long. Authors can  make them 
+concise. 
+R2. Author response:  Thank you. We condensed and reorganized the contribution 
+statement into a focused bullet list to make the key contributions easier to scan. 
+Author action: Location in revised manuscript: Throughout the manuscript 
+ 
+C3. Comment: 
+The description of the proposed encryption algorithm is very confused and  illogical. 
+Authors should describe it with detailed steps. 
+R3. Author response: Thank you. We revised the algorithm description to improve clarity 
+and traceability. The revised manuscript now presents explicit pseudocode for encryption 
+and decryption, clarifies the role of  each module (SPE mode, keystream generator, 
+permutation generator), and aligns the narrative  description with the step -by-step 
+procedure. 
+Author action: We restructure the Methods section as follows: 
+1. Provide a high -level pipeline (thumbnail -preserving goal → block partition → intra-
+block permutation → sum-preserving substitution → output). 
+2. Provide Algorithm 1 (pseudocode) with explicit inputs/outputs, variable definitions, and 
+per-step operations. 
+3. Add a worked example for one block showing: ( I) how pixels are permuted, ( II) how 
+groups of 4 are formed, (III) how the sum-preserving constraint is enforced, and (IV) how 
+
+===== PAGE 44 =====
+reversibility is achieved during decryption. This directly addresses the reviewer’s request 
+for a logically ordered description. 
+Location in revised manuscript: Throughout the manuscript 
+ 
+C4. Comment: 
+The encryption flowchart is very complex, and there are lots of words in each boxes in Fig. 
+4. 
+R4. Author response: Thank you. We revised the encryption flowchart to better match 
+the pseudocode and to improve readability by separating steps and reducing the text density 
+per box. This makes the overall procedure easier to follow at a glance. 
+Author action: Location in revised manuscript: Throughout the manuscript 
+ 
+C5. Comment: 
+For the academic paper, we usually use the three-line table. 
+R5. Author response: Thank you. We revised the formatting of all tables for consistency 
+and readability (including clearer headers/units and a cleaner table layout). 
+Author action: Location in revised manuscript: Tables 1-4 (pp.18, 20, 24, 27) 
+ 
+C6. Comment: 
+The robustness analysis and encryption speed analysis are missing. 
+R6. Author response:  Thank you. We added both robustness and speed/efficiency 
+evaluations in the revised manuscript. Specifically, Section 4.5 reports robustness under 
+common channel distortions (Fig. 4), and Section 4.8 provides an encryption/decryption 
+speed analysis with mean runtimes across block sizes/configurations (new Fig. 6 and Table 
+4). 
+
+===== PAGE 45 =====
+ 
+ 
+ 
+
+
+===== PAGE 46 =====
+ 
+As illustrated in Table 4, the mean runtime of the Top 30 encryption time as a function of block size 
+is summarized. 
+Table 4 Summary Outlines the Mean Runtime 
+SPE Mode Block Size Key Kind Perm Kind Tenc_mean 
+(ms) 
+Tdec_mean 
+(ms) 
+Ttotal_mean 
+(ms) 
+4px 64 logistic logistic 502.8198 977.4764 1480.296 
+4px 32 mcml logistic 512.0538 968.7376 1480.791 
+4px 32 logistic logistic 512.6859 970.8278 1483.514 
+4px 64 mcml logistic 520.1909 966.3426 1486.534 
+4px 16 mcml logistic 539.2366 1005.725 1544.961 
+4px 16 logistic logistic 543.2858 1012.372 1555.658 
+4px 8 logistic logistic 600.1928 1168.951 1769.144 
+4px 8 mcml logistic 655.7906 1239.173 1894.964 
+3px 64 mcml logistic 613.4525 1391.088 2004.541 
+3px 32 mcml logistic 628.0186 1388.298 2016.317 
+3px 64 logistic logistic 631.4821 1385.492 2016.974 
+3px 32 logistic logistic 623.4923 1435.627 2059.12 
+3px 16 logistic logistic 638.4799 1473.075 2111.555 
+3px 16 mcml logistic 666.0288 1504.365 2170.394 
+3px 8 logistic logistic 739.6444 1633.773 2373.417 
+3px 8 mcml logistic 767.5824 1700.194 2467.777 
+4px 64 mcml mcml 2222.35 4443.799 6666.149 
+4px 64 logistic mcml 2243.912 4502.603 6746.514 
+4px 64 mcml ijcml 2273.413 4480.235 6753.648 
+4px 32 mcml mcml 2262.597 4556.548 6819.145 
+4px 64 logistic ijcml 2299.921 4534.537 6834.458 
+4px 16 logistic mcml 2286.252 4587.17 6873.422 
+4px 32 logistic mcml 2330.014 4549.05 6879.065 
+4px 16 mcml mcml 2292.508 4647.298 6939.806 
+4px 32 logistic ijcml 2386.302 4792.742 7179.044 
+4px 32 mcml ijcml 2414.768 4774.178 7188.947 
+4px 8 logistic mcml 2444.393 4846.512 7290.904 
+3px 32 logistic mcml 2375.642 4931.509 7307.151 
+3px 64 logistic mcml 2398.607 4923.485 7322.092 
+3px 32 mcml mcml 2371.811 4960.119 7331.93 
+
+===== PAGE 47 =====
+Author action:  Location in revised manuscript: Section 4.5 (pp.19 -23); Fig. 4 (p.23); 
+Section 4.8 (pp.25-27); Fig. 6 (p.26); Table 4 (p.27) 

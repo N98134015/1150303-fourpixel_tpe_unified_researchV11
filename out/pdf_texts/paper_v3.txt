@@ -1,0 +1,1636 @@
+# path: C:/Users/Arthur/Desktop\1150219-FourPixel Sum Preserving Encryption_Final_V3.pdf
+# pages: 34
+
+
+===== PAGE 1 =====
+1 
+ 
+Four-Pixel Sum-Preserving Encryption Using the Chaotic 
+Map for High Thumbnail-Preserving Image Security 
+ Chia-Hung Kao1,2, Guan-Zhen Chen2, Yi-You Hou3, *, and Teh-Lu Liao1,**  
+1Department of Engineering Science, National Cheng Kung University, No. 1, University Road, 
+Tainan City 701, Taiwan 
+2Department of Aviation Communication and Electronics Air Force Institute of Technology, 
+Kaohsiung, 820, Taiwan 
+3Department of Intelligent Commerce, National Kaohsiung University of Science and Technology, 
+Kaohsiung 824, Taiwan 
+Email(s): yyhou@nkust.edu.tw*;tlliao@mail.ncku.edu.tw** 
+Funding Declaration 
+This work was supported by the National Science and Technology Council of Taiwan (R.O.C.) 
+under Grant NSTC 114-2221-E-006-171. 
+Abstract 
+The utilization  of cloud -based photo -sharing services has been observed to result in the 
+exposure of thumbnails, thereby engendering a privacy risk. Thumbnail -preserving encryption 
+(TPE) is a method of mitigating this issue by encrypting images while maintaining the usab ility 
+of thumbnails. Existing sum -preserving encryption (SPE) typically operates on 3 -pixel groups, 
+which are not aligned with power -of-two block sizes and can leave residual plaintext when tiling. 
+The proposed mapping is a four -pixel SPE (4 px SPE) mapping: a piecewise objection on 8-bit 
+pixel quadruples that exactly preserves the four -pixel sum and is perfectly invertible. The scheme 
+is integrated into a permutation –substitution TPE framework. It uses a 256 -bit master key with 
+hash-based key expansion to deterministically derive  per-block keystreams and permutations. A 
+mathematical proof and exhaustive verification of all 256⁴ quadruples are provided to validate 
+invertibility under edge cases. Experiments on both grayscale and colour images have been 
+conducted in order to evaluat e entropy, histogram behavior, correlation/robustness metrics, and 
+runtime. The results of these experiments demonstrate high entropy and lossless recovery while 
+maintaining thumbnail usability.  
+Keywords: Four-pixel encryption, Chaotic map, Sum-Preserving Encryption (SPE), Security 
+analysis, Thumbnail-Preserving Encryption (TPE).  
+1 Introduction 
+The advent of cloud -based image storage and sharing platforms has engendered a paradigm 
+shift in the realm of digital content management. These platforms facilitate expeditious browsing 
+and content administration through the generation of thumbnails and ot her low -resolution 
+derivatives. Conventional encryption offers protection against unauthorized access to data, but it 
+can disrupt workflow processes. This has led to the development of privacy mechanisms that 
+preserve visual functionality to a limited exte nt. Thumbnail -preserving encryption (TPE) has 
+recently emerged as a practical cryptographic framework for secure image sharing, balancing 
+privacy and utility. Following the initial formulation, a plethora of TPE variants have been 
+proposed to enhance fidelity and practicality. These include exact thumbnail -faithful schemes and 
+digital-processing-oriented designs (Zhao et al., 2021; Zhang Y. et al., 2022; Zhang J. et al., 2022; 
+
+===== PAGE 2 =====
+2 
+Li D. et al., 2024). A comprehensive survey and critical analysis of the overall design space has 
+been conducted (Chowdhury et al., 2024; Xie et al., 2025). The advent of cloud storage services 
+has led to a significant increase in the amount of image data being entrusted to remote servers. This 
+development has concomitantly given rise to substantial privacy concerns. 
+It is evident that conventional encryption methodologies, such as the Advanced Encryption 
+Standard (AES), have been employed for a considerable duration. It is imperative that encryption 
+techniques are innovated in order to ensure the retention of a certai n level of usability. From a 
+cryptographic perspective, it is imperative to differentiate between Thumbnail Preserving 
+Encryption (TPE) and Format Preserving Encryption (FPE). A notable line of TPE development is 
+the sum-preserving encryption (SPE) mechanism, in which pixels are grouped and encrypted while 
+preserving the group sum so that block averaging yields a recognizable thumbnail (Zhao et al., 
+2021; Yang et al., 2022). When the encrypted image is averaged over each 𝑏 × 𝑏 block, the 
+resulting image (the thumbnail) is found to be close to the original image (Lei et al., 2024; Chai et 
+al., 2023). A chaotic key is frequently utilized to inject high entropy and sensitivity into the 
+encryption process, thereby ensuring high security at full resolution while preserving coherence at 
+the thumbnail scale (Zhang Y. et al., 2022; Zhang J. et al., 2022; Li et al., 2024). Recent studies 
+have ex panded the scope of research beyond single -image settings, exploring multi -image and 
+application-oriented designs (e.g., medical or visually meaningful encryption). These studies 
+demonstrate additional methods for balancing usability and protection  (Xu et al., 2025; Hu et al., 
+2025; Zhu et al., 2026; Alexan et al., 2025). As outlined in NIST SP 800-38G, the objective of FPE 
+is to maintain the syntactic structure of plaintext strings while addressing robust security concerns. 
+In contrast, TPE intentionally preserves low -frequency visual content (thumbnails) to support 
+preview and cloud-side usability. It is therefore recommended that TPE/SPE schemes be evaluated 
+and compared within the TPE design space.  Beyond TPE, a broad spectrum of image encryption  
+and hiding techniques has been developed, often driven by chaotic dynamics and hybrid signal -
+processing components. Examples of this include multi -objective optimization and block 
+compressed sensing (Chai et al., 2022), optimized orthogonal compressive sensing for high-quality 
+reconstruction (Wen H. et al., 2024), multi -chaotic maps combined with blockchain mechanisms 
+(Kumari et al., 2024), orthogonal Latin-square diffusion with a new 2D chaotic system (Hua et al., 
+2021), and fast  encryption designs based on coupled map lattices or single -channel multi-image 
+pipelines (Wang et al., 2019; Gao et al., 2022). Recent research has investigated variable-index and 
+high-dimensional chaotic dynamics (Yan et al., 2022; Zhang B. et al., 2026)  and addressed the 
+issue of dynamical degradation in digital chaotic maps (Liu et al., 2021). The utilization of 
+fractional-order, hyperchaotic, and memristive neural models in conjunction with FPGA -oriented 
+implementations has been proposed as a means of enhancing complexity and practicability (Feng 
+et al., 2025; He et al., 2025; Wen H. et al., 2025; Yu et al., 2024). Application-driven schemes have 
+been developed for use in visually secure medical and multi -image settings (see Zhu et al., 2026; 
+Xu et al., 2025; Hu et al., 2025; Alexan et al., 2025a; Alexan et al., 2025b; Alshehri, 2025). These 
+schemes have also been developed for use in optical and quantum paradigms (Li Y. et al., 2025; 
+Zhou et al., 2024). The utilization of complementary privacy-related methodologies, such as image 
+concealment based on local binary patterns and compressive sensing, in conjunction with 
+lightweight steganalysis, further underscores the necessity for robust privacy controls within real -
+world data pipelines (Ye G.D. et al., 2025; Hong et al., 2023). Additionally, there have been reports 
+of novel nonlinear/chaos-based image encryption designs (Rani et al., 2022). 
+In the proposed scheme, chaotic map is employed as the core of the key schedule (Lei et al., 
+2024; Chai et al., 2023; Zhu and Liu, 2022). We briefly describe the logistic map and its 
+properties. When iterative systems such as the logistic map are implement ed on digital computers, 
+the effects of finite precision arithmetic can lead to degradation of chaotic properties, such as 
+cycle lengths being shorter than theoretically expected or convergence to pseudo stable  states. 
+The precision used to represent the s tate value 𝑥𝑛 and the control parameter μ is a critical 
+implementation detail that directly affects the randomness and security of the key sequence (Gao 
+et al., 2022). A practical mitigation direction is to incorporate perturbation or parameter/index 
+
+===== PAGE 3 =====
+3 
+variation strategies to reduce dynamical degradation and improve digital robustness (Liu et al., 
+2021; Yan et al., 2022). A problem with sum -preserving grouping at small sizes is that alignment 
+constraints can arise when image dimensions are not divisible by the group size, increasing 
+implementation complexity and posing a risk of information leakage; moreover, limited group 
+size can constrain diffusion within each group (Xie et al., 2025; Chowdhury et al., 2024). In 
+addition, the broader cryptographic stud y of sum -preserving transformations provides a useful 
+basis for discussing reversibility conditions and security considerations (Miracle and Yilek, 
+2022). 
+In view of the fact that image compression and memory alignment requirements are 
+generally considered to be of paramount importance, it is recommended that image width and 
+height be multiples of 16, followed by 8 and 4. To illustrate this point, consider t he video coding 
+standards such as MPEG/H.264, which divides each frame into 16 × 16 pixel macroblocks. 
+Consequently, utilizing a resolution multiple of 16 results in optimal encoding efficiency. 
+Moreover, certain image formats (for example, BMP) necessitate that each row of pixel data be 
+aligned to four bytes. The utilization  of a width multiple of 4 has been demonstrated to 
+circumvent the implementation of padding, thereby enhancing the efficiency of access. It is 
+evident that these settings not only meet the requirements of block -based compression algorithms, 
+but also align with hardware memory alignment mechanisms. Thi s ensures that image quality or 
+performance degradation, which is associated with using non -standard sizes, is avoided. In order 
+to surmount these deficiencies, a four -pixel SPE scheme is hereby proposed. The pixels are 
+arranged into groups of four, and ar e encrypted. This ensures that all pixels are allocated to the 
+blocks utilized in digital image processing, and that no pixels are left ungrouped. The larger 
+group size results in a larger key space of 256⁴ possible combinations per block, higher 
+permutation complexity, and fewer groups in an image; the proposed method is thus more 
+resistant to brute -force and statistical attacks. First, the algorithm uses a globally generated 
+chaotic sequence, such as one derived from an exponential or logistic map (Lei et  al., 2024; Zhu 
+and Liu, 2022; Liu et al., 2021; Yan et al., 2022), to perform a global permutation of the pixel 
+positions across the image. This permutation destroys spatial correlations among neighboring 
+pixels, thereby considerably reducing visual redun dancy and statistical dependencies 
+(Chowdhury et al., 2024; Xie et al., 2025). Subsequently, the permuted image pixels are 
+partitioned into nonoverlapping groups of four. Each group is then encrypted using a novel four -
+pixel SPE transformation that ensures  that the total intensity of each group is unchanged after 
+encryption. This property guarantees that the low -resolution thumbnails, which are typically 
+obtained through down  sampling or averaging, have sufficient visual coherence for practical 
+recognition tasks but do not reveal the high -frequency details of the original image (Zhao et al., 
+2021; Zhang Y. et al., 2022). Recent chaos -based encryption designs further suggest that 
+combining richer chaotic dynamics with nonlinear transformations, cellular -automaton-like 
+mechanisms, or optimized compressive sensing can enhance resistance against statistical attacks 
+while maintaining usable reconstructions in certain settings (Alexan et al., 2025; Alshehri, 2025; 
+Wen et al., 2024) . 
+The SPE algorithm under consideration employs a block-indexed chaotic map for permutation 
+and substitution key generation. The sum of the intensities for the four pixels in each group is 
+preserved, ensuring the preservation of exact reversibility and faith ful thumbnail reproduction. In 
+this study, a rigorous mathematical treatment of the transformation was conducted, its invariance 
+and revertability were proven, and its robustness was validated through testing over all 4.29 billion 
+possible pixel combinations. The findings indicated that the algorithm functioned without error 
+under all edge conditions, including maximum intensity values of 255.  The primary contributions 
+of this paper are as follows: 
+⚫ First Formalized Four-Pixel Formula: 
+This paper introduces the first mathematically rigorous four -pixel SPE operation, which is 
+proposed to address the alignment and security limitations of the two-pixel and three-pixel TPE 
+variants. Through detailed derivations and proofs, this paper establishes a  complete theoretical  
+
+===== PAGE 4 =====
+4 
+framework and proves the invariance of pixel-group sums and the reversibility of the four-pixel SPE 
+transformation. The proposed algorithm accepts all possible input combinations, including extreme 
+cases in which pixel values reach 255, ensuring robust performance for diverse images. The 
+proposed approach differs from approaches in which some pixels are unencrypted when an image’s 
+dimensions are indivisible by three. The four -pixel formula works perfectly with standard block 
+sizes (8 × 8, 16 × 16, 32 × 32, and 64 × 64), and its robustness was validated through exhaustive 
+testing involving more than 4.29-billion-pixel combinations. The results of this testing confirmed 
+the algorithm’s fault-free operation and set new benchmarks for reliability in TPE. 
+⚫ Lightweight Resource Encryption Application Design: 
+The architecture of the proposed algorithm is specifically designed for deployment in resource-
+constrained environments, with a focus on computational efficiency and minimal memory usage 
+without sacrificing cryptographic strength. The  design leverages chaos-based permutation 
+mechanisms combined with a sum-preserving substitution operation to reduce computational 
+overheads. This makes the scheme well suited for use on edge artificial intelligence devices, 
+autonomous drones, and Internet of Things platforms with limited computational power. 
+Employing chaotic map as a dual -purpose ke y generator (for pixel replacement and block 
+permutation) results in considerably lower complexity than is achieved in traditional multistage 
+encryption. The algorithm  incorporates several performance optimizations, such as adaptive 
+precision scaling to maximize entropy extraction while maintaining numerical stability across 
+diverse hardware setups. 
+⚫ Balance between Security and Thumbnail Usability: 
+By preserving block sums, our scheme creates thumbnails that can be previewed and subjected 
+to similarity searches while hiding high-frequency details. A series of experiments were conducted 
+to validate the hypothesis that the four-pixel scheme would obfuscate images more effectively than 
+the three-pixel scheme. The experiments employed a range of metrics, including peak signal -to-
+noise ratio (PSNR), stru ctural similarity index (SSIM), information entropy, correlation analysis, 
+and key sensitivity tests. The results of these experiments demonstrated that the four-pixel scheme 
+obfuscates images more effectively than the three -pixel scheme while maintaining equivalent 
+performance metrics. 
+The remainders of this paper are organized as follows. Section 2 introduces the chaotic map used 
+for key generations, including its mathematical properties and its advantages over traditional 
+chaotic maps. Section 3 details the proposed TPE scheme based on this chaotic map, describing the 
+existing three -pixel method and the proposed four -pixel SPE  algorithm with  a sum-preserving 
+permutation–substitution operation. Section 4 presents an experimental analysis involving various 
+metrics and visual tests and  a comparison of  the two schemes. Section 5 summarizes the 
+improvements proposed in this paper and offers future directions for research, such as video 
+encryption and hardware optimization. 
+2 Chaotic Sequence Generators in TPE Cryptosystems 
+In chaos -based cryptography, chaotic maps are frequently employed to generate 
+pseudorandom sequences that exhibit high sensitivity to initial conditions and appear statistically 
+random. These sequences are utilized to facilitate permutation and diffusion processes, which are 
+pivotal operations in the encryption of secure images. In TPE, the chaotic sequence is utilized drive 
+two processes: (i) block/within-block permutation and (ii) the substitution key stream required by 
+the sum-preserving operation. While classical one -dimensional maps (e.g., the logistic map) are 
+frequently adopted due to their simplicity, their effective chaotic windows can be narrow, and their 
+digital implementations may exhibit dynamical degradation under finite precision.  It is therefore 
+evident that, in the revised manuscript, the chaotic-generation component is treated as a modular 
+and configurable part of the scheme. Furthermore, the 1D logistic map is retained as a reproducible 
+baseline, and stronger alternatives are incorporated for keystream and permutation generation. The 
+
+===== PAGE 5 =====
+5 
+modularity of the system is characterized by the  keystream generator  (key_kind) and the 
+permutation generator  (perm_kind), which facilitate  controlled comparisons under a fixed SPE 
+mode (3px, 4px). 
+2.1 The One-dimensional Logistic map 
+The logistic map is defined by following recursive equation: 
+𝑥𝑛+1 =  𝜇 𝑥𝑛 (1 − 𝑥𝑛) 
+where 𝑥𝑛 is the state value in iteration n and falls within the range (0, 1), and 𝜇 is a control 
+parameter. For specific values of 𝜇, the system displays chaotic behavior and generates a sequence 
+that is sensitive to initial conditions. A frequently employed chaotic regime is 𝜇 in approximately 
+[3.57, 4.0]. In this work, the logistic-map configuration is maintained as a baseline for the purpose 
+of comparison with prior TPE/SPE works that employ analogous 1D chaotic generators.  In order 
+to circumvent the over-claiming of security from an idealized continuous-parameter model, the key 
+material and the actual parameter instantiation are de fined in Section 3.2 using a fixed -length 
+master key and a deterministic derivation/quantization procedure. Consequently, (𝜇, 𝑥0) should be 
+regarded as derived parameters rather than the sole source of key space. The map is iterated to 
+generate a sequence of values, which are then quantified and mapped to generate the substitution 
+key stream (r) and permutation indices. The discussion of finite -precision effects and the rationale 
+for adopting stronger alternatives can be found in Sections 2.2 and 3.2. 
+2.2 Rationale and upgraded chaotic-generator options  
+The primary contribution of this work lies in the four -pixel sum-preserving transformation 
+and its invertible construction; the chaotic sequence generator is a supporting component that drives 
+permutation and substitution. It was determined that reliance o n a classical 1D logistic map is 
+suboptimal in a contemporary cryptographic context. This is attributable to the fact that narrow 
+chaotic windows and finite -precision degradation may introduce vulnerabilities that are not 
+addressed by statistical tests alone. It is evident that the chaotic-generation component is treated as 
+a modular interface in the revised manuscript. Furthermore, stronger alternatives are incorporated 
+in addition to the logistic-map baseline. 
+In particular, two configurable roles are distinguished: The first element to consider is the 
+keystream generator (key kind), the purpose of which is to select the generator used to produce the 
+substitution key stream ( 𝑟). The second element is the permutation generator (perm kind), the 
+function of which is to select the generator used to drive the permutation indices. This 
+parameterization facilitates controlled, group -wise comparisons that enable the isolation of the 
+impact of the chaotic mechanism. For a fixed SPE mode (3px, 4px), different keystream generator 
+choices are compared: logistic versus improved coupled/higher-dimensional generators. For a fixed 
+keystream generator, different permutation generator choices are  compared. The resulting 
+evaluation provides a more informative and reproducible "chaos comparison" protocol than 
+adopting a single generator configuration.  In order to enhance the chaotic source in excess of the 
+1D logistic map, the revised implementation  incorporates higher -dimensional and coupled -map 
+mechanisms, 2D hyperchaotic generators and coupled -map-lattice based generators, such as 
+MCML/IJCML, as alternative instantiations of key_kind/perm_kind. It is important to note that 
+these upgrades do not alter the sum-preserving property of the four-pixel transformation; they only 
+affect how the keyed pseudo-random sequences are produced for permutation and substitution. 
+3 TPE Scheme Based on Chaotic Map 
+In this section, the TPE scheme is described in relation to the chaotic map that has previously 
+been introduced. In addition, the text goes on to elaborate on how the proposed four -pixel SPE 
+encryption scheme improves upon the three -pixel SPE encryption sc heme. The four -pixel SPE 
+
+===== PAGE 6 =====
+6 
+encryption scheme utilizes a permutation –substitution network structure at the block level, 
+whereby pixel values are substituted and their positions permuted. Both these processes are 
+governed by chaotic keys. In the implementation under consideration, each block is processed by 
+a permutation followed by a sum -preserving substitution (SPE). Decryption, conversely, applies 
+the inverse operations in reverse order. The subsequent discussion commences with a general 
+outline of the encryption process, followed by the presentation of the mathematical formulation for 
+the three -pixel and four -pixel SPE operations. The proposed encryption algorithm employs a 
+chaotic permutation–substitution architecture to achieve privacy-enhanced TPE. 
+The encryption algorithm implements a permutation of pixels within a block through a sorting 
+mechanism that is driven by chaos (perm_kind -dependent). Prior to encryption of each block, a 
+pseudorandom sequence is generated through the utilization of a selected chaotic generator, which 
+totally equals the number of pixels per block. The chaotic sequence is then subjected to a standard 
+sorting algorithm, resulting in the generation of two arrays. The forward permutation index 
+(sort_idx) is a numerical value that indicates the location of each original pixel position in relation 
+to its new position. The inverse permutation index (reverse_idx) is a numerical value that enables 
+the reconstruction of the original order during the decryption process. The o riginal pixel vector of 
+the block, denoted (𝑎, 𝑏, 𝑐, 𝑑), is permuted on the basis of the sort index and then subjected to 
+the sum -preserving substitution transformation. In the decryption process, the encrypted pixel 
+group is processed. Subsequently, the group is then reordered using the inverse permutation in dex 
+(reverse_idx) to restore the original pixel arrangement. It can thus be concluded that the values and 
+spatial positions of the pixels within each block are subject to modification on the basis of secret -
+key-dependent chaos, thereby ensuring the high ra ndomness of the ciphertext. This mechanism is 
+consistent with the permutation concept discussed in the proposed scheme and enhances the 
+entropy of the encrypted output. In order to facilitate a fair comparison of the three-pixel and four-
+pixel SPE strategi es, the same master -key settings are used across both schemes. A fixed -seed 
+configuration is retained only as a controlled ablation. In the practical setting employed for security 
+claims, the permutation is dynamic across blocks. The method under discussion is characterized by 
+the continuity of the generator state across blocks, or alternatively, by deterministic block -unique 
+seeding from the master key and block index. This approach is designed to prevent the recurrence 
+of permutation patterns while preserving complete reversibility. 
+3.1 Key for the Encryption Scheme and Invertibility 
+In the proposed four-pixel SPE scheme, the secret key is defined as a fixed-length master key 
+𝐾, while the block size 𝑏 is treated as a public system parameter. All parameters and seeds required 
+by the chaotic -generator module (including the initial conditions, control parameters, and 
+permutation seeds) are derived from K via a cryptographic hash, as detailed in Section 3.2. The 
+chaotic-generator module is utilized to generate a keyed pseudo-random sequence for the purposes 
+of permutation and substitution. It is important to note that the invertibility of the overall SPE 
+construction does not rely on the chaotic map being mathematically invertible. Instead, it follows 
+from the reversibility of the sum -preserving arithmetic transformation and from the deterministic 
+reproducibility of the same pseudo-random sequence during decryption given the same master key 
+𝐾. The master key, which is 256 bits in length, is represented as a 32-byte (64 hex-character) string. 
+In the course of our experimental investigations, 𝐾 is generated from a cryptographically secure 
+random source. The reference implementation utilizes the Python secrets.token_bytes(32).hex() 
+function. All chaotic parameters and pseudo -random streams are derived deterministically from 
+this master key using a hash-based key expansion (SHA-256 in the reference implementation), such 
+that the effective key space is governed by the master key length rather than floating-point precision. 
+In this specific instance, 𝐾 is expanded into two domain-separated seeds. The first is used for the 
+keystream generation, and the second is used for the permutation generation. The keystream 
+generation is used to produce the substitution keys 𝑟𝑘. The permutation generation is used to 
+produce the per -block disruption indices. An optional public nonce or image identifier can be 
+
+===== PAGE 7 =====
+7 
+included in the derivation to ensure that the generated sequences differ per encryption instance even 
+under the same master key. Consequently, ( 𝜇, 𝑥0) should be regarded as derived parameters rather 
+than the sole source of key space. 
+The irreversibility of each step in the encryption process is ensured by the bijectivity of the 
+permutation and the design of the sum -preserving transformation, which is unique to a given key 
+stream. In particular, the proposed block-wise transform is a composition of bijections: (i) an intra-
+block permutation 𝜋𝑘 over the 𝑏2 positions, and (ii) a sum-preserving substitution 𝑆𝑟𝑘applied to 
+each four-pixel group with key 𝑟𝑘. Hence, the per-block encryption 𝐸𝑘 = 𝑆𝑟𝑘 ∘ 𝜋𝑘is bijective and 
+decryption follows 𝐸𝑘
+−1 = 𝜋𝑘
+−1 ∘ 𝑆𝑟𝑘
+−1. In the reference implementation, this logic is implemented 
+as Output = InversePermutation (InverseSPE(Input)). In practice, the sender and receiver share 
+the secret master key 𝐾, in addition to the public image identifier (nonce) and the configuration 
+parameters, which may include the block size 𝑏, key_kind, and perm_kind. All per-image and per-
+block chaotic states, parameters, and schedules are then reproduced in a deterministic manner from 
+parameter 𝐾, image_id, config. In addition, inversion of the chaotic map is not a prerequisite for 
+the decryption process. 
+In the proposed approach, the chaotic map is used to derive the encryption keystream. The 
+sender and receiver share a secret key, which may consist of the chaotic map parameters 𝑎, 𝑅, 𝑥0, 
+and 𝑡0 or parameters derived from a password. Furthermore, to ensure that the encryption is content 
+dependent and resistant to known -plaintext attacks, the initial chaotic state can be bound to the 
+plaintext image. For example, in the original scheme, a SHA -256 hash of the original image is 
+computed and used to perturb or generate the initial chaotic values . In the encryption process, a 
+sequence of chaotic values 𝑥𝑛  is produced. These values serve two functions in our TPE 
+framework: they determine the random permutation of pixels within each block disruption and 
+provide the random number used in the sum-preserving value transformations for each pixel group. 
+The chaot ic sequence is resynchronized per block and per pixel group as needed. For example, 
+𝐿 × 𝐻 chaotic numbers can be generated for an image of size 𝐿 × 𝐻, and each chaotic number is 
+then used sequentially when the blocks and pixel groups are scanned. Alternatively, a separate 
+chaotic subsystem can generate a one-time permutation table for each block. In our implementation, 
+we found that using only the logistic -driven exponential map is sufficient to generate the 
+permutation order and perturbation values, thus simplifying the key scheduling. Because of the 
+high sensitivity of the chaotic map, any small  change in the initial key results in a completely 
+different chaotic sequence and thus a completely different encrypted image. This high sensitivity 
+is a critical security feature; an unauthorized party attempting to decrypt with even a slightly 
+incorrect key will obtain a completely unusable result. Furthermore, the random -like nature of the 
+chaotic sequence means that the encryption has a large key space and cannot be easily broken by 
+brute force. Leakage of a small amount of information (the sum of pixels in each block) is inherent 
+to the design of SPE. However, use of a chaotic key schedule complicates an adversary’s attempt 
+to exploit that leakage; for example, even if two images have similar block sums, the chaotic 
+permutation ensures that their encryp ted representations differ unpredictably. Our analysis of the 
+approach’s key sensitivity and resistance to differential and known-plaintext attacks is presented in 
+Section 4. 
+In order to render Algorithms 1  and 2 self -contained and reproducible, it is necessary to 
+formalize two deterministic schedules derived from the shared master key and a public image 
+identifier (nonce). The key schedule 𝒦 ← InitKeySchedule (𝐾, ID, key_kind, 𝑁skip) utilizes a 
+deterministic approach to generate a single 8-bit block key, designated as 𝑟𝑘, for each block index, 
+designated as k. This process involves the initialization phase, wherein the initial 𝑁skip iterations 
+are discarded to allow for the burn -in period. The  permutation schedule 𝛱 ←
+InitPermSchedule(𝐾, ID, perm_kind, 𝑁skip) is a deterministic process that produces a pair of 
+index arrays ( sort_idx𝑘,  rev_idx𝑘 )  of length 𝑛𝑘 . These arrays specify an intra -block 
+permutation and its inverse for block  𝑘. As demonstrated in Algorithms 1  and 2, the dot notation 
+
+===== PAGE 8 =====
+8 
+(e.g., 𝒦. 𝑘𝑒𝑦( ), 𝛱. 𝑖𝑛𝑑𝑖𝑐𝑒𝑠( ) ) denotes method invocation on a schedule object (member 
+access), not multiplication. In the reference implementation, the same semantics are realized by 
+generating a block-key list from 𝒦 and computing (perm, inv_perm) from 𝛱. 𝑖𝑛𝑑𝑖𝑐𝑒𝑠 (𝑛𝑘, k, 𝑟𝑘) 
+for each block. 
+3.2 Key Definition, Parameter Selection, and Key-Space Bound 
+The preliminary step in this process was to define the term 'secret key'. The secret key of the 
+proposed scheme is defined as a fixed-length master key 𝐾 (256 bits). It is imperative to note that 
+all parameters, permutation seeds, and any per-block rekeying material are derived in a deterministic 
+manner from 𝐾 via a cryptographic hash.  This is followed by a well -defined quantization and 
+mapping to the parameter domains required by the selected generator. The selection of parameters is 
+a crucial aspect that warrants careful consideration. When the logistic map is used as a baseline 
+generator, the derived control parameter mu is constrained to a chaotic regime (𝜇 = [3.99, 4)) and 
+the derived initial value is mapped to 𝑥0 = (0, 1). When stronger alternatives are employed, such as 
+coupled or higher-dimensional chaotic generators, the derived parameters follow the corresponding 
+valid chaotic regimes and are similarly quantized and mapped. It is important to note that the key -
+space is both bound and finite-precision. It is acknowledged that digital implementations of chaotic 
+maps are finite-state and may exhibit dynamical degradation. It can thus be concluded that the key-
+space claim is not found upon continuous parameter intervals or floating-point precision. 
+ 
+ 
+Algorithm 1 Proposed Four-Pixel TPE Encryption 
+Input: Original Image P, block size 𝑏, master key 𝐾, public image identifier ID, key_kind ∈
+{ logistic, mcml }, perm_kind ∈ { logistic, mcml, ijcml }, burn-in 𝑁skip 
+Output: Cipher image C 
+1. Initialize two domain-separated schedules from (𝐾, ID): 
+key schedule 𝒦 ← InitKeySchedule (𝐾, ID, key_kind, 𝑁skip) 
+permutation schedule 𝛱 ← InitPermSchedule(𝐾, ID, perm_kind, 𝑁skip) 
+2. Partition 𝑃  into 𝑁𝑏 non-overlapping blocks {𝐵𝑘}𝑘=1
+𝑁𝑏  using a ceil-based tiling (border blocks 
+may be smaller than 𝑏 × 𝑏) 
+3.     for each block Bk do 
+4.        Flatten 𝐵𝑘 into a 1D vector 𝑣𝑘of length 𝑛𝑘 
+5.        Generate a block key 𝑟𝑘 ← 𝒦.next_key(𝑘), where 𝑟𝑘 ∈ {1, … , 255} 
+6.        Generate permutation indices (sort_idx𝑘,  rev_idx𝑘) ← Π.indices(𝑛𝑘, 𝑘, 𝑟𝑘) 
+7.        Permute: 𝑣̃𝑘 ← 𝑣𝑘[sort_idx𝑘] 
+8.       Set 𝑒 = 255 
+9.       Apply four-pixel SPE on 𝑣̃𝑘sequentially in groups of four: 
+10.       for 𝑖 = 0,4,8, … do 
+11.              (𝑎, 𝑏, 𝑐, 𝑑) ← (𝑣̃𝑘[i], 𝑣̃𝑘[i+1], 𝑣̃𝑘[i+2], 𝑣̃𝑘[i+3]) 
+12.   (𝑎′, 𝑏′, 𝑐′, 𝑑′) ← SPE Encrypt ((𝑎, 𝑏, 𝑐, 𝑑), 𝑟𝑘; e ) 
+13.    overwrite (𝑎′, 𝑏′, 𝑐′, 𝑑′) back to 𝑣̃𝑘 
+14. end for 
+If 𝑛𝑘 is not a multiple of 4, the remaining pixels are handled deterministically 
+using the hybrid grouping strategy in the reference implementation.  
+Encrypt is the sum-preserving, four-case piecewise mapping defined in Appendix  
+The SPE encryption scheme (Cases 1–4; Equations (4) – (19)). The case is selected 
+by S = 𝑎 + 𝑏 + 𝑐 + 𝑑; r ←  𝑟𝑘, 𝑒 = 255. 
+15.          Reshape 𝑣̃𝑘 back to the block shape and place it into the corresponding                
+         position in 𝐶 
+16.     end for 
+17.  return C 
+
+===== PAGE 9 =====
+9 
+Conversely, a conservative key -space bound directly follows from the master key, as 
+demonstrated by the equation 𝐾 =  2𝑘 (where 2256 is an example of this). The chaotic -generator 
+module is employed as a lightweight, keyed pseudo-random sequence generator, whose determinism 
+facilitates decryption reproducibility. Its internal numerical representation does not inflate the stated 
+key space. The parameters of the proposed TPE scheme are selected carefully to optimize chaotic 
+behavior and cryptographic strength. The value of the control parameter 𝜇𝑦𝑎𝑙 of the chaotic map is 
+set to ensure a completely chaotic regime, in the range 3.99–4.00 to maximize entropy, and the initial 
+state 𝑥𝑖𝑛𝑖𝑡 is selected to be a nontrivial fractional value of double precision. It is evident that this 
+configuration ensures an expansive system that exhibits extremely high sensitivity to small 
+perturbations. In order to eliminate transient dynamics, a jump length 𝑁𝑠𝑘𝑖𝑝 is adopted to ensure that 
+the chaotic sequence reaches a statistically stable state before being used. 
+In the algorithm layout of the paper, the period in 𝒦.next_key(𝑘) and Π.indices(𝑛𝑘, 𝑘,
+𝑟𝑘) responds to the notation for "object method call and member access". This is analogous to 
+object.method() in programming languages. The rationale behind this phenomenon can be 
+elucidated by examining the algorithm's initialization process. In the initial line of the algorithm, two 
+"schedules" ( 𝒦 and Π) are established. Subsequently, the algorithm employs the functions  
+𝒦.next_key and Π.indices to retrieve the key and permutation indices of each block, respectively. 
+Consequently, the generated values have excellent ergodicity, weak autocorrelation, and an 
+approximately uniform distribution. Another crucial parameter is the scaling factor 𝑀𝑠𝑐𝑎𝑙𝑒, which 
+relates the continuous outputs of the chaotic map to discrete pixel values. Specifically, fine-grained 
+chaotic fluctuations in the generated 8-bit keystream are captured by multiplying each chaotic output 
+by 10𝑀𝑠𝑐𝑎𝑙𝑒 and then taking its integer part modulo 256. In practice, 𝑀𝑠𝑐𝑎𝑙𝑒 is set close to 14 to 
+comply with double-precision limits, thus striking a balance between accuracy and computational 
+overhead. Furthermore, a block size 𝑏, which defines the thumbnail grid, is selected as a power of 
+two (8, 16, 32, or 64) to ensure that each 𝑏 × 𝑏 block contains a multiple of four pixels. 
+The procedural implementation of the proposed cryptographic scheme is formally delineated in 
+the Appendix. Algorithms 1 and 2 —corresponding to the encryption and decryption processes, 
+respectively—detail the systematic application of the chaos-based, sum-preserving transformation at 
+the core of the proposed method. Algorithm 1 outlines the forward transformation from a plaintext 
+image P to a ciphertext image C. This process is initiated with a set of secret parameters, the initial 
+state 𝑥𝑖𝑛𝑖𝑡, control parameter 𝜇𝑦𝑎𝑙 for the logistic map, skip-ahead value 𝑁𝑠𝑘𝑖𝑝, and scaling factor 
+𝑀𝑠𝑐𝑎𝑙𝑒. The image encryption is performed in blocks of size 𝑏 × 𝑏, where 𝑏 is the selected 
+thumbnail block size. Typical values of 𝑏 range from 8 to 64 in powers of 2. For an image of size 
+𝐿 ×  𝐻, this yields (𝐿/𝑏)  ×  (𝐻/𝑏) blocks. Each block is processed independently with the chaotic 
+keys. The steps for each color channel are as follows; if the image is an RGB image, the three channels 
+are encrypted separately to ensure their own sums are preserved. 
+3.2.1 Keystream Initialization 
+The initialization process commences with the derivation of the chaos -generator seeds and 
+parameters from the master key 𝐾 and a public image identifier(nonce) with domain separation 
+between the key schedule and permutation schedule. The chaotic map is then iterated for 𝑁𝑠𝑘𝑖𝑝 steps 
+to remove transient effects and to reach the chaotic attractor. This burn-in is applied consistently to 
+both logistic and MCML generators in reference implementation. 
+3.2.2 Block Permutation (Disruption) 
+Within each block, the pixels are first disrupted by permuting their positions. The block values 
+are taken as a one-dimensional array. The generation of a permutation index is achieved through the 
+sorting of a pseudo -random sequence, which is produced by t he selected permutation generator 
+(perm_kind). In order to address the issue of "static permutation", the permutation schedule provides 
+support for fixed, continuous, and per -block seed modes. In particular, ijcml performs per -block 
+dynamic permutation by reseeding with the block index and the current block key, thereby yielding 
+block-unique disruption patterns. The inverse permutation is applied for the purpose of decryption, 
+using the corresponding inverse index. 
+3.2.3 Chaotic Key Generation 
+The generation of a chaotic state value or an equivalent pseudo-random value, from the selected 
+key generator (key_kind)  is the first step. This is then converted into an integer key 𝑟𝑘. In the 
+reference implementation, a unit -interval value 𝑢 ∈ (0,1) is mapped to an 8 -bit key by 𝑟𝑘 =
+
+===== PAGE 10 =====
+10 
+⌊255𝑢⌋ + 1, so that 𝑟𝑘 ∈ {1, … ,255}. This key is subsequently employed as the r parameter in the 
+replacement process, which preserves the sum. 
+3.2.4 Sum-Preserving Substitution 
+In each block, the values are taken sequentially in groups of four (𝑎, 𝑏, 𝑐, 𝑑). For each group, 
+the sum 𝑆 = 𝑎 + 𝑏 + 𝑐 + 𝑑 is computed and used as a constraint. The parameter 𝑒is set to 256. The 
+four-pixel sum -preserving transformation is then applied using the chaotic key 𝑟𝑘 , producing 
+(𝑎′, 𝑏′, 𝑐′, 𝑑′). This substitution ensures that the total sum of each four-pixel group remains invariant. 
+In instances where a block comprises a number of pixels that is not a multiple of four (for example, 
+border blocks under ceil-based tiling), the remaining pixels are handled in a deterministic manner 
+using the hybrid grouping strategy outlined in the reference implementation. This is done to avoid the 
+presence of plain text directly.  
+The transformation is implemented as a piecewise function so that the full range of possible sums 
+(from 0 to 1020) can be handled while ensuring that all output values remain within the valid range. 
+This piecewise function is partitioned into four cases on  the basis of the value of 𝑆. The specific 
+mathematical formulations for each case, for both the encryption and corresponding decryption 
+operations, are detailed in the Appendix for clarity and completeness. This approach ensures that the 
+main text is focused on the conceptual framew ork of the algorithm while providing full technical 
+disclosure for peer review and future research. 
+3.3 Proposed Four-Pixel TPE Decryption 
+The encryption process is characterized by two primary stages. In the initial phase, the complete 
+pixel space is subjected to a permutation process under a key -dependent chaotic map, with the 
+objective of maximizing diffusion and confusion. In the second stage, four-pixel SPE is applied to 
+each permuted group of pixels. During the decryption process, these operations are performed in 
+reverse order. The chaotic key is then utilized to apply the inverse sum-preserving decryption to each 
+pixel group. The inverse permutation is subsequently performed to reconstruct the original image. 
+The proposed four-pixel SPE framework is designed to strike a balance between security and usability 
+by leveraging chaotic permutation and enforcing a sum-preserving constraint during substitution. The 
+technology under discussion guarantees compatibility with the block sizes that are most frequently 
+utilized within the domain of image processing. These include sizes such as 8 × 8, 16 × 16, 32 × 32, 
+and 64 × 64. Furthermore, it serves to eradicate unprocessed pixel residues, a common occurrence in 
+three-pixel schemes. In addition to this, it facilitates single instruction multiple data (SIMD) based 
+optimization for real-time applications. 
+In chaos-based cryptographic systems, 10𝑀𝑠𝑐𝑎𝑙𝑒 is a multipored magnitude calculation principle. 
+In the context of chaos -driven image encryption, this principle encompasses an operational 
+framework that spans the macroscopic and microscopic numerical domains. It addresses the 
+multiscale challenges inherent in the impl ementation of chaotic cryptosystems, namely key space 
+complexity, floating-point resolution, statistical convergence, and large number arithmetic.  First, 
+chaotic cryptography typically relies on high-dimensional key spaces in which the initial conditions 
+and control coefficients have at least double precision. Second, because chaotic systems are extremely 
+sensitive to their initial state may produce different ciphertexts. Fine-grained precision is thus required, 
+typically meaning that numerical implementations must maintain high entropy and state dispersion 
+during iterations.  Third, achieving statistical randomness in the generated sequence typically 
+necessitates discarding a transient phase (skipping 102 − 104 initial iterations) and then performing 
+105 − 107 iterations to establish ergodicity and uniformity. Such iteration depth ensures that the 
+generated pseudorandom sequence passes standard randomness tests and exhibits weak correlation 
+(Ye et al., 2023). Fourthly, internal operations such as the chaotic map, modular rotation, and 
+permutation generation may involve scaling constants of magnitude10𝑘 (where 𝑘 ranges from 10 to 
+15 for double -precision floating-point numbers) or multiplicative factors of 2𝑘 or rotations. This 
+places high demands on the arithmetic units in constrained platforms such as field-programmable gate 
+arrays (FPGAs) or embedded graphics processing units (GPUs). The  10𝑀𝑠𝑐𝑎𝑙𝑒 perspective is a 
+holistic approach to chaotic cryptography in which the operating parameters must be tuned at both 
+extremes of numerical magnitude. This approach not only accurately models theoretical chaotic 
+behavior but also ensures protection against d ifferential, known plaintext, and statistical attacks. 
+Consequently, 10𝑀𝑠𝑐𝑎𝑙𝑒 is frequently employed as a design principle to facilitate the integration of 
+chaotic properties into secure, high-throughput image encryption frameworks.  
+ 
+
+===== PAGE 11 =====
+11 
+Algorithm 2 Proposed Four-Pixel TPE Decryption 
+Input: Cipher image C, block size 𝑏, master key 𝐾, public image identifier ID, key_kind ∈
+{ logistic, mcml }, perm_kind ∈ { logistic, mcml, ijcml }, burn-in 𝑁skip 
+Output: Recovered image P 
+1. Initialize two domain-separated schedules from (K, ID) with the same configuration 
+2. Partition 𝐶 into 𝑁𝑏 blocks {𝐵𝑘
+′ }𝑘=1
+𝑁𝑏  using the same tiling 
+3.   for each block Bk do 
+4.  Flatten 𝐵𝑘
+′  into a 1D vector 𝑐̃𝑘 of length 𝑛𝑘 
+5.      Generate the same block key 𝑟𝑘 ← 𝒦.next_key(𝑘) 
+6.      Generate the same permutation indices (sort_idx𝑘,  rev_idx𝑘 ) ← Π.indices(𝑛𝑘, 𝑘,
+𝑟𝑘 ) 
+7.      Set 𝑒 = 255 
+8.      Apply inverse four-pixel SPE on 𝑐̃𝑘sequentially in groups of four: 
+9.      for 𝑖 = 0,4,8, … do 
+10.           (𝑎′, 𝑏′, 𝑐′, 𝑑′) ← (𝑣̃k[i], 𝑣̃k[i+1], 𝑣̃k[i+2], 𝑣̃k[i+3]) 
+11.           (𝑎, 𝑏, 𝑐, 𝑑)← SPE Decrypt ((𝑎′, 𝑏′, 𝑐′, 𝑑′) ,  𝑟𝑘; e) 
+12.            overwrite (𝑎, 𝑏, 𝑐, 𝑑) back to 𝑐̃𝑘 
+13.      end for 
+14.      If 𝑛𝑘 is not a multiple of 4, the remaining pixels are handled deterministically using 
+the  
+     same hybrid grouping strategy. 
+15.     Inverse permute: 𝑣𝑘 ← 𝑐̃𝑘[rev_idx𝑘] 
+16.     Reshape 𝑣𝑘 back to the block shape and place it into the corresponding position in 𝑃 
+17.   end for 
+18. return P 
+The experiment involved the verification process, which utilized a total of 4,294,967,296 pixels. 
+It can thus be concluded that the finalized four-pixel encryption function is both invertible and lossless. 
+After applying the piecewise inverse transformation (as detailed in Cases 1 -4 of the decryption 
+algorithm in the Appendix), the intermediate sum is preserved: 𝑎′ + 𝑏′ = 𝑆1′. Therefore, the four-
+pixel sum is preserved by design. A small set of conditional formulas and a piecewise -defined 
+function based on the range of 𝑆 (from 0 to 1020) are applied to ensure that all outputs (𝑎′, 𝑏′, 𝑐′, 𝑑′)  
+have valid 8-bit values. Especially, the four cases for the piecewise function cover S values in the 
+ranges [0, 255], [256, 510], [511, 765], and [766, 1020], respectively. For each case, the modulo bases 
+or subtraction offsets are adjusted so that no value wraps around into an invalid range. For example, 
+if S is large and close to 1020, 𝑆1' is approximately 510; the formula might enforce one of a' and b' 
+to be at least 𝑆1′ − 255 to avoid 𝑏′ exceeding 255. This careful treatment of boundary conditions 
+was validated through exhaustive testing of all extreme pixel combinations, especially when any 
+original pixel had the maximum value of 255. 
+Because: (i) the sum-preserving property ensures 𝑆′ =  𝑆, (ii) the modular arithmetic operations 
+are bijective within each case's valid range, and (iii) the chaotic key r is deterministically reproducible 
+from the shared secret parameters. Consequently, given the ciphertext (𝑎′, 𝑏′, 𝑐′, 𝑑′) and the key 𝑟, 
+the receiver can uniquely recover the plaintext (𝑎, 𝑏, 𝑐, 𝑑) by reversing the piecewise transformations. 
+The above steps can be conducted in reverse given (𝑎′, 𝑏′, 𝑐′, 𝑑′)  and the same 𝑟, the receiver 
+computes 𝑆1, which equals the original 𝑆1 due to sum preservation. Then, a can be obtained by 
+inverting the modular equation for 𝑎′ because 𝑟 and the modulus used are known. The chaotic key 
+ensures that a legitimate receiver who knows 𝑟 can reproduce the chaotic sequence by using the 
+secret key, but an attacker without the key cannot predict these values. The security of this substitution 
+originates from the secret value of 𝑅𝑘 and the permutation of positions. If 𝑟 is unknown, an attacker 
+can only see that (𝑎′, 𝑏′, 𝑐′, 𝑑′) is a permutation of some original values subjected to the constraint 
+of the sum 𝑆. Given 𝑆, the space of possible original tuples is as large as the number of ways in 
+which 𝑆 can be split into four parts, which is a combinatorial number. Moreover, because each block 
+is independently permuted, the attacker cannot know the location of each four -tuple. This 
+entanglement greatly increases the complexity of any brute force or analytical attack compared with 
+
+===== PAGE 12 =====
+12 
+the three-pixel scheme, in which each block contains 64/3 ≈ 21 groups with some leftovers, whereas 
+in the four-pixel scheme, the same block has 16 groups. Therefore, the four-pixel cipher yields fewer 
+groups and fewer equations to solve for sums, and each group contains more pixels. 
+3.3.1 Repeat for All Blocks:  
+Each block is subjected to permutation and four-pixel SPE. The chaotic sequence generator can 
+be run continuously throughout the image, or the generator can be reinitialized for each block with 
+block-specific seeds to ensure independence. In our design, the key r is regenerated from the chaotic 
+map for each four-pixel set, providing a high level of randomness even within a single block. Once 
+every block has been processed, the encrypted channels are recombined to form the final encrypted 
+image. 
+3.3.2 Decryption 
+The decryption process is similar to the encryption process. The receiver knows the key and can 
+perform the steps to restore the image. Reproducing the chaotic sequence by using the same initial 
+conditions produces the same permutation order of blocks and  𝑟 values. For each block, the receiver 
+applies the inverse permutation by using the stored chaotic sort order to undo the chaotic operation. 
+Subsequently, for each four-pixel group, the receiver runs the inverse of the sum-preserving transform 
+using the known r. Specifically, given (𝑎′, 𝑏′, 𝑐′, 𝑑′)  and 𝑟, the receiver recomputes 𝑆1  and 
+recovers the original values by inversing the modular relationship. Because the formulas are carefully 
+designed to constitute a one-to-one monotonic map, this inversion yields the exact original values (𝑎,
+𝑏, 𝑐, 𝑑). Once all groups and blocks have been processed, the image is fully recovered. We verified 
+that the decrypted image is lossless. Every encrypted image that is decrypted using the correct key is 
+bit-for-bit identical to the original image, as was experimentally verified by a PSNR value of infinity. 
+3.4 Advantages of Four-Pixel Grouping 
+The architecture and process of code execution are illustrated in Fig. 1. Using four -pixel 
+encryption rather than three -pixel encryption has several technical benefits, as explained in the 
+following subsections. 
+ 
+Fig. 1 Code execution architecture and process 
+
+
+===== PAGE 13 =====
+13 
+3.4.1 No Unencrypted Leftovers 
+The use of groups of four pixels means that common block sizes ( 8 × 8 = 64), which are 
+divisible by four, not three—can be evenly accommodated. This prevents a single unmodified pixel 
+from being left behind in many blocks, which is a weakness of the three-pixel scheme when block 
+dimensions are not multiples of three. In the three-pixel method, for an 8 × 8 block, 63 pixels would 
+be encrypted in 21 triplets, and 1 pixel would be left over; by contrast, in the four-pixel scheme, the 
+64 pixels are encrypted in 16 quadruplets. Therefore, the four-pixel scheme ensures that every pixel 
+in each block is encrypted for power-of-2 block sizes, eliminating trivial plaintext leakage. 
+ 
+3.4.2 Natural Integration with Byte-Oriented Systems 
+Treating four-byte pixels as a 32-bit word means that encryption operations can be vectorized or 
+processed using SIMD instructions. For example, a four -pixel group can be loaded into a 32 -bit 
+register, and operations such as addition mod 28 on each byte can be performed in parallel. This 
+enables efficient hardware acceleration because many CPUs and GPUs have instructions that operate 
+on 128-bit or 256-bit registers handling 16 or 32 bytes at once. The three-pixel case cannot easily take 
+advantage of this because of its irregular grouping. 
+3.4.3 Improved Security per Block 
+As discussed, larger groups result in fewer pixel groups in the image and a higher  degree of 
+mixing. An attacker attempting to analyze statistical relationships must contend with more complex 
+mapping for each block. The diffusion within a four -pixel group is higher than within a four-pixel 
+group. Altering one pixel before encryption usually results in changes in two of that group’s pixels 
+after encryption because the alteration is balanced among the other three pixels; by contrast, in a four-
+pixel group, altering one pixel before encryption typically results in changes to all three other pixels 
+in the ciphertext, as the modification must be balanced across the group to maintain the sum.  
+By contrast, in a three-pixel group, altering one pixel primarily affects only the two remaining 
+pixels, resulting in comparatively lower local diffusion. Neither scheme provides global diffusion, 
+despite the inherent limitation that both three-pixel and four-pixel SPE schemes do not provide global 
+diffusion across the entire image (due to the sum -preserving constraint), the four -pixel grouping 
+achieves slightly higher local diffusion and increases the complexity of differential cryptanalysis.  
+Four-pixel grouping leads to slightly higher local diffusion and complexity of any differential 
+patterns. In addition, with fewer groups, the likelihood of an attacker successfully matching a known 
+sum with a plaintext pattern is lower. In effect, the four-pixel encryption increases the ambiguity of 
+the thumbnail information leakage per block. Since each observable block sum is now the result of 
+four pixels rather than three, an attacker faces a larger solution space when attempting to reverse -
+engineer the original pixel values from the known sum alone. 
+3.4.4 Stability and Reversibility 
+The four-pixel algorithm was carefully tested in this study at all extreme values to ensure that no 
+overflow or underflow occurs that would lead to irreversibility. The boundary condition that requires 
+careful handling occurs when the sum of S approaches its maximum value. In three-pixel encryption, 
+this critical threshold is 𝑺 = 𝟕𝟔𝟓 (𝟑 × 𝟐𝟓𝟓) , whereas in four -pixel encryption, it is 𝑺 =
+𝟏𝟎𝟐𝟎 (𝟒 × 𝟐𝟓𝟓). At these extreme values, naive modular arithmetic could produce overflow or 
+invalid pixel values exceeding 255. Our piecewise function design explicitly addresses this issue by 
+adjusting the modules and subtraction offsets in each case to ensure all output values remain within 
+the valid 8-bit range [0, 255]. In our approach, valid pixel ranges in all cases are ensured by defining 
+four ranges for S and adjusting the modules or subtraction in the formula on the basis of the specific 
+range. Our implementation includes checks for any out-of-bound results and confirms that for all 𝟎 ≤
+ 𝒂, 𝒃, 𝒄, 𝒅 ≤  𝟐𝟓𝟓, the decryption process returns the exact original values. The scheme is thus robust 
+for all inputs, including pathological images, which are all black or white or uniform in color. 
+In summary, the chaotic TPE scheme with four -pixel sum preservation builds upon the 
+foundation of three-pixel encryption but has better alignment, security, and performance potential. 
+The next section quantifies these claims experimentally. 
+  
+
+===== PAGE 14 =====
+14 
+4 Experimental Evaluation 
+This section evaluates the proposed four-pixel sum-preserving encryption (4px-SPE) scheme by 
+comparison with a three-pixel TPE baseline under consistent experimental settings. It is evident that 
+TPE intentionally preserves thumbnail information, thus necessitating the execution of the evaluation 
+under a threat model in which an adversary is able to observe ciphertexts and the resulting thumbnails. 
+Furthermore, the evaluation is conducted under the assumption that the adversary is granted limited 
+oracle access in chosen-plaintext or known-plaintext scenarios. In addition to the statistical tests of 
+entropy, correlation, NPCR/UACI, cryptanalysis-oriented considerations and the clarification of the 
+security scope are discussed in Section 4. 7. In the interest of fairness and reproducibility, the 
+experiments utilize both grayscale and color images, with the block size, b, varying from 8 to 64 to 
+ascertain its effect. The secret-key material is defined as a fixed-length master key (Section 3.2); all 
+generator parameters/seeds are deterministically derived from this master key rather than being 
+selected "arbitrarily". In order to isolate the influence of the chaotic generator, controlled comparisons 
+are performed by fixing the SPE mode (3px, 4px) and varying the keystream generator (key kind), 
+and by fixing key kind and varying the permutation generator (perm kind). In this revision, the 
+generator modules are instantiated using key_kind (logistic, mcml) and perm_kind (logistic, mcml, 
+ijcml). The configuration of each instance is denoted by the following convention: 
+SPE/key_kind/perm_kind (e.g. 4px/mcml/ijcml). For each metric reported in Sections 4.3 –4.7, a 
+consistent reading protocol is followed. The first method is keystream ablation, in which the SPE and 
+perm_kind are fixed, and the key_kind is compared. The second method is permutation ablation, in 
+which the SPE and key_kind are fixed, and the perm_kind is compared.  
+4.1 Hardware and Software Environment 
+All experiments were conducted on a personal workstation running Windows 11 Pro (version 
+25H2, OS build 26200.7623). The hardware configuration consists of an Intel®  Core™ i9-14900HX 
+CPU (2.20 GHz), 128 GB of system memory, and a GPU with 16 GB of video memory. The system 
+is equipped with approximately 3.73 TB of storage capacity. The experimental software environment 
+was implemented in Python (version 3.10/3.11). The primary libraries employed in the experimental 
+process encompass NumPy, scikit-image, OpenCV, Matplotlib, and Pillow. It is imperative to note 
+that all experiments were executed under a fixed random seed, thereby ensuring the reproducibility 
+of the results. The complete software configuration and package versions are provided in the 
+supplementary materials or accompanying code repository. 
+4.2 Image Dataset Description 
+The image dataset utilized in this study comprises four standard test images provided by the 
+scikit-image library (skimage.data), namely Camera, Astronaut, Chelsea, Rocket. These images are 
+extensively employed in the domains of image processing and image encryption research, particularly 
+for the validation of algorithms and the comparison of their respective performance metrics. 
+As illustrated in the above images, the camera, rocket, astronaut, and Chelsea are represented by 
+one grayscale image (camera) and three-color images (rocket, astronaut, and Chelsea). It should be 
+noted that this particular dataset does not include large-scale benchmark datasets such as USC-SIPI, 
+Set14, or Kodak. Instead, the focus is on well -known scikit-image sample images, with the aim of 
+facilitating reproducibility and fair comparison with existing chaos-based image encryption studies. 
+4.3 Visual Inspection and Thumbnail Fidelity 
+In present examples of original images and the same images after their encryption using blocks 
+of various sizes. As expected, when 𝑏 was small (8), the encrypted image remained roughly similar 
+to the original image, enough that the subject of the image could be discerned, which is consistent 
+with the demand for high thumbnail availability. As 𝑏 was increased (to 16, 32, and 64), the 
+encrypted image became more scrambled; when 𝑏 was 32 or higher, the encrypted image had the 
+appearance of meaningless noise to a human observer, and automat ic face detection failed. This 
+behavior was discovered for both the three-pixel and four-pixel schemes because it stemmed from the 
+block size, which determines the amount of information retained by each thumbnail pixel. 
+
+===== PAGE 15 =====
+15 
+(a) Grayscale image of a person taking a photograph 
+(b) Color image of an astronaut 
+(c) Color image of a cat Chelsea 
+(d) Color image of a rocket launch 
+
+
+===== PAGE 16 =====
+16 
+ 
+(e) Entropy Stability Distribution 3px and 4px 
+(f)  comparison analysis (3px vs 4px) 
+(g) Disrupt SSIM (MEAN) 
+ 
+Fig. 2 Scikit-Image (Camera, Astronaut, Chelsea, Rocket) and comparison analysis (3px vs 4px) 
+
+
+===== PAGE 17 =====
+17 
+Fig. 2 shows a composite security analysis, including the ciphertext entropy stability 
+distribution for the 3px and 4px schemes. This composite figure illustrates the performance of 
+the encryption schemes across various parameters. The ciphertext entropy distrib ution of the 4px 
+scheme is tightly clustered near 8 bits, whereas that of the 3px scheme is slightly more spread 
+out. This indicates that both schemes are highly random, with the 4px scheme having a slightly 
+higher minimum entropy. The ciphertext entropy o f the 4px scheme is also slightly higher . 
+It is important to note that a comparison of SSIM performance is inappropriate in the context of 
+thumbnail encryption. The mean SSIM index of the ciphertext and the original image is illustrated for 
+different schemes at various thumbnail block sizes. It is evident that lower values indicate greater 
+dissimilarity between the encrypted image and the original image structure. It is evident that as the 
+block size increases, the SSIM value of all schemes decreases monotonically, indicating that the lower 
+the thumbnail resolution (larger block), the greater the visual perturbation caused by encryption, and 
+the more difficult it is for the ciphertext to discern the original image content.  
+SSIM (Structural Similarity Index) is generally defined as a measure of the similarity between 
+two images in terms of brightness, contrast, and structure. The scale ranges from -1 to 1, although it 
+more commonly varies between 0 and 1. As illustrated in the above image, Thumbnail's SSIM value 
+of "1" indicates that the two images are identical. In this experiment, the SSIM value matched the 
+original image perfectly in the comparison of the reconstructed images, demonstrating the rigor of the 
+experimental process. 
+4.4 Histogram Uniformity and Entropy 
+The histograms of the encrypted images were analyzed in order to assess whether their pixel 
+value distributions approximated a uniform random distribution. It is considered desirable that this 
+should be the case, since a flat ciphertext histogram would not reveal any discriminative features of 
+the original image. In the course of the present experiments, it was demonstrated that the ciphertext-
+encrypted grayscale images obtained using both schemes exhibited a relatively flat distribution, 
+approximating a random distribution, while retaining a certain level of availability. As illustrated in 
+Fig. 3, this distribution is in stark contrast to the clear peaks evident in the histograms of the original 
+images. The increases in entropy indicated that the encryption considerably increased uncertainty and 
+flattened the pixel intensity distribution. The unif ormity of the histogram was determined by 
+employing the chi-square goodness-of-fit test. However, for the encrypted images, the deviation was 
+much smaller than it was for the corresponding plaintexts. This is attributable to the presence of 
+significant intensity biases in the plaintext histograms, which would result in a larger chi-square value. 
+In instances where explicit chi-square quantification was not available, visual evidence was utilized 
+as a proxy. The encryption methods that utilized three or four pixels resulted in histograms that were 
+essentially uniform. For a single test image, the histogram derived from the image produced through 
+the four-pixel method exhibited slightly greater proximity to ideal uniformity in comparison to that 
+for the three-pixel method. As demonstrated in Table 1, in the Initial test, the one-dimensional logistic 
+map is retained as a reproducible baseline. The histograms were found to be comparable. The entropy 
+measurements confirmed that both the three-pixel and four-pixel schemes were statistically random. 
+In summary, the analysis of the histogram indicated a significant degree of obfuscation in the 
+ciphertext. Attackers are unable to obtain any meaningful information, such as predominant intensity 
+values or contrast, from the histogram of the encrypted image because it closely resembles the uniform 
+distribution of random noise. 
+ 
+ 
+(a) Histogram uniformity analysis 
+
+
+===== PAGE 18 =====
+18 
+ 
+(b) Grayscale image pixel correlation 
+ 
+(c) Color image pixel correlations 
+Fig. 3 Histogram uniformity analysis 
+Table 1 Experimental results for various indicators and Comparative analysis results 
+Comparison of Original, 3-pixel SPE, and 4-pixel SPE 
+Category Original 3-pixel SPE 4-pixel SPE Original VS. 
+3-pixel SPE 
+Original VS. 
+4-pixel SPE 
+Entropy 7.2317 7.8234 7.8833 - - 
+SSIM - 0.1353 0.1446 
+Block sum Max Difference - 0 0 - - 
+Decryption validation - Gray - Pass Pass - - 
+Correlation - Gray 0.9798 0.7181 0.6941 - - 
+Correlation - Color 0.9788 0.2048 0.1470 - - 
+PSNR - infinity infinity - - 
+
+===== PAGE 19 =====
+19 
+ 
+The preceding text provides a synopsis of entropy in the context of the controlled ablation 
+protocol. The ciphertext entropy versus block size is reported for a range of chaotic -module 
+combinations (SPE/key_kind/perm_kind). Across the range of tested configurations, the entropy 
+index remained close to the 8-bit ideal. This finding indicates that substituting the logistic generator 
+with MCML, either as keystream (key_kind) or permutation drive r (perm_kind), results in only a 
+negligible compromise to the randomness of the ciphertext value distribution. Furthermore, the curves 
+demonstrate that block size exerts a more significant influence than the specific generator module. It 
+has been demonstrated that the image encryption effect is modestly enhanced by larger blocks, while 
+the disparities among key_kind/perm_kind selections are relatively negligible. 
+4.5 Pixel Correlation and Robustness Analysis 
+In natural images, the correlations between neighboring pixels and across color channels are 
+often strong. Encryption should remove these correlations, leaving the ciphertext’s neighboring 
+pixels statistically independent. To quantify this effect, we evalu ated the pre-encryption and post 
+encryption correlations of pixel intensity in grayscale and color images for the three-pixel and four-
+pixel schemes. For typical grayscale images, the coefficients of correlation between adjacent pixels 
+and between horizontal, vertical, or diagonal neighbors are very high. Visually, this decorrelation 
+was obvious: for the plaintext, scatter plots of adjacent pixel intensities formed a tight diagonal 
+cluster, whereas for the encrypted image, the scatter plot points were widel y and uniformly 
+dispersed with no discernible pattern, indicative of near-zero correlation.  
+In the case of color images, the correlations within each color channel and between different 
+channels were examined. The behavior exhibited within each channel was found to bear a 
+resemblance to that observed in grayscale images; encryption effectively reduces the initially high 
+intra channel neighbor correlations to approximately zero. Due to the substantial variations in the 
+RGB components of natural scenes, the original color images exhibited strong cross -channel 
+correlations. Following the encryption process using the four -pixel scheme, the cross -channel 
+correlations were found to be considerably weaker. Utilizing the three -pixel scheme  resulted in 
+outcomes that were highly comparable. It was evident that both methods were capable of disrupting 
+the majority of cross -channel statistical relationships. When the same chaotic keystream was 
+synchronously applied to all color planes, a moderate degree of residual inter  channel correlation 
+persisted. This residual coupling occurred because the utilization of the same permutation and 
+substitution operations in each channel meant that some intensity patterns common across those 
+channels were preserved.  
+Comparative analysis results 
+Image  SPE 
+Mode 
+Block 
+Size 
+Key 
+Kind 
+Perm 
+Kind Entropy Tenc 
+(ms) 
+Tdec 
+(ms) 
+Ttotal  
+(ms) 
+Grayscale 
+camera 4px 64 logistic logistic 7.883342 942.3807 1790.444 2732.824 
+Grayscale 
+camera 4px 64 logistic ijcml 7.882149 4184.918 8118.317 12303.23 
+Grayscale 
+camera 4px 64 logistic mcml 7.881862 4018.469 8053.891 12072.36 
+Grayscale 
+camera 4px 64 mcml logistic 7.868986 972.5217 1738.097 2710.618 
+Grayscale 
+camera 4px 64 mcml mcml 7.868538 3945.641 7961.776 11907.42 
+Grayscale 
+camera 4px 64 mcml ijcml 7.868276 4147.474 8090.376 12237.85 
+Grayscale 
+camera 3px 64 logistic logistic 7.851786 1096.155 2528.328 3624.483 
+Grayscale 
+camera 3px 64 logistic mcml 7.851561 4267.985 8778.767 13046.75 
+Grayscale 
+camera 3px 64 logistic ijcml 7.851119 4268.396 8864.053 13132.45 
+Grayscale 
+camera 3px 64 mcml mcml 7.850307 4351.195 8964.991 13316.19 
+Grayscale 
+camera 3px 64 mcml logistic 7.849442 1109.607 2519.191 3628.797 
+Grayscale 
+camera 3px 64 mcml ijcml 7.848973 4249.336 8868.245 13117.58 
+
+===== PAGE 20 =====
+20 
+Table 2 Comparison of entropy and Security (SSIM, PSNR) values 
+ 
+As demonstrated in Table 2, the Peak Signal-to-Noise Ratio (PSNR) is reported for decrypted 
+versus original to confirm lossless recovery. Structural similarity metrics for cipher versus original 
+are reported separately to reflect disruption. The differences between three -pixel and four-pixel 
+schemes in terms of entropy and structural metrics were negligible. The merits of the four -pixel 
+scheme are more qualitative than quantitative, including its full encryption of all pixels in a block 
+and the potential for performance enhancement. Furthermore, it was ascertained that the encryption 
+of color images yielded analogous outcomes for the two schemes. To illustrate this, consider a color 
+photograph encrypted with the four -pixel scheme. The average per -channel entropy of this image 
+was approximately 7.88 bits, which is considerably higher than the original value of approximately 
+7.23 bits. Furthermore, the cross -channel correlations were f ound to be significantly weaker, as 
+evidenced by coefficients of approximately 0.14 compared to the original image. These values were 
+virtually identical to those for the same image subjected to three -pixel encryption. The four -pixel 
+SPE scheme has been demonstrated to generalize effectively to color images, exhibiting no 
+discernible decline in performance. 
+In principle, cross-channel dependencies can be entirely eliminated by utilizing a distinct key 
+for each color component. However, this approach compromises cross -channel sum preservation, 
+a necessity that is not strictly imperative for TPE due to the sepa rate generation of thumbnails for 
+Scheme Entropy
+(bits) 
+SSIM 
+(orig vs. enc) 
+PSNR 
+(orig vs. enc)
+SSIM 
+(orig vs. dec)
+PSNR 
+(orig vs. dec) 
+Grayscale 
+Original
+(Bk =64)
+7.2317 - - - - 
+Grayscale 
+3px (Bk =64)
+ 
+7.851785 0.086979 
+logistic - logistic 
+12.972114 
+logistic - logistic 1 Infinity 
+MSE = 0 
+Grayscale 
+3px (Bk =64)
+
+7.851561 0.085618 
+logistic - mcml 
+12.967796 
+logistic - mcml 1 Infinity 
+MSE = 0 
+Grayscale 
+3px (Bk =64)
+
+7.851118 0.085525 
+logistic - ijcml 
+12.985033 
+logistic - ijcml 1 Infinity 
+MSE = 0 
+Grayscale 
+3px (Bk =64)
+
+7.849441 0.099343 
+mcml - logistic 
+12.440441 
+mcml - logistic 1 Infinity 
+MSE = 0 
+Grayscale 
+3px (Bk =64)
+
+7.850306 0.098785 
+mcml - mcml 
+12.441893 
+mcml - mcml 1 Infinity 
+MSE = 0 
+Grayscale 
+3px (Bk =64)
+
+7.848972 0.099628 
+mcml - ijcml 
+12.455534 
+mcml - ijcml 1 Infinity 
+MSE = 0 
+Grayscale 
+4px (Bk =64)
+ 
+7.883342 0.096401 
+logistic - logistic 
+12.674450 
+logistic - logistic 1 Infinity 
+MSE = 0 
+Grayscale 
+4px (Bk =64)
+
+7.881861 0.094683 
+logistic - mcml 
+12.659506 
+logistic - mcml 1 Infinity 
+MSE = 0 
+Grayscale 
+4px (Bk =64)
+ 
+7.882149 0.095781 
+logistic - ijcml 
+12.663637 
+logistic - ijcml 1 Infinity 
+MSE = 0 
+Grayscale 
+4px (Bk =64)
+ 
+7.868985 0.094095 
+mcml - logistic 
+11.808488 
+mcml - logistic 1 Infinity 
+MSE = 0 
+Grayscale 
+4px (Bk =64)
+ 
+7.868538 0.093152 
+mcml - mcml 
+11.798961 
+mcml - mcml 1 Infinity 
+MSE = 0 
+Grayscale 
+4px (Bk =64)
+
+7.868275 0.094275 
+mcml - ijcml 
+11.819549 
+mcml - ijcml 1 Infinity 
+MSE = 0 
+
+===== PAGE 21 =====
+21 
+each channel. In conclusion, it can be stated that the two encryption schemes under scrutiny in this 
+study had a significant impact on the strength of pixel correlations. The encrypted outputs, in both 
+cases, were found to be similar to random noise in terms of their statistical relationships. This was 
+evident in both the grayscale and color outputs.  
+Subsequently, a Robustness Analysis will be conducted. This process entails the upload of an 
+encrypted image that has been subjected to an attack during the transmission phase. Examples of 
+such attacks include the introduction of noise or the use of JPEG compression . The fundamental 
+question pertains to the potential for decoding and restoring the image to its original state. The 
+comparison will be made between the original image and the image decrypted after being subjected 
+to an attack. The objective is to attain the maximum possible restoration accuracy, that is, resistance 
+to attacks and the restoration of a clear image. It is imperative that the metrics PSNR and SSIM are 
+maximized. The following analysis chart illustrates the explicit noise -attack simulations that were 
+conducted, incorporating Salt & Pepper (impulse) noise (p = 0.01/0.03/0.05), in conjunction with 
+Gaussian and JPEG distortions. The findings demonstrate that 4px consistently exhibits superior 
+performance in comparison to 3px under both Gaussian and JPEG conditions in both PSNR and 
+SSIM metrics. This observation signifies an enhanced resilience to dense, small -magnitude 
+perturbations and to compression -induced quantization and blocking artefacts. In the presence of 
+impulsive salt and pepper noise, th e performance of 3px is marginally superior, as would be 
+anticipated due to an attack-surface effect. This is due to the fact that 4px utilizes more substantial 
+spatial support, thereby increasing the probability that at least one employed pixel is substituted by 
+an extreme outlier (0/255). Consequently, PSNR (via MSE) demonstrates heightened sensitivity to 
+such outliers. It is important to note that when robustness is measured across multiple perturbations 
+(mean/AUC PSNR & SSIM), 4px demonstrates the optim al overall robustness. Furthermore, 3px 
+exhibits slightly superior performance, though only in the context of impulsive Salt & Pepper noise. 
+ 
+(a) Robustness curve – Gaussian PSNR 
+ 
+(b) Robustness curve – Gaussian SSIM 
+
+
+===== PAGE 22 =====
+22 
+ 
+(c) Robustness curve – JPEG PSNR 
+ 
+(d) Robustness curve – JPEG SSIM 
+ 
+(e) Correlation Horizontal 
+ 
+(f) Correlation Diagonal Directions 
+
+
+===== PAGE 23 =====
+23 
+(g) Encryption VS. Horizontal Correlation (Raw Data) 
+ 
+Fig. 4 Robustness Gaussian and JPEG curve (PSNR, SSIM) and  Correlation (Raw Data)  
+As demonstrated in Fig. 4, the SSIM ranking is closely aligned with the PSNR. The 4px group 
+demonstrates significantly higher values than the 3px group at Q=50/70/90, and the optimal values 
+are also 4px/log/log and 4px/log/mcml. The following estimated differences in magnitude are 
+posited: For 𝑄 = 50, the dimensions are approximately 4 pixels in size, ranging from 0.17 to 0.19, 
+and 3 pixels, ranging from 0.125 to 0.135. For Q=70, the dimensions are approximately 4 pixels, 
+ranging from 0.205 to 0.225, and 3 pixels, ranging from 0.15 to 0.17. For Q=90, the dimensions 
+are approximately 4 pixels, ranging from 0.275 to 0.31, and 3 pixels, ranging from 0.22 to 0.245. 
+It can be concluded that, under the SSIM metric, four pixels exhibit superior structural similarity, 
+leading to enhanced preservation of structural information. Consequently, these pixels demonstrate 
+greater robustness when subjected to JPEG compression. 
+Moreover, the correlation results of adjacent pixels in the horizontal and diagonal directions 
+(Corr_H, Corr_D) demonstrate a comparable tendency to that of the horizontal direction ( Fig. 4). 
+The 4px scheme has been shown to reduce the correlation in all three directions to almost 0 or a 
+minimal negative value. In contrast, the 3px scheme may preserve a certain degree of positive 
+correlation in all three directions when the block size is not  a multiple of 3. These disparities are 
+associated with the grouping strategy. It has been demonstrated that 4px grouping corresponds to 
+blocks that are powers of 2 exactly, thereby completely disrupting the pixel patterns in typical 
+2 × 2, 4 × 4 , and so forth blocks. In contrast, 3px grouping has been demonstrated to be 
+suboptimal, with the capacity to be evenly grouped in standard image blocks (e.g. multiples of 8 , 
+16, 32, 64). This phenomenon results in some pixel pairs that have not been adequately confused 
+retaining their original correlations. It is evident that the 4px scheme demonstrates a marked 
+advantage in terms of disrupting the statistical dependence of adjacent pix els. 
+4.6 Key Space and Sensitivity 
+The key implemented in the proposed scheme consists of the following elements: firstly, the key 
+is a fixed-length master key (see Section 3.2); secondly, the key space is dominated by the master key; 
+and thirdly, the key material is deterministic derived. The master key is generated with 
+secrets.token_bytes(32).hex() equivalent to 256 -bit. In addition, because the plaintext affects the 
+activation of chaos, each image has a unique key. To test the sensitivity of our approach to the key, 
+we first encrypted an image with a given key and then encrypted the same image with a slightly 
+modified key, corresponding to a 1 -bit change in the binary representation of 𝑥𝑖𝑛𝑖𝑡 . The two 
+encrypted images were not obviously correlated and were essentially as different as two random 
+images. An attacker can observe many triples with known sums, but in the four -pixel scheme, the 
+number of groups is lower, and each group has an additional pixel, making a brute-force search for 
+the content of a special group more difficult. Using a separate chaotic key for each block means that 
+even identical blocks of plaintext encrypt differently.  Therefore, both schemes have a very large 
+'absolute' key space because they use a chaotic key. As demonstrated in Table 3, rather than offering 
+a vastly larger total key range, the security improvements of the four -pixel scheme lie in stronger 
+encryption within each block and better handling of image dimensions, since the chaotic key was 
+already extremely large for the original scheme. Increasing the group size from three to four pixels 
+increases per-block complexity (256⁴ combinations versus 256³) and prevents unencrypted remnants. 
+This improves resistance to brute-force, known-plaintext and statistical attacks at the block level.  
+
+
+===== PAGE 24 =====
+24 
+Table 3 Maximum combination numbers in brute-force cracking 
+In summary, the four -pixel SPE scheme demonstrates equivalent or marginally superior 
+performance in all metrics when compared with the three-pixel TPE scheme. The system has been 
+demonstrated to generate optimal thumbnails, produce ciphertext that is both high in entropy and low 
+in intelligibility, and ensure uninterrupted decrypt ability. The theoretical advantages of technology 
+are twofold: firstly, there is an absence of leftover pixels, and secondly, there is better block alignment. 
+These advantages were confirmed in a series of practical experiments. For instance, in instances where 
+b is not a multiple of three, the three -pixel implementation is required to explicitly address the 
+remaining pixel within each block. Conversely, the four-pixel scheme efficiently processes all pixels 
+for b values that are multiples of two.  
+It is evident that Thumbnail Preserving Encryption is not equivalent to conventional encryption 
+methods due to its intrinsic design. It is important to note that both methods are subject to limitations 
+in terms of the number of pixels per change rate (NPCR) and the unified average changing intensity 
+(UACI). Consequently, the utilization of these schemes should be confined to scenarios where the 
+acceptance of information leakage (the thumbnail) is deemed permissible in exchange for a 
+computational or usability advantage. In this scenario, the four-pixel scheme is evidently the preferred 
+option due to its capacity for seamless integration with the standard block sizes and its tendency to 
+yield slightly higher confusion. 
+4.7 Threat Model and Cryptanalysis -Oriented Discussion (CPA)  
+Threat model and scope. Within the TPE configuration, an adversary may gain access to 
+ciphertext images and the corresponding thumbnails, and may attempt to exploit the intentionally 
+preserved low-frequency information. Consequently, a distinction must be made between: The first 
+method is that of ciphertext -only observation, which includes access to thumbnails. The second 
+method is that of chosen-plaintext attacks (CPA), in which the adversary is able to submit selected 
+images to the encryption oracle and observe the outputs. The primary objective of TPE is not semantic 
+security; rather, it is designed to prevent the recovery of full-resolution or high-frequency content or 
+the secret key under these realistic leakage assumptions.  
+ 
+ 
+(a) CPA NPCR diff (ΔNPCR = NPCR - 99.6094%) 
+Comparison Item Total Number of All 
+Permutations Number of Combinations for a Given Sum S 
+Meaning 
+Total count of all possible pixel‐
+value tuples  
+Under the constraint that the sum is S, the 
+count of pixel‐value tuples whose entries sum 
+to S  
+Formula 2563 = 16 777 216, 
+2564 = 4 294 967 296 
+(𝑠 + 𝑛 − 1
+𝑛 − 1 ) 
+(“bounded-integer” combinatorial analysis) 
+Corresponding Attack Type 
+ 
+Brute-force enumeration over the 
+entire ciphertext space 
+  
+ 
+Difficulty of reverse-searching plaintext 
+candidates when only the block sum S is 
+known 
+  
+Purpose 
+Describes the overall size of the 
+cipher/key space (i.e. the total 
+search space) 
+Describes the degree of plaintext ambiguity 
+(entropy) remaining when only the block sum 
+S is known, i.e., how many plaintexts match 
+
+===== PAGE 25 =====
+25 
+ 
+(b) CPA UACI diff (ΔUACI = UACI - 33.4635%) 
+Fig. 5 CPA NPCR and UACI diff 
+The limitations of statistical tests in this context are discussed. High entropy, low correlation, 
+and favorable NPCR/UACI values are useful indicators of diffusion and randomness. However, they 
+do not preclude structural attacks in themselves. The subsequent discourse will address the matter of 
+CPA considerations in the context of TPE sum-preservation. In the context of sum-preserving designs, 
+the preservation of the block-sum constraint gives rise to inherent information leakage. As SPE/TPE 
+enforces intra-block sum preservation, the effect is confined to the block containing the perturbed 
+pixel. Consequently, evaluation of local diffusion is undertaken within the affected block, as opposed 
+to global diffusion over the full image. Fig. 5 present a plot of the function NPCR (ΔNPCR = NPCR 
+- 99.6094%) and the function UACI (ΔNPCR = NPCR - 99.6094%) versus block size for 
+configurations that are labelled by SPE/key_kind/perm_kind. As the block size increases, the curves 
+consistently approach 0, thus indicating that local diffusion is improved.  It is imperative to 
+acknowledge that TPE is not designed to supersede conventional encryption methods (e.g., AES) in 
+applications necessitating comprehensive cryptographic confidentiality. The proposed four-pixel SPE 
+scheme has been designed for scenarios involving the preservation of thumbnails, where the 
+controlled leakage of information is an explicit requirement, and where the primary security objective 
+is the protection of high-frequency or full-resolution content. 
+4.8 Computational complexity and runtime 
+As illustrated in Fig. 6, the Pareto frontier diagram (time vs. security) provides a 
+comprehensive analysis of the objectives. The hypothesis that lower encryption time is preferable 
+(where x is the variable) is supported by the evidence that higher entropy is preferable (where y  is 
+the variable). In the context of multi -objective optimization, a point that exhibits improvement in 
+at least one objective without compromising any other objective is said to "dominate" another point. 
+The Pareto frontier is defined as the set of all no n-dominated solutions that are not dominated by 
+other points. The Pareto frontier, in its strict sense, is concerned with the existence of a 
+configuration that is not inferior to any other objective, or which even dominates other solutions.  
+ 
+ 
+(a) Average Encryption Time by Block Size 
+ 
+
+
+===== PAGE 26 =====
+26 
+ 
+(b) Encryption Time performance in various chaotic mappings 
+ 
+(c) Decryption Time performance in various chaotic mappings 
+ 
+(d) Pareto Frontier: Encryption Time VS. Entropy 
+Fig. 6 Pareto frontier diagram (time vs. security) and Encryption Time by Block Size  
+Let an image contain 𝑁 =  𝐻 ×  𝑆𝑃𝐸/𝑇𝑃E processes, which are applied to the image in non-
+overlapping 𝑏 × 𝑏 blocks. Within each block, sum-preserving substitution and keystream mixing 
+are linear in the number of pixels (𝑂(𝑏²)). The permutation index generation involves sorting a 
+chaotic sequence of length b² , to obtain a permutation, which costs 𝑂(𝑏² 𝑙𝑜𝑔 𝑏²) per block. With 
+𝑁/𝑏² blocks, the overall time complexity is 𝑂(𝑁 𝑙𝑜𝑔 𝑏²), and the additional working memory 
+required is 𝑂(𝑏²) besides the image buffers.  In the present study, the wall -clock encryption 
+runtime on the experimental platform described in Section 4.1 has been reported in our runtime 
+benchmarks. As illustrated in Table 4, the mean runtime of the Top 30 encryption time as a function 
+of block size is summarized. 
+
+
+===== PAGE 27 =====
+27 
+ 
+ For the evaluated dataset and block sizes, the mean overall encryption time is 2547.1ms for 
+3px and 2564.5ms for 4px. At 𝑏 = 64, the mean encryption time is 2,786.2 ms for 3px and 1,548.8 
+ms for 4px, indicating that the 4px design can be significantly faster for larger blocks in our 
+implementation. We do not benchmark against FPE/AES. The term 'format -preserving encryption 
+(FPE)' is standardi zed for preserving the format/length of formatted data (e.g. digit strings), 
+whereas thumbnail-preserving encryption (TPE) has a different objective: preserving a meaningful 
+low-resolution preview while obscuring fine details. Therefore, raw runtime compari sons against 
+conventional, full -confidentiality ciphers (e.g. AES) or standard FPE modes are not directly 
+informative for the TPE threat model or usability goa l. Our primary comparisons are between 
+thumbnail-preserving schemes under matched thumbnail/security constraints. 
+Consequently, the further left and upper left the frontier is, the stronger its ability to 
+simultaneously achieve both "speed" and "security." As demonstrated in the above chart, utilizing 
+the RawData version, the superiority of 4px becomes more evident. In comparison to the mean, 
+RawData retains a substantial number of points, thereby facilitating the identification of "a batch 
+of non-dominated solutions for 4px that fall in the upper left." As illustrated in the above chart, the 
+Pareto frontier of 4px is positioned above that of 3px, suggesting an enhanced performance in the 
+upper left quadrant. This is the most direct evidence from the RawData version that "4px has a non-
+dominated advantage in both time and safety objectives." 
+  
+Table 4 Summary Outlines the Mean Runtime 
+SPE Mode Block Size Key Kind Perm Kind Tenc_mean 
+(ms) 
+Tdec_mean 
+(ms) 
+Ttotal_mean 
+(ms) 
+4px 64 logistic logistic 502.8198 977.4764 1480.296 
+4px 32 mcml logistic 512.0538 968.7376 1480.791 
+4px 32 logistic logistic 512.6859 970.8278 1483.514 
+4px 64 mcml logistic 520.1909 966.3426 1486.534 
+4px 16 mcml logistic 539.2366 1005.725 1544.961 
+4px 16 logistic logistic 543.2858 1012.372 1555.658 
+4px 8 logistic logistic 600.1928 1168.951 1769.144 
+4px 8 mcml logistic 655.7906 1239.173 1894.964 
+3px 64 mcml logistic 613.4525 1391.088 2004.541 
+3px 32 mcml logistic 628.0186 1388.298 2016.317 
+3px 64 logistic logistic 631.4821 1385.492 2016.974 
+3px 32 logistic logistic 623.4923 1435.627 2059.12 
+3px 16 logistic logistic 638.4799 1473.075 2111.555 
+3px 16 mcml logistic 666.0288 1504.365 2170.394 
+3px 8 logistic logistic 739.6444 1633.773 2373.417 
+3px 8 mcml logistic 767.5824 1700.194 2467.777 
+4px 64 mcml mcml 2222.35 4443.799 6666.149 
+4px 64 logistic mcml 2243.912 4502.603 6746.514 
+4px 64 mcml ijcml 2273.413 4480.235 6753.648 
+4px 32 mcml mcml 2262.597 4556.548 6819.145 
+4px 64 logistic ijcml 2299.921 4534.537 6834.458 
+4px 16 logistic mcml 2286.252 4587.17 6873.422 
+4px 32 logistic mcml 2330.014 4549.05 6879.065 
+4px 16 mcml mcml 2292.508 4647.298 6939.806 
+4px 32 logistic ijcml 2386.302 4792.742 7179.044 
+4px 32 mcml ijcml 2414.768 4774.178 7188.947 
+4px 8 logistic mcml 2444.393 4846.512 7290.904 
+3px 32 logistic mcml 2375.642 4931.509 7307.151 
+3px 64 logistic mcml 2398.607 4923.485 7322.092 
+3px 32 mcml mcml 2371.811 4960.119 7331.93 
+
+===== PAGE 28 =====
+28 
+5 Conclusions 
+This paper proposes a chaotic -map-based four -pixel SPE encryption algorithm as an 
+enhancement of the previously reported three-pixel TPE scheme. The new four -pixel SPE method 
+retains the basic principle of preserving block pixel sums to ensure thumbnail vi sibility while 
+introducing a more robust grouping mechanism that is consistent with power-of-two block sizes. We 
+demonstrated that the chaotic map can effectively drive pixel replacement and block permutation with 
+superior entropy and sensitivity, thus ensuring a high degree of randomness in the ciphertext. The 
+mathematical design of the four-pixel transformation was elaborated in detail, and the algorithm was 
+proven to guarantee reversibility and lossless restoration of original images. By handling the boundary 
+condition of the maximum sum of 1020 and utilizing the chaotic key for each group, the scheme 
+avoids two potential vulnerabilities: arithmetic overflow (which could occur at extreme pixel sums) 
+and deterministic pattern leakage (which could arise from predictable key sequences). Comparative 
+experiments revealed that the four-pixel scheme met or exceeded the performance of the three-pixel 
+scheme in terms of all tested criteria. The encrypted images it produces have close-to-ideal entropy 
+values, and th e visual features of the images are completely destroyed, exhibiting no discernible 
+structure or significant statistical correlation.  
+The structural distortion achieved in the four-pixel scheme results in low SSIM values and PSNR 
+values approaching infinity. This result demonstrates that enhancing security can be achieved through 
+more assertive measures. Crucially, in the four -pixel SPE scheme, all pixels in a typical block 
+configuration are fully encrypted, which enhances security by not exposing any plaintext pixels. As a 
+trade-off inherent to sum-preserving encryption, the scheme exhibits limited global diffusion, which 
+is reflected in  near-zero NPCR (Number of Pixel Change Rate) and UACI (Unified Average 
+Changing Intensity) values when compared to conventional non-sum-preserving encryption methods. 
+This is an expected characteristic of TPE schemes, where the preservation of block sums for 
+thumbnail generation necessarily constrains the degree of pixel-level diffusion achievable. This is a 
+recognized trade-off of our scheme, which is suitable for applications in which the displaying of 
+thumbnails is a feature rather than a bug. In this scenario, the scheme provides a high level of privacy 
+protection, as was demonstrated by the failure of face detection on sufficiently large encrypted blocks 
+without the sacrificing of practicality. 
+The advantages of the proposed four-pixel scheme make it a promising candidate for practical 
+deployment in cloud storage, image archiving, and content management systems requiring encrypted 
+thumbnails. Its compatibility with standard block sizes (powers of two) and the potential for SIMD 
+(Single Instruction Multiple Data) optimization mean that the four-pixel scheme can be implemented 
+more efficiently on modern hardware than the three -pixel scheme, enabling faster encryption and 
+decryption throughput with lower computational overhead.  
+In summary, the four -pixel SPE scheme demonstrates comparable performance across the 
+evaluated metrics, with metric-dependent trade-offs when compared with the three-pixel TPE scheme, 
+while maintaining the same ciphertext format and sum-preserving property. The controlled generator 
+ablations (key_kind/perm_kind) further demonstrate the stability of the main trends across chaotic-
+module choices, and that block size remains the dominant factor in the thumbnail and security trade-
+off. It is hypothesized that this work will contribute to the development of more secure and user -
+friendly image encryption solutions and lay the foundation for future innovations that bridge the gap 
+between the complete privacy and functional usability of visual materials. 
+ 
+ 
+Declarations  
+ 
+Competing interests  
+The authors declare no competing interests. 
+ 
+
+===== PAGE 29 =====
+29 
+Additional information  
+Correspondence and requests for materials should be addressed to Yi-You Hou. 
+Appendix - Supplementary Note 
+The SPE encryption scheme: SPE Encrypt [(a, b, c, d), r; e] 
+Given (𝑎, 𝑏, 𝑐, 𝑑), 𝑟, 𝑎𝑛𝑑 𝑒 = 255;            (1) 
+Input:                    (2) 
+𝑎, 𝑏, 𝑐, 𝑑 ∈ [0,255];  𝑟 ∈ [0,255];   𝑒 = 255 
+ 
+Output:                     (3) 
+𝑎′, 𝑏′, 𝑐′, 𝑑′ ∈ [0,255];  𝑆 = 𝑎 + 𝑏 + 𝑐 + 𝑑 
+ 
+Case 1 ∶ 𝑆 < e              (4) 
+𝑆1 = 𝑎 + 𝑏 
+𝑎′ = (𝑎 + 𝑟) 𝑚𝑜𝑑 (𝑆1 + 1) 
+𝑏′ = 𝑆1 − 𝑎′ 
+𝑐′ = (𝑐 + 𝑟) 𝑚𝑜𝑑 (𝑆 − S1 + 1) 
+𝑑′ = 𝑆 − 𝑎′ − 𝑏′ − 𝑐′ 
+Case 2 ∶ e ≤ 𝑆 ≤ 2e              (5) 
+𝑆1 = 𝑎 + 𝑏 
+if  𝑆1 < 𝑒             (6) 
+𝑎′ = (𝑎 + 𝑟) 𝑚𝑜𝑑 (S1 + 1), 
+if  𝑆1 ≥ e                   (7) 
+𝑎′ = (𝑆1 − 𝑒) + [(𝑒 − 𝑎 + 𝑟) 𝑚𝑜𝑑 (2𝑒 − 𝑆1 + 1)], 
+𝑏′ = 𝑆1 − 𝑎′, 
+if (𝑆 − 𝑆1) < 𝑒                (8) 
+𝑐′ = (𝑐 + 𝑟) 𝑚𝑜𝑑 (𝑆 − 𝑆1 + 1), 
+if (𝑆 − 𝑆1) ≥ 𝑒                (9) 
+𝑐′ = 𝑒 − [(𝑒 − 𝑐 + 𝑟) 𝑚𝑜𝑑 (2𝑒 − (𝑆 − 𝑆1) + 1)], 
+𝑑′ = 𝑆 − 𝑎′ − 𝑏′ − 𝑐′ 
+Case 3 ∶ 2𝑒 < 𝑆 ≤ 3𝑒            (10) 
+𝑆1 = 𝑎 + 𝑐 
+if  𝑆1 < 𝑒             (11) 
+𝑎′ = (𝑎 + 𝑟) 𝑚𝑜𝑑 (𝑆1 + 1) , 
+if  𝑆1 ≥ 𝑒             (12) 
+𝑎′ = (𝑆1 − 𝑒) + [(𝑒 − 𝑎 + 𝑟) 𝑚𝑜𝑑 (2𝑒 − 𝑆1 + 1)], 
+𝑐′ = 𝑆1 − 𝑎′, 
+if (𝑆 − 𝑆1) < e             (13) 
+𝑏′ = (𝑏 + 𝑟)  𝑚𝑜𝑑 (𝑆 − 𝑆1 + 1), 
+if (𝑆 − 𝑆1) ≥ e             (14) 
+𝑏′ = 𝑒 − [(𝑒 − 𝑏 + 𝑟) 𝑚𝑜𝑑 (2𝑒 − (𝑆 − 𝑆1) + 1)] , 
+𝑑′ = 𝑆 − 𝑎′ − 𝑏′ − 𝑐′ 
+
+===== PAGE 30 =====
+30 
+Case 4 ∶ 3𝑒 < 𝑆 ≤ 4𝑒             (15) 
+𝑆1 = 𝑏 + 𝑐 
+if  𝑆1 < 𝑒             (16) 
+𝑏′ = (𝑏 + 𝑟) 𝑚𝑜𝑑 (S1 + 1) , 
+if  𝑆1 ≥ 𝑒             (17) 
+𝑏′ = (S1 − 𝑒) + [(𝑒 − 𝑏 + 𝑟) 𝑚𝑜𝑑 (2𝑒 − 𝑆1 + 1)], 
+𝑐′ = 𝑆1 − 𝑏′, 
+if (S − S1) < e             (18) 
+𝑎′ = (𝑎 + 𝑟) 𝑚𝑜𝑑 (𝑆 − S1 + 1), 
+if (𝑆 − 𝑆1) ≥ 𝑒             (19) 
+𝑎′ = 𝑒 − [(𝑒 − 𝑎 + 𝑟) 𝑚𝑜𝑑 (2𝑒 − (𝑆 − 𝑆1) + 1)] , 
+𝑑′ = 𝑆 − 𝑎′ − 𝑏′ − 𝑐′ 
+Return (𝑎′, 𝑏′, 𝑐′, 𝑑′) 
+The SPE decryption scheme: SPE Decrypt [(a′, b′, c′, d′), r; e] 
+Given (𝑎′, 𝑏′, 𝑐′, 𝑑′), 𝑟, 𝑎𝑛𝑑 𝑒 = 255;          (20) 
+Input ∶              (21) 
+𝑎′, 𝑏′, 𝑐′, 𝑑′ ∈ [0,255];  𝑟 ∈ [0,255];   𝑒 = 255 
+Output ∶              (22) 
+𝑎, 𝑏, 𝑐, 𝑑 ∈ [0,255];  𝑆 = 𝑎′ + 𝑏′ + 𝑐′ + 𝑑′ 
+Case 1 ∶ 𝑆 < 𝑒              (23) 
+𝑆1′ = 𝑎′ + 𝑏′ 
+𝑎 = (𝑎′ − 𝑟) 𝑚𝑜𝑑 (𝑆1′ + 1) 
+𝑏 = 𝑆1′ − 𝑎 
+𝑐 = (𝑐′ − 𝑟) 𝑚𝑜𝑑 (𝑆 − 𝑆1′ + 1) 
+𝑑 = 𝑆 − 𝑎 − 𝑏 − 𝑐 
+Case 2 ∶ 𝑒 ≤ 𝑆 ≤ 2𝑒             (24) 
+𝑆1′ = 𝑎′ + 𝑏′ 
+if  𝑆1′ < 𝑒             (25) 
+𝑎 = (𝑎′ − 𝑟) 𝑚𝑜𝑑 (𝑆1′ + 1) , 
+if  𝑆1′ ≥ 𝑒             (26) 
+𝑎 = 𝑒 − [(𝑎′ − S1′ + 𝑒 − 𝑟) 𝑚𝑜𝑑 (2𝑒 − 𝑆1′ + 1)], 
+𝑏 = 𝑆1′ − 𝑎, 
+if (𝑆 − 𝑆1′) < 𝑒             (27) 
+𝑐 = (𝑐′ − 𝑟) 𝑚𝑜𝑑 (𝑆 − 𝑆1′ + 1), 
+if (𝑆 − 𝑆1′) ≥ 𝑒             (28) 
+𝑐 = 𝑒 − [(𝑒 − 𝑐′ + 𝑟) 𝑚𝑜𝑑 (2𝑒 − (𝑆 − 𝑆1′) + 1)] , 
+𝑑 = 𝑆 − 𝑎 − 𝑏 − 𝑐 
+Case 3 ∶ 2𝑒 < 𝑆 ≤ 3𝑒             (29) 
+𝑆1′ = 𝑎′ + 𝑐′ 
+if  𝑆1′ < 𝑒             (30) 
+
+===== PAGE 31 =====
+31 
+𝑎 = (𝑎′ − 𝑟) 𝑚𝑜𝑑 (𝑆1′ + 1) , 
+if  𝑆1′ ≥ 𝑒             (31) 
+𝑎 = 𝑒 − [(𝑎′ − S1′ + 𝑒 − 𝑟) 𝑚𝑜𝑑 (2𝑒 − 𝑆1′ + 1)], 
+𝑐 = 𝑆1′ − 𝑎, 
+if (𝑆 − 𝑆1′) < e             (32) 
+𝑏 = (𝑏′ − 𝑟) 𝑚𝑜𝑑 (𝑆 − 𝑆1′ + 1), 
+if (𝑆 − 𝑆1′) ≥ e             (33) 
+𝑏 = 𝑒 − [(𝑒 − 𝑏′ − 𝑟) 𝑚𝑜𝑑 (2𝑒 − (𝑆 − 𝑆1′) + 1)] , 
+𝑑 = 𝑆 − 𝑎 − 𝑏 − 𝑐 
+ 
+Case 4 ∶ 3𝑒 < 𝑆 ≤ 4𝑒             (34) 
+𝑆1′ = 𝑏′ + 𝑐′ 
+if  𝑆1′ < 𝑒             (35) 
+𝑏 = (𝑏′ − 𝑟) 𝑚𝑜𝑑 (𝑆1′ + 1) , 
+if  S1′ ≥ e             (36) 
+𝑏 = 𝑒 − [(𝑏′ − 𝑆1′ + 𝑒 − 𝑟) 𝑚𝑜𝑑 (2𝑒 − 𝑆1′ + 1)], 
+𝑐 = 𝑆1′ − 𝑏, 
+if (𝑆 − 𝑆1′) < 𝑒             (37) 
+𝑎 = (𝑎′ − 𝑟) 𝑚𝑜𝑑 (𝑆 − 𝑆1′ + 1), 
+if (𝑆 − 𝑆1′) ≥ 𝑒             (38) 
+𝑎 = 𝑒 − [(𝑒 − 𝑎′ − 𝑟) 𝑚𝑜𝑑 (2𝑒 − (𝑆 − 𝑆1′) + 1)] , 
+𝑑 = 𝑆 − 𝑎 − 𝑏 − 𝑐 
+Rerurn (a, b, c, d) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+
+===== PAGE 32 =====
+32 
+REFERENCES 
+[1] Zhao R, Zhang Y, Xiao X, Ye X, Lan R. TPE2: Three-pixel exact thumbnail-preserving image 
+encryption. Signal Process 183:108019. https://doi.org/10.1016/j.sigpro.2021.108019 (2021)  
+[2] Chai X, Fu J, Gan Z, Lu Y, Zhang Y. An image encryption scheme based on multi -objective 
+optimization and block compressed sensing. Nonlinear Dynamics 108(3):2671 –2704. 
+https://doi.org/10.1007/s11071-022-07328-3 (2022) 
+[3] Xie D, Li Z, Guo S, Chen F, Hu P. Security analysis of thumbnail-preserving image encryption 
+and a new framework. arXiv:2504.06083. https://doi.org/10.48550/arXiv.2504.06083 (2025)  
+[4] Chowdhury K, Deb S, Roy KS, Podder D, Sahu AK. A systematic survey on TPE schemes for 
+the cloud: classification, challenges, and future scopes. IEEE Access 12:160669 –160689. 
+https://doi.org/10.1109/ACCESS.2024.3479228 (2024) 
+[5] Kumari T, Singh D, Singh B. Multi -chaotic maps and blockchain based image encryption. 
+Concurrency and Computation: Practice and Experience 36(12):e8092. 
+https://doi.org/10.1002/cpe.8092 (2024) 
+[6] Zhongyun Hua, Zhihua Zhu, Yongyong Chen, Yuanman Li. Color image encryption using 
+orthogonal Latin squares and a new 2D chaotic system. Nonlinear Dynamics 104(4):4505–4522. 
+https://doi.org/10.1007/s11071-021-06472-6 (2021) 
+[7] Zhang B, Zhou N, Zhou S, Wang MM . Novel 4D chaotic system based on memristor and its 
+application in secure color image encryption. Digital Signal Processing 170:105791. 
+https://doi.org/10.1016/j.dsp.2025.105791 (2026) 
+[8] Zhu XY,  Hu LL, Gong LH. Visually secure medical image encryption algorithm based on 
+improved YOLOv11 and replacement strategy for region of interest. Nonlinear Dynamics 
+115:1–19. https://doi.org/10.1007/s11071-025-11972-w (2026) 
+[9] Hu LL, et al. Visually meaningful triple images encryption algorithm based on 2D compressive 
+sensing and multi -region embedding. Knowledge -Based Systems 324:113804. 
+https://doi.org/10.1016/j.knosys.2025.113804 (2025) 
+[10] Li Y, Chen L, Mao H, Qu Q . The image encryption system based on optical orbital angular 
+momentum holography and nonlinear authentication. Journal of Optics, 
+27(4):045606. https://doi.org/10.1088/2040-8986/adbcc2. (2025) 
+[11] Zhou N, Wu J, Chen M, Wang M. A Quantum Image Encryption and Watermarking 
+Algorithm Based on QDCT and Baker map. International Journal of Theoretical Physics 
+63(4):100. https://doi.org/10.1007/s10773-024-05630-x (2024) 
+[12] Ye GD, et al. Image hiding algorithm based on local binary pattern and compressive sensing. 
+Mathematics and Computers in Simulation 237:316 –334. 
+https://doi.org/10.1016/j.matcom.2025.01.027 (2025) 
+[13] Feng W, Tang Z, Zhao X, Qin Z, Chen Y, Cai B, Zhu Z, Wen H, Ye C. State -dependent 
+variable fractional-order hyperchaotic dynamics in a coupled quadratic map: A novel system 
+for high -performance image protection. Fractal and Fractional 9(12):792. 
+https://doi.org/10.3390/fractalfract9120792 (2025) 
+[14] He S, Yu F, Guo R, Zheng M, Tang T, Jin J, Wang C. Dynamic analysis and FPGA 
+implementation of a fractional-order memristive hopfield neural network with hidden chaotic 
+dual-wing attractors. Fractal and Fractional 9(9):561. 
+https://doi.org/10.3390/fractalfract9090561 (2025) 
+[15] Wen H, Liu T, Chen Y, Jin J, Xu J, Xu Y, Liu Y, Zhang L, Feng W, Ye C. Two-dimensional 
+coupling-enhanced cubic hyperchaotic map with exponential parameters: Construction, 
+analysis, and application in hierarchical significance -aware multi-image encryption. Axioms 
+14(12):901. https://doi.org/10.3390/axioms14120901 (2025) 
+[16] Yu F, Kong X, Yao W, Zhang J, Cai S, Lin H, Jin J. Dynamics analysis, synchronization and 
+FPGA implementation of multiscroll Hopfield neural networks with non -polynomial 
+memristor. Chaos, Solitons & Fractals 179:114440. 
+https://doi.org/10.1016/j.chaos.2023.114440 (2024) 
+[17] Lingfeng Liu, Hongyue Xiang, Xiangjun Li. A novel perturbation method to reduce the 
+dynamical degradation of digital chaotic maps. Nonlinear Dynamics 103:1099 –1115. 
+https://doi.org/10.1007/s11071-020-06113-4 (2021) 
+[18] Xu C, Shang Y, Yang Y, Zou C. An encryption algorithm for multiple medical images based 
+on a novel chaotic system and an odd -even separation strategy. Scientific Reports 15:2863. 
+https://doi.org/10.1038/s41598-025-86771-9 (2025) 
+[19] Alexan W, Shabasy NHE, Ehab N, Gabr M, El -Shafai W, El -Banby GM. A secure and 
+efficient image encryption scheme based on chaotic systems and nonlinear transformations. 
+Scientific Reports 15:31246. https://doi.org/10.1038/s41598-025-15794-z (2025) 
+
+===== PAGE 33 =====
+33 
+[20] Alshehri H. Secure image encryption using a 4D chaotic system and Langton’s ant cellular 
+automaton. Scientific Reports 15:41918. https://doi.org/10.1038/s41598-025-25929-x (2025) 
+[21] Yan M, Jie J, Zhang P. Chaotic systems with variable indexs for image encryption application. 
+Scientific Reports 12:19585. https://doi.org/10.1038/s41598-022-24142-4 (2022) 
+[22] Alexan W, Youssef M, Hussein HH, Gabr M, Elias R. A new multiple image encryption 
+algorithm using hyperchaotic systems, SVD, and modified RC5. Scientific Reports 15:9775. 
+https://doi.org/10.1038/s41598-025-92065-x (2025) 
+[23] Wen H, Yang L, Bai C, Chen Y, Huang L, Ma L, Wu J, Zhang C, Huang L. Exploiting high-
+quality reconstruction image encryption strategy by optimized orthogonal compressive 
+sensing. Scientific Reports 14:8805. https://doi.org/10.1038/s41598-024-59277-z (2024) 
+[24] Zhu Z-W, Liu L -F. Thumbnail-preserving encryption based on improved logistic system. J 
+King Saud Univ Comput Inf Sci 34:10167 –10179. 
+https://doi.org/10.1016/j.jksuci.2020.10.014 (2022) 
+[25] Yang C-H, Weng C -Y, Yang Y -Z. TPEIP: Thumbnail preserving encryption based on sum 
+preserving for image privacy. J Inf Secur Appl 70:103352. 
+https://doi.org/10.1016/j.jisa.2022.103352 (2022) 
+[26] Lei R, Liu L, Huang X, Jun B, Zhu Z, Fan L. Thumbnail -preserving encryption by sum -
+preserving within blocks based on exponential chaotic map. Nonlinear Dynamics 113:11129–
+11145. https://doi.org/10.1007/s11071-024-09841-z (2024) 
+[27] Chai X, Chen X, Ma Y, Zuo F, Gan Z, Zhang Y. TPE -H2MWD: An exact thumbnail 
+preserving encryption scheme with hidden Markov model and weighted diffusion. Front Inf 
+Technol Electron Eng 24(8):1169–1180. https://doi.org/10.1631/FITEE.2200498 (2023) 
+[28] Zhang Y, Zhao R, Xiao X, Lan R, Liu Z, Zhang X. HF -TPE: High -fidelity thumbnail -
+preserving encryption. IEEE Trans Circuits Syst Video Technol 32(2):947 –961. 
+https://doi.org/10.1109/TCSVT.2021.3068064 (2022) 
+[29] Zhang J, Gan Z, Yang Y, Jiang W, He X, Chai X. A new thumbnail preserving encryption 
+scheme. In: Proc. ICAIP 2022, pp 61–66. https://doi.org/10.1145/3577117.3577145 (2022) 
+[30] Li D, Zhang Z, Dai X, Wang E. Thumbnail-preserving encryption technology based on digital 
+processing. Electronics 13(14):2682. https://doi.org/10.3390/electronics13142682 (2024)  
+[31] Xinyu Gao, Jun Mou, Li Xiong, Yuwen Sha, Huizhen Yan, Yinghong Cao. A fast and 
+efficient multiple images encryption based on single -channel encryption and chaotic system. 
+Nonlinear Dynamics 108:613–636. https://doi.org/10.1007/s11071-021-07192-7 (2022) 
+[32] Miracle S, Yilek S. New algorithms and analyses for sum -preserving encryption. In: 
+ASIACRYPT 2022, Part III, LNCS 13793. Springer, pp 3–31. https://doi.org/10.1007/978-3-
+031-22969-5_1 (2022) 
+[33] Rani N, Sharma SR, Mishra V. Grayscale and colored image encryption model using a novel 
+fused magic cube. Nonlinear Dynamics 108(2):1773 –1796. https://doi.org/10.1007/s11071 -
+022-07276-y (2022) 
+[34] Ye X, Zhang Y, Xiao X, Yi S, Lan R. Usability enhanced thumbnail -preserving encryption 
+based on data hiding for JPEG images. IEEE Signal Process Lett 30:793 –797. 
+https://doi.org/10.1109/LSP.2023.3290836 (2023) 
+[35] Hong E, Lim K , Oh TW, Jang H. Lightweight image steganalysis with block -wise pruning. 
+Scientific Reports 13:16148. https://doi.org/10.1038/s41598-023-43386-2 (2023) 
+Chia-Hung Kao was born in Douliu City, Yunlin County, Taiwan, in 1987. 
+In 2022, he received a master's degree in engineering from National Yang 
+Ming Chiao Tung University. Since 2024, he has been pursuing a doctorate at 
+NCKU. His research interests include cryptographic  algorithms, machine 
+learning, cyberphysical system security, and robotic control. 
+ 
+
+
+===== PAGE 34 =====
+34 
+Guan-Zhen Chen was born in 1998 in Yanshui District, Tainan City, Taiwan. 
+In 2020, she received an Associate of Science degree in Engineering from the 
+Air Force Institute of Aeronautical Technology. Since 2023, she has been 
+pursuing a master’s degree at NCKU. Her resear ch interests include image 
+encryption, chaotic systems, embedded system applications, and aerial image 
+processing. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Yi-You Hou received his Ph.D. degree from the Department of Engineering 
+Science, National Cheng Kung University, Taiwan, in 2008. At present, he is 
+an associate professor in the Department of Intelligent Commerce, National 
+Kaohsiung University of Science and Technology, Taiwan. His main research 
+interests are in system control and biomedical engineering.  
+ 
+ 
+ 
+ 
+ 
+Teh-Lu Liao (Member, IEEE) received a B.S. degree (Hons.) from the Department of Engineering 
+Science, National Cheng Kung University (NCKU), Taiwan, in 1982, and M.S. and Ph.D. degrees 
+(Hons.) from the Department of Electrical Engineering, National Taiwan University, Taiwan, in 
+1984 and 1991, respectively. He joined the Department of Engineering Science, NCKU, as an 
+Associate Professor in 1991 and was promoted to a Full Professor in 1999. His research interests 
+include control theory, multiagent systems, signal and image processing, chaos communication 
+systems, and cryptosystems. He is a member of the IEEE and a fellow of the Chinese Automatic 
+Control Society, Taiwan. 
+ 
+ 

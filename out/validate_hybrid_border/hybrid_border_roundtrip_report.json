@@ -1,0 +1,11 @@
+{
+  "iters": 10000,
+  "roundtrip_exact_count": 10000,
+  "roundtrip_exact_rate": 1.0,
+  "images_with_nonzero_blocksum_diff": 24,
+  "images_with_nonzero_blocksum_diff_rate": 0.0024,
+  "total_nonzero_blocks": 24,
+  "total_blocks": 91657,
+  "nonzero_block_ratio": 0.00026184579464743555,
+  "global_max_abs_blocksum_diff": 251.0
+}

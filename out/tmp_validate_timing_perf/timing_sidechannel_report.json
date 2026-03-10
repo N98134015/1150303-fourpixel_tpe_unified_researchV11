@@ -1,0 +1,58 @@
+{
+  "branchy": {
+    "kernel": "branchy",
+    "extreme_mean_ms": 1.3613,
+    "extreme_std_ms": 0.02930290088028827,
+    "random_mean_ms": 1.53445,
+    "random_std_ms": 0.023301573623541644,
+    "welch_t": -9.249895623976188,
+    "welch_pvalue": 0.00011977039911756227,
+    "welch_dof": 5.710307754461362,
+    "variance_ratio_extreme_over_random": 1.5814327548207703,
+    "mean_gap_ms": -0.17315000000000014,
+    "throughput_extreme_mpix_s": 0.7522221406008962,
+    "throughput_random_mpix_s": 0.6673400892828049
+  },
+  "branch_reduced": {
+    "kernel": "branch_reduced",
+    "extreme_mean_ms": 0.6683,
+    "extreme_std_ms": 0.05976849783400395,
+    "random_mean_ms": 0.7463249999999999,
+    "random_std_ms": 0.06803535232999582,
+    "welch_t": -1.7231702284092776,
+    "welch_pvalue": 0.13645046867700086,
+    "welch_dof": 5.90204455444941,
+    "variance_ratio_extreme_over_random": 0.7717478091467372,
+    "mean_gap_ms": -0.0780249999999999,
+    "throughput_extreme_mpix_s": 1.5322459973065987,
+    "throughput_random_mpix_s": 1.3720564097410648
+  },
+  "delta": {
+    "abs_mean_gap_branchy_ms": 0.17315000000000014,
+    "abs_mean_gap_branch_reduced_ms": 0.0780249999999999,
+    "gap_reduction_ratio": 0.45062084897487636
+  },
+  "throughput_delta": {
+    "branchy_random_mpix_s": 0.6673400892828049,
+    "branch_reduced_random_mpix_s": 1.3720564097410648,
+    "speedup_random": 2.0560077714132587
+  },
+  "perf": {
+    "branchy_random": {
+      "available": false,
+      "reason": "perf_not_found"
+    },
+    "branch_reduced_random": {
+      "available": false,
+      "reason": "perf_not_found"
+    },
+    "branchy_extreme": {
+      "available": false,
+      "reason": "perf_not_found"
+    },
+    "branch_reduced_extreme": {
+      "available": false,
+      "reason": "perf_not_found"
+    }
+  }
+}
